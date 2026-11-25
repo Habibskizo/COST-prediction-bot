@@ -1,0 +1,73 @@
+# Nightly paper-decision ledger for the COST project (hypothetical paper decisions only: no broker, no orders).
+#
+# Who writes the ledger is controlled by the repository variable LEDGER_WRITER:
+#   LEDGER_WRITER != "cloud"  -> scheduled runs are CHECK runs: fetch + reproduce the locked models + dry-run, nothing committed.
+#   LEDGER_WRITER == "cloud"  -> scheduled runs WRITE: blocks appended to blockchain_ledger.json, committed and pushed.
+# Only one writer at a time: the local Windows task must be in pull-only mode when the cloud writes.
+name: auto-ledger
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"        # 22:30 UTC on weekdays, after the US close (GitHub may start it a few minutes late)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = compute only, nothing written; run = write the ledger and push"
+        type: choice
+        options: [check, run]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-ledger
+  cancel-in-progress: false
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-ledger.txt
+
+      - name: Install pinned packages (same versions as the research PC)
+        run: pip install -r requirements-ledger.txt
+
+      - name: Choose mode
+        id: m
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ vars.LEDGER_WRITER }}" = "cloud" ]; then MODE=run; else MODE=check; fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "Mode: $MODE (LEDGER_WRITER='${{ vars.LEDGER_WRITER }}')"
+
+      - name: Check run (nothing written)
+        if: steps.m.outputs.mode == 'check'
+        working-directory: cost_project
+        run: |
+          python auto_ledger.py verify
+          python cost_forward.py
+          python auto_ledger.py dry-run
+
+      - name: Write run (ledger + commit + push)
+        if: steps.m.outputs.mode == 'run'
+        working-directory: cost_project
+        run: |
+          git config user.name "auto-ledger bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python auto_ledger.py run
+          python auto_ledger.py verify
+          git fetch -q origin
+          test "$(git rev-list --count origin/main..HEAD)" = "0" || { echo "::error::commits not pushed"; exit 1; }
+          tail -n 15 auto_ledger_log.txt

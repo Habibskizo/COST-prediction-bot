@@ -45,3 +45,9 @@ Commands: `python cost_project/auto_ledger.py verify | dry-run | sync | snapshot
 4. Writes `cost_project/health_status.json`.
 
 If a problem remains, it raises a Windows notification and opens a GitHub issue, at most one per day.
+
+### Cloud writer (current setup)
+The ledger is written by **GitHub Actions** (`.github/workflows/auto-ledger.yml`) every weekday at 22:30 UTC, even when the research PC is off. The committed file `cost_project/LEDGER_WRITER` (`cloud` / `local`) decides who writes. Only one side ever writes.
+- The cloud loads the frozen 2026-10-01 refit weights (`cost_project/frozen/forward_refit_2026-10-01/`) instead of retraining, so its numbers match the locked run (Track A 1.3e-7, Track B 0).
+- The PC tasks only pull and verify (mirror mode).
+- A failed cloud run fails the workflow, and GitHub e-mails the repo owner.

@@ -573,3 +573,21 @@ Buy-and-hold: USD 1M → **3.09M** (+208.8%, CAGR 21.2%, max DD −31.4%, Sharpe
   - `test-alert` → GitHub issue #1 created, then closed.
   - The calendar returns the right last session on 6 dates (Thanksgiving, weekend, Christmas).
 - GitHub repo `Habibskizo/COST-prediction-bot` (private) created and pushed 2026-11-25. `.gitattributes` `* -text`, so files are byte-identical; checked by SHA-256.
+
+## 6v. Cloud writer (GitHub Actions) + PC clock correction (2026-11-25)
+- **Cloud check 1** [executed, run 45639797884]: Track A did not reproduce on the Linux runner (max prob. diff **0.049** vs 1e-5); retraining differs across platforms. Track B was exact. The safety check stopped and nothing was written.
+- **Fix: frozen refit bundle** `cost_project/refit_bundle.py`, `frozen/forward_refit_2026-10-01/` (10 `.keras` files + MANIFEST with SHA-256 checksums).
+  - Trained once on the research PC by `cost_forward.py --save-bundle`; the manifest is written only after every reproduction check passed (A 2.8e-8, B 0, C 4.9e-11, rules / C / headline curves identical).
+  - Every forward run now **loads** these weights: identical numbers, 18 s instead of about 9 min.
+  - The scaler, purging and targets are recomputed exactly as before. No parameter is chosen.
+- **Dividend-rescale noise** [executed]: re-downloads after the rescale differ by about 5e-8 relative. When the bar was rescaled and the difference is below 1e-6, the saved forward file is kept; anything larger still stops.
+- **Cloud check 2** [executed, run 45641298867]: Track A **1.3e-7**, Track B 0, all Track C / rules / headline checks pass, 0 blocks to add.
+- **Switch:** `cost_project/LEDGER_WRITER` = `cloud` (commit 890c630).
+  - The workflow `.github/workflows/auto-ledger.yml` (weekdays 22:30 UTC) writes, commits and pushes.
+  - The PC tasks are now **mirror only**: `git pull --ff-only` plus verification. They write untracked `auto_ledger_local_log.txt` / `health_status_local.json` and alert if the cloud is more than 6 h late.
+  - Cloud write test [executed, run 45641733022]: commit bdcd860 pushed. PC mirror test, direct and via Task Scheduler: MIRROR OK, result 0.
+- **CORRECTION: PC clock about 61 min slow** [executed: local `date -u` 14:09:45 vs GitHub/Google HTTP Date 15:10:28–33 GMT; Windows zone "Morocco Standard Time" with bias 0].
+  - Every `logged_at_utc` / log timestamp written by the PC on 2026-11-25 is about 61 min early.
+  - **Block 38** (2026-11-24 DECISION) says `13:28:35Z`; the true time was about **14:29:18 UTC**. That is still before the 2026-11-25 open (14:30 UTC), but by about 40 s, not about 1 h.
+  - Blocks 36–37 (late entries) are affected the same way.
+  - Blocks are not edited (that would break the chain). From 2026-11-25 22:30 UTC all blocks are written by GitHub Actions, whose clock is NTP-synced.

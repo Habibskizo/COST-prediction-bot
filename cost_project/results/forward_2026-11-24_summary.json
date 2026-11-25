@@ -5,13 +5,13 @@
   "2026-11-23",
   "2026-11-24"
  ],
- "data_dir": "data\\forward\\2026-11-24",
+ "data_dir": "data/forward/2026-11-24",
  "data_report": {
   "yfinance": "1.8.0",
   "auto_adjust": true,
   "start": "1986-01-01",
   "end_exclusive": "2026-11-25",
-  "fetched_at": "2026-11-25T15:04:31",
+  "fetched_at": "2026-11-25T15:09:21",
   "COST": {
    "rows": 10174,
    "start": "1986-07-09",
@@ -33,7 +33,7 @@
     "2026-11-23",
     "2026-11-24"
    ],
-   "max_rel_diff_old_history": 1.252177285415712e-06,
+   "max_rel_diff_old_history": 1.1137027748908679e-06,
    "dividend_rescale_factor": 0.9726753911951753,
    "sha256": "ed09c3628152670d550b2574709f7b0307c35143bc1e9583419ec48d460a894a"
   },
@@ -61,7 +61,7 @@
   "provisional": false
  },
  "reproduction": {
-  "trackA_max_abs_prob_diff_vs_locked": 2.7754211373576254e-08,
+  "trackA_max_abs_prob_diff_vs_locked": 1.3447875979455404e-07,
   "trackB_max_abs_prob_diff_vs_locked": 0.0,
   "same_training_rows": true
  },
@@ -396,11 +396,11 @@
   }
  },
  "review_window_checks": {
-  "trackC_max_forecast_diff_vs_locked": 4.92748259729725e-11,
+  "trackC_max_forecast_diff_vs_locked": 4.682728797279247e-10,
   "rules_equal_locked_on_common_dates": true,
   "trackC_equal_locked_on_common_dates": true,
   "headline_equal_locked_on_common_dates": true
  },
  "refit_source": "bundle",
- "runtime_s": 18
+ "runtime_s": 9
 }

@@ -12,3 +12,5 @@
 [2026-11-25T13:28:35Z] written: chain valid (39 blocks); tip b4f05a3a6de4a3fe; backup ledger_backups\auto\blockchain_ledger_20261125T132835Z.json
 [2026-11-25T13:40:37Z] HEALTH OK: chain valid (39 blocks), last 2026-11-24, expected 2026-11-24
 [2026-11-25T13:41:33Z] HEALTH OK: chain valid (39 blocks), last 2026-11-24, expected 2026-11-24
+[2026-11-25T15:09:19Z] === scheduled run start ===
+[2026-11-25T15:09:29Z] forward data end 2026-11-24 (final bar); 39 blocks; 0 to add: 

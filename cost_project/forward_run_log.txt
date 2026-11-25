@@ -1,0 +1,54 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795528905.070424   25200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795528913.327987   25200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\hp\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:87: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+I0000 00:00:1795528923.990709   25200 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:5 out of the last 5 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000023D68F7F950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000023D68F7F950> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+{
+ "data_end": "2026-11-23",
+ "new_sessions": [
+  "2026-11-23"
+ ],
+ "reproduction": {
+  "trackA_max_abs_prob_diff_vs_locked": 2.7754211373576254e-08,
+  "trackB_max_abs_prob_diff_vs_locked": 0.0,
+  "same_training_rows": true
+ },
+ "pending_forward_signal": {
+  "decision_date": "2026-11-23",
+  "A_probs_SHB": [
+   0.24549999833106995,
+   0.5065000057220459,
+   0.24799999594688416
+  ],
+  "A_judge": "HOLD",
+  "A_judge_reason": "Rules not met, or HOLD case strongest.",
+  "A_state": {
+   "cash": 1000000.0,
+   "units": 0.0
+  },
+  "B_p_up": 0.5476,
+  "B_target_weight": 1.0,
+  "momentum5_return": -0.014213331831028353,
+  "momentum5_signal": "CASH",
+  "v2_action": "HOLD",
+  "close": 1097.9100341796875
+ },
+ "v2_mark_to_market": {
+  "units": 1085.5397771668931,
+  "value_at_data_end": 1191825.013852714,
+  "return_since_start": 0.191825013852714
+ },
+ "v2_new_decisions_not_in_ledger": [
+  {
+   "decision_date": "2026-11-20",
+   "fill_date": "2026-11-23",
+   "action": "HOLD",
+   "portfolio_after": 1191825.013852714
+  }
+ ]
+}

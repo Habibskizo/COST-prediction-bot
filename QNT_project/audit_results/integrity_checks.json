@@ -1,0 +1,72 @@
+{
+ "checks": [
+  [
+   "unit tests (qnt_audit/test_qnt_core.py)",
+   true,
+   "33/33 passed"
+  ],
+  [
+   "same training rows with or without test data",
+   true,
+   "2931 rows, last outcome 2026-09-29"
+  ],
+  [
+   "theta identical to frozen bundle",
+   true,
+   "0.033305"
+  ],
+  [
+   "ATR_EXTREME identical to frozen bundle",
+   true,
+   "0.193525"
+  ],
+  [
+   "scaler parameters identical",
+   true,
+   ""
+  ],
+  [
+   "model retrained WITHOUT test data reproduces frozen test predictions",
+   true,
+   "max |dp| = 0.00e+00"
+  ],
+  [
+   "no feature uses future rows (incl. ICT swing pivots)",
+   true,
+   "max abs diff 0.0"
+  ],
+  [
+   "placebo models score near chance",
+   true,
+   "[0.346, 0.387, 0.334, 0.35, 0.327, 0.371, 0.319, 0.349]"
+  ],
+  [
+   "selected validation score exceeds selection-noise level",
+   true,
+   "0.403 vs 0.387"
+  ],
+  [
+   "paper ledger hash chain valid",
+   true,
+   "51 blocks: Chain is valid"
+  ],
+  [
+   "ledger records equal a fresh replay of the frozen model",
+   true,
+   ""
+  ],
+  [
+   "tampering with a copy is detected",
+   true,
+   ""
+  ]
+ ],
+ "decay": {
+  "A. MLP training (in-sample)": 0.625,
+  "A. MLP validation 2022-23 (selection)": 0.403,
+  "A. MLP frozen test Oct-Nov 2026": 0.338,
+  "B. Trend LR validation 2022-23": 0.555,
+  "B. Trend LR confirmation 2024-26": 0.505,
+  "B. Trend LR test Oct-Nov 2026 (post-hoc)": 0.328
+ }
+}

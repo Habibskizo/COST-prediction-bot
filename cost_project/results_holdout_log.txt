@@ -1,0 +1,141 @@
+B holdout 2021: train 8453, test 252
+B holdout 2022: train 8705, test 251
+B holdout 2023: train 8956, test 250
+B holdout 2024: train 9206, test 252
+B holdout 2025: train 9458, test 250
+B holdout 2026: train 9708, test 224
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795278099.663795   23936 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795278105.753551   23936 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\hp\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:87: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+I0000 00:00:1795278112.668495   23936 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:5 out of the last 17 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000021D4CF1F740> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 17 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000021D4CF1FED0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+A holdout 2021: train 8435 rows, test 252, epochs [38, 36, 40, 41, 40]
+A holdout 2022: train 8687 rows, test 251, epochs [35, 38, 39, 41, 45]
+A holdout 2023: train 8938 rows, test 250, epochs [36, 35, 38, 36, 31]
+A holdout 2024: train 9188 rows, test 252, epochs [40, 34, 37, 37, 39]
+A holdout 2025: train 9440 rows, test 250, epochs [37, 36, 41, 31, 41]
+A holdout 2026: train 9690 rows, test 224, epochs [40, 32, 33, 40, 33]
+{"window": "holdout", "decisions": ["2021-01-04", "2026-11-20"]}
+trackA {"n": 1478, "class_share_SHB": [0.1671, 0.6116, 0.2212], "accuracy": 0.523680649526387, "majority_baseline(train majority)": 0.6116373477672531, "balanced_acc": 0.3460526617096698, "chance_balanced_acc": 0.3333333333333333, "macro_f1": 0.33949505001680985, "precision_SHB": [0.2, 0.6282, 0.2182], "recall_SHB": [0.1215, 0.7699, 0.1468], "confusion_rows_true_SHB": [[30, 172, 45], [81, 696, 127], [39, 240, 48]], "log_loss": 1.00208580493927, "log_loss_in_window_prior(optimistic)": 0.9334182836292297, "directional_signals": 370, "directional_accuracy": 0.4810810810810811, "pred_share_SHB": [0.1015, 0.7497, 0.1488]}
+trackA {"FULL": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 1823161.7669341646, "return_%": 82.31617669341647, "cagr_%": 10.762448360013854, "max_dd_%": -12.355612083652057, "sharpe_ann252": 1.0682502847694761, "fees_usd": 62612.350789760734, "slippage_usd": 31306.404665010963, "turnover_usd": 62643214.07809674, "open_units": 0.0, "cash": 1823161.7669341646, "liquidation_value": 1823161.7669341646, "closed_trades": 31, "win_rate_%": 51.61290322580645, "executions": 109, "exposure_%": 41.2043301759134}, "NN": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 2076019.336552224, "return_%": 107.6019336552224, "cagr_%": 13.238185460596563, "max_dd_%": -14.777946117168971, "sharpe_ann252": 1.0520330657122718, "fees_usd": 130710.97486509016, "slippage_usd": 65355.29312113209, "turnover_usd": 130776751.65299529, "open_units": 1859.3941034377353, "cash": 26688.080052959915, "liquidation_value": 2072946.3643331034, "closed_trades": 69, "win_rate_%": 50.72463768115942, "executions": 283}, "AMD": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 1356736.9553361328, "return_%": 35.673695533613284, "cagr_%": 5.329690925453279, "max_dd_%": -15.881315176166865, "sharpe_ann252": 0.5973316439179288, "fees_usd": 55249.28503308808, "slippage_usd": 27624.752419292225, "turnover_usd": 55276703.68248443, "open_units": 0.0, "cash": 1356736.9553361328, "liquidation_value": 1356736.9553361328, "closed_trades": 30, "win_rate_%": 56.666666666666664, "executions": 140}, "Buy&Hold": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 3088113.731932283, "return_%": 208.81137319322832, "cagr_%": 21.156293864641107, "max_dd_%": -31.40243025520746, "sharpe_ann252": 0.9769244642390267}, "shuffled_FULL": {"runs": 200, "median_final_usd": 1344721.5753905196, "p5": 1081768.6008214017, "p95": 1766042.1088839874, "share_real_beats": 0.96}}
+trackB {"n": 1477, "up_share": 0.5348679756262694, "accuracy": 0.5044008124576845, "majority_baseline(train maj=1)": 0.5348679756262694, "always_up_acc": 0.5348679756262694, "balanced_acc": 0.49666500838354244, "macro_f1": 0.4936720954018725, "prec_up": 0.532150776053215, "rec_up": 0.6075949367088608, "prec_down": 0.4608695652173913, "rec_down": 0.38573508005822416, "log_loss": 0.6936469829018629, "brier": 0.2502611545195475, "pred_up_share": 0.6106973595125254, "p_acc>majority": 0.9911402777581291, "confusion[[TN,FP],[FN,TP]]": [[265, 422], [310, 480]]}
+trackB {"Model": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 797950.7116700397, "return_%": -20.20492883299603, "cagr_%": -3.768713917477473, "max_dd_%": -39.54150617077124, "sharpe_ann252": -0.12773761649595766, "trades": 377, "fees_usd": 317598.6332896479, "slippage_usd": 158799.18574427883, "turnover_usd": 317598633.2896478, "exposure_%": 61.096075778078486, "open_units": 723.9946413776612}, "Buy&Hold": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 3088113.731932283, "return_%": 208.81137319322832, "cagr_%": 21.156293864641107, "max_dd_%": -31.40243025520746, "sharpe_ann252": 0.9769244642390267, "trades": 1, "fees_usd": 999.0009990009992, "slippage_usd": 499.25087406346785, "turnover_usd": 999000.9990009991, "exposure_%": 100.0, "open_units": 2801.8996175897387}, "SMA50 vol-target (no model)": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 1653452.1352529654, "return_%": 65.34521352529654, "cagr_%": 8.935727074390321, "max_dd_%": -30.51995309137935, "sharpe_ann252": 0.604435166519691, "trades": 109, "fees_usd": 161990.65541191705, "slippage_usd": 80995.13845240699, "turnover_usd": 161990655.411917, "exposure_%": 61.63734776725305, "open_units": 1500.206050561939}, "Donchian 20/10": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 2417635.7036402375, "return_%": 141.76357036402374, "cagr_%": 16.212613310030054, "max_dd_%": -18.813744244375208, "sharpe_ann252": 1.123644310680555, "trades": 43, "fees_usd": 80772.12182582848, "slippage_usd": 40385.841202405, "turnover_usd": 80772121.82582848, "exposure_%": 48.6468200270636, "open_units": 2193.563172060472}, "Always cash": {"start": "2021-01-04", "end": "2026-11-20", "final_usd": 1000000.0, "return_%": 0.0, "cagr_%": 0.0, "max_dd_%": 0.0, "sharpe_ann252": NaN, "trades": 0, "fees_usd": 0.0, "slippage_usd": 0.0, "turnover_usd": 0.0, "exposure_%": 0.0, "open_units": 0.0}, "shuffled_signal": {"runs": 200, "median_final_usd": 694826.3574094842, "share_real_beats": 0.73}}
+{
+ "selected_v2": "Buy&Hold",
+ "selected_result": {
+  "start": "2021-01-04",
+  "end": "2026-11-20",
+  "final_usd": 3088113.731932283,
+  "return_%": 208.81137319322832,
+  "cagr_%": 21.156293864641107,
+  "max_dd_%": -31.40243025520746,
+  "sharpe_ann252": 0.9769244642390267,
+  "trades": 1,
+  "fees_usd": 999.0009990009992,
+  "slippage_usd": 499.25087406346785,
+  "turnover_usd": 999000.9990009991,
+  "exposure_%": 100.0,
+  "open_units": 2801.8996175897387
+ },
+ "Buy&Hold": {
+  "start": "2021-01-04",
+  "end": "2026-11-20",
+  "final_usd": 3088113.731932283,
+  "return_%": 208.81137319322832,
+  "cagr_%": 21.156293864641107,
+  "max_dd_%": -31.40243025520746,
+  "sharpe_ann252": 0.9769244642390267,
+  "trades": 1,
+  "fees_usd": 999.0009990009992,
+  "slippage_usd": 499.25087406346785,
+  "turnover_usd": 999000.9990009991,
+  "exposure_%": 100.0,
+  "open_units": 2801.8996175897387
+ },
+ "not_selected_info_only": {
+  "V1 SMA200 filter": {
+   "start": "2021-01-04",
+   "end": "2026-11-20",
+   "final_usd": 1518833.2873741316,
+   "return_%": 51.88332873741317,
+   "cagr_%": 7.372505622328629,
+   "max_dd_%": -38.12052197152597,
+   "sharpe_ann252": 0.48804417874663697,
+   "trades": 59,
+   "fees_usd": 78770.01953148757,
+   "slippage_usd": 39384.789304445985,
+   "turnover_usd": 78770019.53148758,
+   "exposure_%": 73.34235453315291,
+   "open_units": 1378.064014635023
+  },
+  "V2 SMA200 half": {
+   "start": "2021-01-04",
+   "end": "2026-11-20",
+   "final_usd": 2173413.8189678825,
+   "return_%": 117.34138189678825,
+   "cagr_%": 14.125256401010077,
+   "max_dd_%": -28.425801398242932,
+   "sharpe_ann252": 0.7927281567103948,
+   "trades": 59,
+   "fees_usd": 47588.08650718407,
+   "slippage_usd": 23793.811099066425,
+   "turnover_usd": 47588086.50718404,
+   "exposure_%": 100.0,
+   "open_units": 1971.976383272629
+  },
+  "V3 Vol-target 25%": {
+   "start": "2021-01-04",
+   "end": "2026-11-20",
+   "final_usd": 3083502.763578095,
+   "return_%": 208.35027635780952,
+   "cagr_%": 21.125485081186635,
+   "max_dd_%": -25.09764209410974,
+   "sharpe_ann252": 1.0383858274650684,
+   "trades": 33,
+   "fees_usd": 9598.876988161122,
+   "slippage_usd": 4799.192093597832,
+   "turnover_usd": 9598876.988161122,
+   "exposure_%": 100.0,
+   "open_units": 2797.71600533002
+  },
+  "V4 Risk overlay HGB": {
+   "start": "2021-01-04",
+   "end": "2026-11-20",
+   "final_usd": 2768113.9456313318,
+   "return_%": 176.8113945631332,
+   "cagr_%": 18.921362240884896,
+   "max_dd_%": -21.303045511943488,
+   "sharpe_ann252": 1.0106601479671102,
+   "trades": 44,
+   "fees_usd": 41380.5710791486,
+   "slippage_usd": 20690.387643727427,
+   "turnover_usd": 41380571.0791486,
+   "exposure_%": 100.0,
+   "open_units": 1289.99524599509
+  },
+  "V5 Risk overlay LR": {
+   "start": "2021-01-04",
+   "end": "2026-11-20",
+   "final_usd": 2982689.912273861,
+   "return_%": 198.2689912273861,
+   "cagr_%": 20.44214362453356,
+   "max_dd_%": -22.35764579504328,
+   "sharpe_ann252": 1.0379326684628973,
+   "trades": 50,
+   "fees_usd": 45949.79825687098,
+   "slippage_usd": 22975.039228783477,
+   "turnover_usd": 45949798.25687098,
+   "exposure_%": 100.0,
+   "open_units": 1353.0039693386993
+  }
+ },
+ "pending_forward_weight": {
+  "decision_date": "2026-11-20",
+  "selected_weight": null
+ }
+}

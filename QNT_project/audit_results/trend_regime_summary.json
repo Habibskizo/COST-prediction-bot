@@ -1,0 +1,228 @@
+{
+ "validation_selection": {
+  "H": 5,
+  "model": "LR",
+  "param": 0.01,
+  "n_train": 996,
+  "n": 724,
+  "up_share": 0.4419889502762431,
+  "accuracy": 0.5828729281767956,
+  "majority_baseline(train maj=0)": 0.5580110497237569,
+  "always_up_acc": 0.4419889502762431,
+  "balanced_acc": 0.555414603960396,
+  "macro_f1": 0.5412837877529099,
+  "prec_up": 0.5483870967741935,
+  "rec_up": 0.31875,
+  "prec_down": 0.5947955390334573,
+  "rec_down": 0.7920792079207921,
+  "log_loss": 0.6825908603822557,
+  "brier": 0.24474245356737145,
+  "p_acc>majority": 0.0949691395212788,
+  "majority_baseline(train maj=1)": NaN,
+  "simplicity": 0
+ },
+ "confirmation_cls": {
+  "n": 997,
+  "up_share": 0.4312938816449348,
+  "accuracy": 0.5426278836509528,
+  "majority_baseline(train maj=0)": 0.5687061183550652,
+  "always_up_acc": 0.4312938816449348,
+  "balanced_acc": 0.5051679586563308,
+  "macro_f1": 0.4820354369462977,
+  "prec_up": 0.4424778761061947,
+  "rec_up": 0.23255813953488372,
+  "prec_down": 0.5719844357976653,
+  "rec_down": 0.7777777777777778,
+  "log_loss": 0.6863271098432082,
+  "brier": 0.246602846154573,
+  "p_acc>majority": 0.9546907307809969,
+  "confusion[[TN,FP],[FN,TP]]": [
+   [
+    441,
+    126
+   ],
+   [
+    330,
+    100
+   ]
+  ]
+ },
+ "confirmation_portfolio": {
+  "MODEL strategy": {
+   "start": "2024-01-01",
+   "end": "2026-09-29",
+   "final_usd": 1384318.0228377336,
+   "return_%": 38.431802283773365,
+   "max_dd_%": -22.12564828805895,
+   "sharpe_ann365": 0.5811831455364206
+  },
+  "Buy&Hold": {
+   "start": "2024-01-01",
+   "end": "2026-09-29",
+   "final_usd": 1887721.9953425825,
+   "return_%": 88.77219953425825,
+   "max_dd_%": -66.37379882900922,
+   "sharpe_ann365": 0.6685658260570668
+  },
+  "SMA50 vol-target (no model)": {
+   "start": "2024-01-01",
+   "end": "2026-09-29",
+   "final_usd": 1361193.6110363577,
+   "return_%": 36.11936110363576,
+   "max_dd_%": -45.21315326965221,
+   "sharpe_ann365": 0.49541322381340597
+  },
+  "Donchian 20/10": {
+   "start": "2024-01-01",
+   "end": "2026-09-29",
+   "final_usd": 1982497.2682304357,
+   "return_%": 98.24972682304356,
+   "max_dd_%": -64.95735683807662,
+   "sharpe_ann365": 0.6337704546466886
+  },
+  "Always cash": {
+   "start": "2024-01-01",
+   "end": "2026-09-29",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann365": NaN
+  }
+ },
+ "test_cls": {
+  "n": 46,
+  "up_share": 0.2826086956521739,
+  "accuracy": 0.3695652173913043,
+  "majority_baseline(train maj=0)": 0.717391304347826,
+  "always_up_acc": 0.2826086956521739,
+  "balanced_acc": 0.3275058275058275,
+  "macro_f1": 0.331328320802005,
+  "prec_up": 0.13636363636363635,
+  "rec_up": 0.23076923076923078,
+  "prec_down": 0.5833333333333334,
+  "rec_down": 0.42424242424242425,
+  "log_loss": 0.7515119203314444,
+  "brier": 0.2784397212778929,
+  "p_acc>majority": 0.9999997909503983,
+  "confusion[[TN,FP],[FN,TP]]": [
+   [
+    14,
+    19
+   ],
+   [
+    10,
+    3
+   ]
+  ]
+ },
+ "test_portfolio": {
+  "MODEL strategy": {
+   "start": "2026-09-30",
+   "end": "2026-11-20",
+   "final_usd": 933214.6462168167,
+   "return_%": -6.678535378318329,
+   "max_dd_%": -6.678535378318329,
+   "sharpe_ann365": -3.1030567209913644,
+   "trades": 5,
+   "fees_usd": 1089.82505298271,
+   "slippage_usd": 544.8962388332322,
+   "turnover_usd": 1089825.05298271,
+   "exposure_%": 43.13725490196079,
+   "open_units": 0.0
+  },
+  "Buy&Hold": {
+   "start": "2026-09-30",
+   "end": "2026-11-20",
+   "final_usd": 486033.0534282386,
+   "return_%": -51.396694657176134,
+   "max_dd_%": -51.396694657176134,
+   "sharpe_ann365": -5.047804888281922,
+   "trades": 1,
+   "fees_usd": 999.0009990009993,
+   "slippage_usd": 499.2508740634679,
+   "turnover_usd": 999000.9990009993,
+   "exposure_%": 100.0,
+   "open_units": 3488.878165793522
+  },
+  "SMA50 vol-target (no model)": {
+   "start": "2026-09-30",
+   "end": "2026-11-20",
+   "final_usd": 941075.3705259875,
+   "return_%": -5.892462947401256,
+   "max_dd_%": -8.812818740754725,
+   "sharpe_ann365": -1.2701456548690642,
+   "trades": 8,
+   "fees_usd": 1889.2901756850445,
+   "slippage_usd": 944.631065165464,
+   "turnover_usd": 1889290.1756850444,
+   "exposure_%": 72.54901960784314,
+   "open_units": 0.0
+  },
+  "Donchian 20/10": {
+   "start": "2026-09-30",
+   "end": "2026-11-20",
+   "final_usd": 730119.1909233893,
+   "return_%": -26.98808090766107,
+   "max_dd_%": -26.98808090766107,
+   "sharpe_ann365": -3.7755293816539104,
+   "trades": 2,
+   "fees_usd": 1729.851039965353,
+   "slippage_usd": 864.8586984578419,
+   "turnover_usd": 1729851.039965353,
+   "exposure_%": 25.49019607843137,
+   "open_units": 0.0
+  },
+  "Always cash": {
+   "start": "2026-09-30",
+   "end": "2026-11-20",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann365": NaN,
+   "trades": 0,
+   "fees_usd": 0.0,
+   "slippage_usd": 0.0,
+   "turnover_usd": 0.0,
+   "exposure_%": 0.0,
+   "open_units": 0.0
+  }
+ },
+ "shuffle_median_%": -9.62994058232411,
+ "model_beats_shuffle_%": 65.5,
+ "meta": {
+  "H": 5,
+  "model": "LR",
+  "param": 0.01,
+  "features": [
+   "sma20_gap",
+   "sma50_gap",
+   "sma100_gap",
+   "sma200_gap",
+   "donch_pos",
+   "tsmom30",
+   "tsmom90",
+   "dd90",
+   "rv20",
+   "rv_ratio",
+   "atr_pct",
+   "rsi14",
+   "volume_z20",
+   "dist_down",
+   "bos_up",
+   "btc_sma50_gap",
+   "btc_ret5",
+   "btc_rv20",
+   "rel30_qnt_btc"
+  ],
+  "train_last_outcome": "2026-09-29",
+  "boundary": "2026-09-30",
+  "qnt_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+  "btc_sha256": "184562208634d1fc10832b563b6554e326faddc1f61e890b9856805cfa7329a8",
+  "vol_target": 0.4,
+  "band": 0.1,
+  "p_threshold": 0.5,
+  "fee": 0.001,
+  "slippage": 0.0005,
+  "sklearn": "1.9.0"
+ }
+}

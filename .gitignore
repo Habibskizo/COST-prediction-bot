@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.tmp
+cost_project/auto_ledger.lock
+.claude/settings.local.json
+.env

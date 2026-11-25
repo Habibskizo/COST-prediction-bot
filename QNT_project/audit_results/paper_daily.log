@@ -1,0 +1,41 @@
+===== 21/11/2026 15:21:07.70 ===== 
+C:\Users\hp\S7\Prediction BOT\qnt_audit\paper_forward.py:40: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  snap = os.path.join(SNAPS, f"QNT_USD_1D_{pd.Timestamp.utcnow():%Y%m%dT%H%M%SZ}_{h}.csv")
+WARNING:tensorflow:5 out of the last 5 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000253663C2B90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000253663C2B90> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+C:\Users\hp\anaconda3\Lib\site-packages\sklearn\metrics\_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+C:\Users\hp\anaconda3\Lib\site-packages\sklearn\metrics\_classification.py:304: UserWarning: The y_prob values do not sum to one. Make sure to pass probabilities.
+  warnings.warn(
+Snapshot: QNT_USD_1D_20261121T142110Z_b61cc034a482.csv
+Existing rows: 3,025
+Last stored candle: 2026-11-20
+Downloading QNT-USD from 2026-11-13...
+
+QNT dataset updated successfully.
+Rows now: 3,025
+New net rows: 0
+Latest finalized candle: 2026-11-20
+Saved to: C:\Users\hp\S7\Prediction BOT\QNT_USD_1D_clean_New.csv
+# QNT/USD frozen-model paper test, 2026-10-01 to 2026-11-30
+
+**Status:** IN PROGRESS. Data to 2026-11-20 (sha256 b61cc034a482b48f…). Portfolio valued at the close of 2026-11-20.
+
+**This is a hypothetical paper simulation, not live trading and not evidence of profitability.**
+
+                  start         end      final_usd   return_%   max_dd_% sharpe_ann365  executions  closed_trades     fees_usd  slippage_usd  turnover_usd  liquidation_value
+FULL         2026-09-30  2026-11-20  944758.795463   -5.52412   -5.52412     -2.543512         9.0            2.0  1006.193853    503.019884  1.006851e+06      944377.266370
+NN           2026-09-30  2026-11-20  966387.165722  -3.361283  -4.738638     -1.600644        20.0            5.0  2574.681214   1287.281497  2.576087e+06      966077.231588
+AMD          2026-09-30  2026-11-20      1000000.0        0.0        0.0           NaN         0.0            0.0     0.000000      0.000000  0.000000e+00     1000000.000000
+Buy&Hold     2026-09-30  2026-11-20  486033.053428 -51.396695 -51.396695     -5.047805         NaN            NaN          NaN           NaN           NaN                NaN
+Always HOLD  2026-09-30  2026-11-20      1000000.0        0.0        0.0           NaN         NaN            NaN          NaN           NaN           NaN                NaN
+shuffle median -1.69% | real beats 2%
+ledger blocks 51 added 0
+[NbConvertApp] Converting notebook QNT_Trend_Regime_Model.ipynb to notebook
+C:\Users\hp\anaconda3\Lib\site-packages\nbformat\__init__.py:96: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  validate(nb)
+C:\Users\hp\anaconda3\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[NbConvertApp] Writing 125109 bytes to audit_results\QNT_Trend_Regime_Model_latest.ipynb
+trend ledger: 51 blocks, 0 added, valid=True
+OK 

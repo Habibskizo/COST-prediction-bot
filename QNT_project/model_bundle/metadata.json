@@ -1,0 +1,37 @@
+{
+  "model_version": "qnt-mlp-advanced-v1",
+  "features": [
+    "atr_pct",
+    "liq_prev_low",
+    "sma_ratio",
+    "mr_signal",
+    "mr_z20",
+    "mr_ma_gap_5_40",
+    "close_location",
+    "liq_prev_high",
+    "mr_z40",
+    "momentum20",
+    "volatility20",
+    "sweep_down",
+    "sweep_up",
+    "range_pct",
+    "log_ret10",
+    "bos_up",
+    "rsi14",
+    "log_ret5"
+  ],
+  "lookback": 3,
+  "temperature": 0.5304656888619745,
+  "theta": 0.03339417726083709,
+  "regime_cutoffs": {
+    "vol_low": 0.038688264135261816,
+    "vol_high": 0.059737970100644674
+  },
+  "trained_through": "2026-11-17",
+  "class_order": [
+    "SELL",
+    "HOLD",
+    "BUY"
+  ],
+  "calibration_rows": 448
+}

@@ -1,0 +1,21 @@
+{
+ "strategy": "v2 selected: Buy&Hold",
+ "rule": "target weight 1.0 (frozen/config_v2.json)",
+ "result": {
+  "start": "2026-10-01",
+  "end": "2026-11-20",
+  "final_usd": 1196427.6919069272,
+  "return_%": 19.64276919069272,
+  "cagr_%": 270.6470639609418,
+  "max_dd_%": -3.4845497883775556,
+  "sharpe_ann252": 6.525982472836742,
+  "trades": 1,
+  "fees_usd": 999.0009990009992,
+  "slippage_usd": 499.2508740634679,
+  "turnover_usd": 999000.9990009991,
+  "exposure_%": 100.0,
+  "open_units": 1085.5397771668931
+ },
+ "decisions": 36,
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+}

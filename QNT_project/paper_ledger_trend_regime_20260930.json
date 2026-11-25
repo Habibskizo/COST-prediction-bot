@@ -1,0 +1,818 @@
+[
+  {
+    "index": 0,
+    "data": {
+      "decision_date": "2026-09-30",
+      "fill_date": "2026-10-01",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.535551,
+      "target_weight": 0.114916,
+      "equity_close": 983096.44,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.693763+00:00"
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "815ad85b8c237470e2bbd826da25373699e9102b93c96450567b9b2b22ec4f46"
+  },
+  {
+    "index": 1,
+    "data": {
+      "decision_date": "2026-10-01",
+      "fill_date": "2026-10-02",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.547644,
+      "target_weight": 0.111084,
+      "equity_close": 983815.23,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.694303+00:00"
+    },
+    "prev_hash": "815ad85b8c237470e2bbd826da25373699e9102b93c96450567b9b2b22ec4f46",
+    "hash": "4474d7110b4acf00042785ca01a2ebd520b47759bf3b24c073cdd896feb58bdf"
+  },
+  {
+    "index": 2,
+    "data": {
+      "decision_date": "2026-10-02",
+      "fill_date": "2026-10-03",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.554182,
+      "target_weight": 0.111079,
+      "equity_close": 987979.29,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.694659+00:00"
+    },
+    "prev_hash": "4474d7110b4acf00042785ca01a2ebd520b47759bf3b24c073cdd896feb58bdf",
+    "hash": "c4f83f4e17a09a77748b08c2d6cb2738e626a9f5db8d95c6b3d3e3aa25ea93fa"
+  },
+  {
+    "index": 3,
+    "data": {
+      "decision_date": "2026-10-03",
+      "fill_date": "2026-10-04",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.551533,
+      "target_weight": 0.111579,
+      "equity_close": 986354.53,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.694983+00:00"
+    },
+    "prev_hash": "c4f83f4e17a09a77748b08c2d6cb2738e626a9f5db8d95c6b3d3e3aa25ea93fa",
+    "hash": "88f5caa79ff36181d46d44b40d7458178bdb9e30aa11adbe51d5425b03d86b3a"
+  },
+  {
+    "index": 4,
+    "data": {
+      "decision_date": "2026-10-04",
+      "fill_date": "2026-10-05",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.569872,
+      "target_weight": 0.111152,
+      "equity_close": 990386.02,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.695308+00:00"
+    },
+    "prev_hash": "88f5caa79ff36181d46d44b40d7458178bdb9e30aa11adbe51d5425b03d86b3a",
+    "hash": "5418bef97ca33097294d8f5cb84c6aa4fe20929fd58e79657e10b3577d29c6a7"
+  },
+  {
+    "index": 5,
+    "data": {
+      "decision_date": "2026-10-05",
+      "fill_date": "2026-10-06",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.564335,
+      "target_weight": 0.112352,
+      "equity_close": 991507.9,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.695639+00:00"
+    },
+    "prev_hash": "5418bef97ca33097294d8f5cb84c6aa4fe20929fd58e79657e10b3577d29c6a7",
+    "hash": "27f6c0027d12bc5db622034ee2d21cadfbddd3153dbcb779970fdcb5a04c5389"
+  },
+  {
+    "index": 6,
+    "data": {
+      "decision_date": "2026-10-06",
+      "fill_date": "2026-10-07",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.574122,
+      "target_weight": 0.112493,
+      "equity_close": 986480.71,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.696066+00:00"
+    },
+    "prev_hash": "27f6c0027d12bc5db622034ee2d21cadfbddd3153dbcb779970fdcb5a04c5389",
+    "hash": "0de7a80596369657aa66d6fbfc8367e2a594c35e8a7fc25f3410d19bf87e8f35"
+  },
+  {
+    "index": 7,
+    "data": {
+      "decision_date": "2026-10-07",
+      "fill_date": "2026-10-08",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.629211,
+      "target_weight": 0.111711,
+      "equity_close": 979817.1,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.696668+00:00"
+    },
+    "prev_hash": "0de7a80596369657aa66d6fbfc8367e2a594c35e8a7fc25f3410d19bf87e8f35",
+    "hash": "d0d234c63f346143bc7770266d8b458a7ac81af2100175431c49295a7d4173ae"
+  },
+  {
+    "index": 8,
+    "data": {
+      "decision_date": "2026-10-08",
+      "fill_date": "2026-10-09",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.642308,
+      "target_weight": 0.110275,
+      "equity_close": 984627.5,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.697148+00:00"
+    },
+    "prev_hash": "d0d234c63f346143bc7770266d8b458a7ac81af2100175431c49295a7d4173ae",
+    "hash": "ba82deafc428b2bfa04857483dbc993b0393a597a9a3d1ce120d05e1bf399b05"
+  },
+  {
+    "index": 9,
+    "data": {
+      "decision_date": "2026-10-09",
+      "fill_date": "2026-10-10",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.641332,
+      "target_weight": 0.110321,
+      "equity_close": 981160.22,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.697540+00:00"
+    },
+    "prev_hash": "ba82deafc428b2bfa04857483dbc993b0393a597a9a3d1ce120d05e1bf399b05",
+    "hash": "302189cd222cc4b10a1f45b3356f8477e72c5764c71d3ede7c1afcd358bbe21d"
+  },
+  {
+    "index": 10,
+    "data": {
+      "decision_date": "2026-10-10",
+      "fill_date": "2026-10-11",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.651941,
+      "target_weight": 0.110123,
+      "equity_close": 980419.74,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.698055+00:00"
+    },
+    "prev_hash": "302189cd222cc4b10a1f45b3356f8477e72c5764c71d3ede7c1afcd358bbe21d",
+    "hash": "2dc8a31b995d973a19a2eaf46b91d126797c1785f06248c595a47f1b6e6ec97f"
+  },
+  {
+    "index": 11,
+    "data": {
+      "decision_date": "2026-10-11",
+      "fill_date": "2026-10-12",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.609237,
+      "target_weight": 0.109744,
+      "equity_close": 975632.42,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.698488+00:00"
+    },
+    "prev_hash": "2dc8a31b995d973a19a2eaf46b91d126797c1785f06248c595a47f1b6e6ec97f",
+    "hash": "3be4da8cb7cc4f1c27af69dc1a9360a64653ce2785e6a238edd406632aa91e4d"
+  },
+  {
+    "index": 12,
+    "data": {
+      "decision_date": "2026-10-12",
+      "fill_date": "2026-10-13",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.620525,
+      "target_weight": 0.108881,
+      "equity_close": 969065.97,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.698884+00:00"
+    },
+    "prev_hash": "3be4da8cb7cc4f1c27af69dc1a9360a64653ce2785e6a238edd406632aa91e4d",
+    "hash": "08a4b13c88c641fb61151dd818f7b24c951846259d4c25f2f79195ffcdf1642b"
+  },
+  {
+    "index": 13,
+    "data": {
+      "decision_date": "2026-10-13",
+      "fill_date": "2026-10-14",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.615417,
+      "target_weight": 0.108318,
+      "equity_close": 966975.07,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.699268+00:00"
+    },
+    "prev_hash": "08a4b13c88c641fb61151dd818f7b24c951846259d4c25f2f79195ffcdf1642b",
+    "hash": "e50d2be31b2e995b1835323a549fed0b100a2feb11d408fe0b39e27ac8c5bc35"
+  },
+  {
+    "index": 14,
+    "data": {
+      "decision_date": "2026-10-14",
+      "fill_date": "2026-10-15",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.601364,
+      "target_weight": 0.111025,
+      "equity_close": 966915.43,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.699626+00:00"
+    },
+    "prev_hash": "e50d2be31b2e995b1835323a549fed0b100a2feb11d408fe0b39e27ac8c5bc35",
+    "hash": "9ed46c0425151679f7c07c2aaa7d533ccc8fa60780f166e29fc84f392c0f0b94"
+  },
+  {
+    "index": 15,
+    "data": {
+      "decision_date": "2026-10-15",
+      "fill_date": "2026-10-16",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.626265,
+      "target_weight": 0.111096,
+      "equity_close": 965456.75,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.699991+00:00"
+    },
+    "prev_hash": "9ed46c0425151679f7c07c2aaa7d533ccc8fa60780f166e29fc84f392c0f0b94",
+    "hash": "37221b1e6f4f4879e01c04c0fb08ee8575105cb3d933e0873545311bbbb1d8c6"
+  },
+  {
+    "index": 16,
+    "data": {
+      "decision_date": "2026-10-16",
+      "fill_date": "2026-10-17",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.616054,
+      "target_weight": 0.128214,
+      "equity_close": 963394.01,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.700751+00:00"
+    },
+    "prev_hash": "37221b1e6f4f4879e01c04c0fb08ee8575105cb3d933e0873545311bbbb1d8c6",
+    "hash": "013b34bc50b27f48b71212034371d22e430dcec2867254d3de3e307e84a2c43e"
+  },
+  {
+    "index": 17,
+    "data": {
+      "decision_date": "2026-10-17",
+      "fill_date": "2026-10-18",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.556988,
+      "target_weight": 0.271365,
+      "equity_close": 958412.84,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.701226+00:00"
+    },
+    "prev_hash": "013b34bc50b27f48b71212034371d22e430dcec2867254d3de3e307e84a2c43e",
+    "hash": "9606cc2e9776241fa55e8f0a0938b1cff4c87efdda6e14ab9864012ff059275e"
+  },
+  {
+    "index": 18,
+    "data": {
+      "decision_date": "2026-10-18",
+      "fill_date": "2026-10-19",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.544631,
+      "target_weight": 0.33625,
+      "equity_close": 961705.31,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.701618+00:00"
+    },
+    "prev_hash": "9606cc2e9776241fa55e8f0a0938b1cff4c87efdda6e14ab9864012ff059275e",
+    "hash": "af5bc83c540efc9415614675aab06e554da81bd5d0433238d1f7c75ba25bbe14"
+  },
+  {
+    "index": 19,
+    "data": {
+      "decision_date": "2026-10-19",
+      "fill_date": "2026-10-20",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.52006,
+      "target_weight": 0.41007,
+      "equity_close": 962264.11,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.702006+00:00"
+    },
+    "prev_hash": "af5bc83c540efc9415614675aab06e554da81bd5d0433238d1f7c75ba25bbe14",
+    "hash": "cfb4470ec829bcedce06d0c1b926502aa7ba20ac299f9173d9bfd73924138c1f"
+  },
+  {
+    "index": 20,
+    "data": {
+      "decision_date": "2026-10-20",
+      "fill_date": "2026-10-21",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.515407,
+      "target_weight": 0.444633,
+      "equity_close": 982235.02,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.702510+00:00"
+    },
+    "prev_hash": "cfb4470ec829bcedce06d0c1b926502aa7ba20ac299f9173d9bfd73924138c1f",
+    "hash": "9fd2babeb395cdef4f0feb1c824fb2ef862495d55adca007eb53bd3d3ad1d6da"
+  },
+  {
+    "index": 21,
+    "data": {
+      "decision_date": "2026-10-21",
+      "fill_date": "2026-10-22",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.509974,
+      "target_weight": 0.57049,
+      "equity_close": 933982.87,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.702898+00:00"
+    },
+    "prev_hash": "9fd2babeb395cdef4f0feb1c824fb2ef862495d55adca007eb53bd3d3ad1d6da",
+    "hash": "06c2139a993c9f4910f16853faeaa32d8af6ad08c3a34aea10e380ff85619143"
+  },
+  {
+    "index": 22,
+    "data": {
+      "decision_date": "2026-10-22",
+      "fill_date": "2026-10-23",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.495558,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.703278+00:00"
+    },
+    "prev_hash": "06c2139a993c9f4910f16853faeaa32d8af6ad08c3a34aea10e380ff85619143",
+    "hash": "7be700421b096126c0614364be6630d87e424eeb7f050bea794c18432645c4ed"
+  },
+  {
+    "index": 23,
+    "data": {
+      "decision_date": "2026-10-23",
+      "fill_date": "2026-10-24",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.497772,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.703660+00:00"
+    },
+    "prev_hash": "7be700421b096126c0614364be6630d87e424eeb7f050bea794c18432645c4ed",
+    "hash": "b29f6c80bf091f8b3d07656e2cfd0bdff0498e281b402fa957275f99e352e051"
+  },
+  {
+    "index": 24,
+    "data": {
+      "decision_date": "2026-10-24",
+      "fill_date": "2026-10-25",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.436573,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.704133+00:00"
+    },
+    "prev_hash": "b29f6c80bf091f8b3d07656e2cfd0bdff0498e281b402fa957275f99e352e051",
+    "hash": "1cefc7113178ab265e54ec0816b1c264c90f58da6fc72c58a5c68a361b8bfc1c"
+  },
+  {
+    "index": 25,
+    "data": {
+      "decision_date": "2026-10-25",
+      "fill_date": "2026-10-26",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.440466,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.704533+00:00"
+    },
+    "prev_hash": "1cefc7113178ab265e54ec0816b1c264c90f58da6fc72c58a5c68a361b8bfc1c",
+    "hash": "949bb69bbf844eb3b3ad30bed30cbc16cece3cace91b5fd8b8fe4115869dbf28"
+  },
+  {
+    "index": 26,
+    "data": {
+      "decision_date": "2026-10-26",
+      "fill_date": "2026-10-27",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.432272,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.704913+00:00"
+    },
+    "prev_hash": "949bb69bbf844eb3b3ad30bed30cbc16cece3cace91b5fd8b8fe4115869dbf28",
+    "hash": "4e5ec79b84b665fa9d6a157a8135af00e1499bb3910ca23be27da8f57531d8ee"
+  },
+  {
+    "index": 27,
+    "data": {
+      "decision_date": "2026-10-27",
+      "fill_date": "2026-10-28",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.334732,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.705272+00:00"
+    },
+    "prev_hash": "4e5ec79b84b665fa9d6a157a8135af00e1499bb3910ca23be27da8f57531d8ee",
+    "hash": "77f164a11559436bcbc6648847a3c4af8df8efe9894179d39660443f4527bb6e"
+  },
+  {
+    "index": 28,
+    "data": {
+      "decision_date": "2026-10-28",
+      "fill_date": "2026-10-29",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.342053,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.705633+00:00"
+    },
+    "prev_hash": "77f164a11559436bcbc6648847a3c4af8df8efe9894179d39660443f4527bb6e",
+    "hash": "d0cc9fc9019054821c08dc0506557d0962c321e9862829f0315d67d29764a8b6"
+  },
+  {
+    "index": 29,
+    "data": {
+      "decision_date": "2026-10-29",
+      "fill_date": "2026-10-30",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.370244,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.705989+00:00"
+    },
+    "prev_hash": "d0cc9fc9019054821c08dc0506557d0962c321e9862829f0315d67d29764a8b6",
+    "hash": "7e97174a0d559f5ec277732804c65a705db775ad6da65f763c786aff5fe6b2d4"
+  },
+  {
+    "index": 30,
+    "data": {
+      "decision_date": "2026-10-30",
+      "fill_date": "2026-10-31",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.374972,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.706348+00:00"
+    },
+    "prev_hash": "7e97174a0d559f5ec277732804c65a705db775ad6da65f763c786aff5fe6b2d4",
+    "hash": "1ea8f1e89cb99f62c6c7b97b18dd0bbc706ebd3630e7de4e1dec9f7c8fedf75f"
+  },
+  {
+    "index": 31,
+    "data": {
+      "decision_date": "2026-10-31",
+      "fill_date": "2026-11-01",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.352117,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.706700+00:00"
+    },
+    "prev_hash": "1ea8f1e89cb99f62c6c7b97b18dd0bbc706ebd3630e7de4e1dec9f7c8fedf75f",
+    "hash": "bfeaa21895cd70fbfeecf49cd3bf38cf1350fb8e183ba151742c3857f3341142"
+  },
+  {
+    "index": 32,
+    "data": {
+      "decision_date": "2026-11-01",
+      "fill_date": "2026-11-02",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.335325,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.707067+00:00"
+    },
+    "prev_hash": "bfeaa21895cd70fbfeecf49cd3bf38cf1350fb8e183ba151742c3857f3341142",
+    "hash": "0052f18bba1ca169c3324ef8fb273f8ac320c1f0afb611bc71f8396fadf4e71d"
+  },
+  {
+    "index": 33,
+    "data": {
+      "decision_date": "2026-11-02",
+      "fill_date": "2026-11-03",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.356698,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.707418+00:00"
+    },
+    "prev_hash": "0052f18bba1ca169c3324ef8fb273f8ac320c1f0afb611bc71f8396fadf4e71d",
+    "hash": "0ef9b88c66c5881fa9257e467e0397ce1c0ec43163bc7f2f31c92207746bae55"
+  },
+  {
+    "index": 34,
+    "data": {
+      "decision_date": "2026-11-03",
+      "fill_date": "2026-11-04",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.350291,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.707769+00:00"
+    },
+    "prev_hash": "0ef9b88c66c5881fa9257e467e0397ce1c0ec43163bc7f2f31c92207746bae55",
+    "hash": "0065f13aa7e948109e54037f55c17c48c2b9c3997cff2afdf565a3adbb0a5fc0"
+  },
+  {
+    "index": 35,
+    "data": {
+      "decision_date": "2026-11-04",
+      "fill_date": "2026-11-05",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.366855,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.708119+00:00"
+    },
+    "prev_hash": "0065f13aa7e948109e54037f55c17c48c2b9c3997cff2afdf565a3adbb0a5fc0",
+    "hash": "5f7925a625fb684f38ca8e88efb970e21ab2c987da70b7df2394264b7a90aa44"
+  },
+  {
+    "index": 36,
+    "data": {
+      "decision_date": "2026-11-05",
+      "fill_date": "2026-11-06",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.40241,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.708471+00:00"
+    },
+    "prev_hash": "5f7925a625fb684f38ca8e88efb970e21ab2c987da70b7df2394264b7a90aa44",
+    "hash": "117d40c316df83ff87e482148af66dc095792ac6552291b5f027c01772bc8752"
+  },
+  {
+    "index": 37,
+    "data": {
+      "decision_date": "2026-11-06",
+      "fill_date": "2026-11-07",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.382879,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.708819+00:00"
+    },
+    "prev_hash": "117d40c316df83ff87e482148af66dc095792ac6552291b5f027c01772bc8752",
+    "hash": "8667e7df2223c021bed215a14f1f8a7e6f8c977ce81f87a263a5940f5ac64322"
+  },
+  {
+    "index": 38,
+    "data": {
+      "decision_date": "2026-11-07",
+      "fill_date": "2026-11-08",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.374039,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.709167+00:00"
+    },
+    "prev_hash": "8667e7df2223c021bed215a14f1f8a7e6f8c977ce81f87a263a5940f5ac64322",
+    "hash": "ec5eb09d225cad91b0c508f4d20db00f6af1a28d709ebb4d8ba7d03088e57774"
+  },
+  {
+    "index": 39,
+    "data": {
+      "decision_date": "2026-11-08",
+      "fill_date": "2026-11-09",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.378916,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.709518+00:00"
+    },
+    "prev_hash": "ec5eb09d225cad91b0c508f4d20db00f6af1a28d709ebb4d8ba7d03088e57774",
+    "hash": "33ef7cbf85cdfabdc241d727df83b64c7e95be5af06962d3a38bd41c569a2637"
+  },
+  {
+    "index": 40,
+    "data": {
+      "decision_date": "2026-11-09",
+      "fill_date": "2026-11-10",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.401899,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.709867+00:00"
+    },
+    "prev_hash": "33ef7cbf85cdfabdc241d727df83b64c7e95be5af06962d3a38bd41c569a2637",
+    "hash": "e92db9f6b7b33db1b307abe5f71c2e75dee35069b859b58b90bc2b8f9a36013f"
+  },
+  {
+    "index": 41,
+    "data": {
+      "decision_date": "2026-11-10",
+      "fill_date": "2026-11-11",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.456617,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.710215+00:00"
+    },
+    "prev_hash": "e92db9f6b7b33db1b307abe5f71c2e75dee35069b859b58b90bc2b8f9a36013f",
+    "hash": "85fe4c2e8996e23fb370e6eed8322d45ffe0097942954fb0154ba267614a6d5c"
+  },
+  {
+    "index": 42,
+    "data": {
+      "decision_date": "2026-11-11",
+      "fill_date": "2026-11-12",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.453667,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.710562+00:00"
+    },
+    "prev_hash": "85fe4c2e8996e23fb370e6eed8322d45ffe0097942954fb0154ba267614a6d5c",
+    "hash": "df10de2be9d674a27d6eff097691f3782b60a5f7d9a014dadf97964497813928"
+  },
+  {
+    "index": 43,
+    "data": {
+      "decision_date": "2026-11-12",
+      "fill_date": "2026-11-13",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.474924,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.710912+00:00"
+    },
+    "prev_hash": "df10de2be9d674a27d6eff097691f3782b60a5f7d9a014dadf97964497813928",
+    "hash": "82b33576d32a88caeb64a902cc2a7b895249d781c0f52f6148c09203c474f50c"
+  },
+  {
+    "index": 44,
+    "data": {
+      "decision_date": "2026-11-13",
+      "fill_date": "2026-11-14",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.479324,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.711275+00:00"
+    },
+    "prev_hash": "82b33576d32a88caeb64a902cc2a7b895249d781c0f52f6148c09203c474f50c",
+    "hash": "44eb8040d1f9592e4352dccf7e17b5564320734edace370c7652edef1a18d6a5"
+  },
+  {
+    "index": 45,
+    "data": {
+      "decision_date": "2026-11-14",
+      "fill_date": "2026-11-15",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.494136,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.711641+00:00"
+    },
+    "prev_hash": "44eb8040d1f9592e4352dccf7e17b5564320734edace370c7652edef1a18d6a5",
+    "hash": "9fcde87b6a82c5b5eb654ac6021a6f3d10d9f492aa5621b04038e615a8301733"
+  },
+  {
+    "index": 46,
+    "data": {
+      "decision_date": "2026-11-15",
+      "fill_date": "2026-11-16",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.465211,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.712003+00:00"
+    },
+    "prev_hash": "9fcde87b6a82c5b5eb654ac6021a6f3d10d9f492aa5621b04038e615a8301733",
+    "hash": "41ebebd71a06a0a0e21c57714cf7163a50f87bd8945ee141c18353f27d16ded6"
+  },
+  {
+    "index": 47,
+    "data": {
+      "decision_date": "2026-11-16",
+      "fill_date": "2026-11-17",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.459589,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.712353+00:00"
+    },
+    "prev_hash": "41ebebd71a06a0a0e21c57714cf7163a50f87bd8945ee141c18353f27d16ded6",
+    "hash": "2050361a2732d71acb1b2a2758a9c974ec373ebed28fde13d19fb77d2025081c"
+  },
+  {
+    "index": 48,
+    "data": {
+      "decision_date": "2026-11-17",
+      "fill_date": "2026-11-18",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.464783,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.712701+00:00"
+    },
+    "prev_hash": "2050361a2732d71acb1b2a2758a9c974ec373ebed28fde13d19fb77d2025081c",
+    "hash": "85f612d2bce89bc680753044190484ad0a9f62f1f3b8f5028f5774e3006bf431"
+  },
+  {
+    "index": 49,
+    "data": {
+      "decision_date": "2026-11-18",
+      "fill_date": "2026-11-19",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.429186,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.713111+00:00"
+    },
+    "prev_hash": "85f612d2bce89bc680753044190484ad0a9f62f1f3b8f5028f5774e3006bf431",
+    "hash": "bce34eaf86afa364888f7009b493f9ee6d58111bf0f7573b58f0a2b8ecaa1444"
+  },
+  {
+    "index": 50,
+    "data": {
+      "decision_date": "2026-11-19",
+      "fill_date": "2026-11-20",
+      "model": "trend-regime LR (H=5)",
+      "p_up": 0.425712,
+      "target_weight": 0.0,
+      "equity_close": 933214.65,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "designed_blind": false,
+      "recorded_utc": "2026-11-21T14:20:18.713510+00:00"
+    },
+    "prev_hash": "bce34eaf86afa364888f7009b493f9ee6d58111bf0f7573b58f0a2b8ecaa1444",
+    "hash": "173a00a173c261ae5d75e636ff0688ae3baf9d7b5dde3a46d89e6732e3892846"
+  }
+]

@@ -1,0 +1,252 @@
+{
+ "window": "review_2026-10-01_2026-11-30",
+ "decisions": [
+  "2026-10-01",
+  "2026-11-20"
+ ],
+ "data_end": "2026-11-20",
+ "initial_usd": 1000000.0,
+ "refit_A": {
+  "boundary": "2026-10-01",
+  "train_rows": 9877,
+  "fit_rows": 8394,
+  "inner_val_rows": 1482,
+  "last_train_outcome": "2026-09-30",
+  "theta": 0.009616053396297154,
+  "atr_extreme": 0.04931058367252901,
+  "class_counts_SHB": [
+   2251,
+   5172,
+   2454
+  ],
+  "epochs": [
+   43,
+   41,
+   35,
+   36,
+   32
+  ]
+ },
+ "refit_B": {
+  "boundary": "2026-10-01",
+  "train_rows": 9895,
+  "last_train_outcome": "2026-09-30"
+ },
+ "portfolio": {
+  "Track A FULL": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "fees_usd": 0.0,
+   "slippage_usd": 0.0,
+   "turnover_usd": 0.0,
+   "open_units": 0.0,
+   "cash": 1000000.0,
+   "liquidation_value": 1000000.0,
+   "closed_trades": 0,
+   "win_rate_%": NaN,
+   "executions": 0,
+   "exposure_%": 0.0
+  },
+  "Track A NN": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "fees_usd": 0.0,
+   "slippage_usd": 0.0,
+   "turnover_usd": 0.0,
+   "open_units": 0.0,
+   "cash": 1000000.0,
+   "liquidation_value": 1000000.0,
+   "closed_trades": 0,
+   "win_rate_%": NaN,
+   "executions": 0
+  },
+  "Track A AMD": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "fees_usd": 0.0,
+   "slippage_usd": 0.0,
+   "turnover_usd": 0.0,
+   "open_units": 0.0,
+   "cash": 1000000.0,
+   "liquidation_value": 1000000.0,
+   "closed_trades": 0,
+   "win_rate_%": NaN,
+   "executions": 0
+  },
+  "Buy&Hold": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1196427.6919069272,
+   "return_%": 19.64276919069272,
+   "cagr_%": 270.6470639609418,
+   "max_dd_%": -3.4845497883775556,
+   "sharpe_ann252": 6.525982472836742
+  },
+  "Track B": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1147377.7487622167,
+   "return_%": 14.737774876221653,
+   "cagr_%": 172.9954584737937,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 5.187870242162511,
+   "trades": 9,
+   "fees_usd": 9609.73032588842,
+   "slippage_usd": 4804.618766531483,
+   "turnover_usd": 9609730.325888418,
+   "exposure_%": 75.0,
+   "open_units": 1041.0359055902566
+  },
+  "Donchian 20/10": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1171426.8111396087,
+   "return_%": 17.14268111396087,
+   "cagr_%": 217.66125112181163,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 5.784875309493541,
+   "trades": 1,
+   "fees_usd": 999.0009990009991,
+   "slippage_usd": 499.2508740634678,
+   "turnover_usd": 999000.999000999,
+   "exposure_%": 91.66666666666666,
+   "open_units": 1062.856040639636
+  },
+  "SMA50 vol-target": {
+   "start": "2026-10-01",
+   "end": "2026-11-20",
+   "final_usd": 1171426.8111396087,
+   "return_%": 17.14268111396087,
+   "cagr_%": 217.66125112181163,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 5.784875309493541,
+   "trades": 1,
+   "fees_usd": 999.0009990009991,
+   "slippage_usd": 499.2508740634678,
+   "turnover_usd": 999000.999000999,
+   "exposure_%": 91.66666666666666,
+   "open_units": 1062.856040639636
+  },
+  "Track A FULL shuffled": {
+   "runs": 200,
+   "median_final_usd": 1000000.0,
+   "p5": 1000000.0,
+   "p95": 1000000.0,
+   "share_real_beats": 0.0,
+   "share_real_ties": 1.0
+  }
+ },
+ "classification": {
+  "trackA": {
+   "n": 36,
+   "class_share_SHB": [
+    0.1389,
+    0.5,
+    0.3611
+   ],
+   "accuracy": 0.5,
+   "majority_baseline(train majority)": 0.5,
+   "balanced_acc": 0.3333333333333333,
+   "chance_balanced_acc": 0.3333333333333333,
+   "macro_f1": 0.2222222222222222,
+   "precision_SHB": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "recall_SHB": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "confusion_rows_true_SHB": [
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     18,
+     0
+    ],
+    [
+     0,
+     13,
+     0
+    ]
+   ],
+   "log_loss": 1.0735151767730713,
+   "log_loss_in_window_prior(optimistic)": 0.9885683036977367,
+   "directional_signals": 0,
+   "directional_accuracy": NaN,
+   "pred_share_SHB": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "trackB": {
+   "n": 35,
+   "up_share": 0.6571428571428571,
+   "accuracy": 0.6857142857142857,
+   "majority_baseline(train maj=1)": 0.6571428571428571,
+   "always_up_acc": 0.6571428571428571,
+   "balanced_acc": 0.6213768115942029,
+   "macro_f1": 0.6258503401360545,
+   "prec_up": 0.7307692307692307,
+   "rec_up": 0.8260869565217391,
+   "prec_down": 0.5555555555555556,
+   "rec_down": 0.4166666666666667,
+   "log_loss": 0.6561855126526369,
+   "brier": 0.2316990844965776,
+   "pred_up_share": 0.7428571428571429,
+   "p_acc>majority": 0.4367437065018992,
+   "confusion[[TN,FP],[FN,TP]]": [
+    [
+     5,
+     7
+    ],
+    [
+     4,
+     19
+    ]
+   ]
+  }
+ },
+ "pending_forward_signal": {
+  "decision_date": "2026-11-20",
+  "A_probs_SHB": [
+   0.2985,
+   0.4794,
+   0.2221
+  ],
+  "B_p_up": 0.6117
+ },
+ "env": {
+  "python": "3.14.6",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.0",
+  "tensorflow": "2.22.0rc0",
+  "scipy": "1.18.0",
+  "yfinance": "1.8.0"
+ },
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+ "runtime_s": 392
+}

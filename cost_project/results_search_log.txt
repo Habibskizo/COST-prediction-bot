@@ -1,0 +1,48 @@
+feature rows 1987-06-17 -> 2026-11-20 9934
+B H=1 LR(0.01) val BA=0.5120
+B H=1 LR(0.1) val BA=0.5145
+B H=1 LR(1.0) val BA=0.5159
+B H=1 HGB(2) val BA=0.5429
+B H=1 HGB(3) val BA=0.5237
+B H=1 RF(20) val BA=0.5089
+B H=1 RF(50) val BA=0.5215
+B H=3 LR(0.01) val BA=0.4962
+B H=3 LR(0.1) val BA=0.5016
+B H=3 LR(1.0) val BA=0.4978
+B H=3 HGB(2) val BA=0.5118
+B H=3 HGB(3) val BA=0.5156
+B H=3 RF(20) val BA=0.5040
+B H=3 RF(50) val BA=0.4997
+B H=5 LR(0.01) val BA=0.4867
+B H=5 LR(0.1) val BA=0.4875
+B H=5 LR(1.0) val BA=0.4855
+B H=5 HGB(2) val BA=0.5414
+B H=5 HGB(3) val BA=0.5351
+B H=5 RF(20) val BA=0.5237
+B H=5 RF(50) val BA=0.5185
+FROZEN B: {'track': 'B', 'H': 1, 'model': 'HGB', 'param': 2, 'val_balanced_acc': 0.5429344797388742, 'val_accuracy': 0.549800796812749, 'val_p_acc>majority': 4.909547796495991e-07, 'selection': '21-config grid, val 2012-2015 balanced accuracy, ties LR<HGB<RF', 'env': {'python': '3.14.6', 'numpy': '2.4.6', 'pandas': '3.1.1', 'scikit-learn': '1.9.0', 'tensorflow': '2.22.0rc0', 'scipy': '1.18.0', 'yfinance': '1.8.0'}, 'data_sha': '83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23'}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795274909.026485    4200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795274917.898068    4200 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\hp\anaconda3\Lib\site-packages\keras\src\backend\common\global_state.py:87: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+I0000 00:00:1795274928.362586    4200 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+A trial 1/16 lb=20 dr=0.3 l2=0.0001 lr=0.001 BA=0.3411 (65s)
+A trial 2/16 lb=5 dr=0.3 l2=0.0001 lr=0.001 BA=0.3399 (52s)
+A trial 3/16 lb=20 dr=0.5 l2=0.001 lr=0.0003 BA=0.3381 (72s)
+A trial 4/16 lb=20 dr=0.5 l2=0.01 lr=0.0003 BA=0.3518 (119s)
+A trial 5/16 lb=20 dr=0.2 l2=0.0001 lr=0.001 BA=0.3409 (50s)
+A trial 6/16 lb=10 dr=0.3 l2=0.0001 lr=0.0003 BA=0.3380 (66s)
+A trial 7/16 lb=20 dr=0.5 l2=0.0001 lr=0.0003 BA=0.3357 (64s)
+A trial 8/16 lb=5 dr=0.3 l2=0.001 lr=0.001 BA=0.3444 (81s)
+A trial 9/16 lb=20 dr=0.2 l2=0.0001 lr=0.0003 BA=0.3375 (73s)
+A trial 10/16 lb=3 dr=0.5 l2=0.001 lr=0.001 BA=0.3383 (116s)
+A trial 11/16 lb=10 dr=0.3 l2=0.01 lr=0.001 BA=0.3401 (94s)
+A trial 12/16 lb=5 dr=0.5 l2=0.0001 lr=0.0003 BA=0.3420 (119s)
+A trial 13/16 lb=3 dr=0.2 l2=0.0001 lr=0.0003 BA=0.3474 (49s)
+A trial 14/16 lb=10 dr=0.2 l2=0.01 lr=0.001 BA=0.3477 (43s)
+A trial 15/16 lb=3 dr=0.3 l2=0.01 lr=0.0003 BA=0.3459 (91s)
+A trial 16/16 lb=20 dr=0.5 l2=0.001 lr=0.001 BA=0.3395 (52s)
+FROZEN A: {'track': 'A', 'lookback': 20, 'dropout': 0.5, 'l2': 0.01, 'lr': 0.0003, 'val_balanced_acc': 0.3518409788305214, 'val_ba_std': 0.007913379696480032, 'chance': 0.3333333333333333, 'selection': '16-trial grid random.Random(0), purged, val 2012-2015, 3 seeds', 'env': {'python': '3.14.6', 'numpy': '2.4.6', 'pandas': '3.1.1', 'scikit-learn': '1.9.0', 'tensorflow': '2.22.0rc0', 'scipy': '1.18.0', 'yfinance': '1.8.0'}, 'data_sha': '83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23'}

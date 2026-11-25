@@ -1,0 +1,1123 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "GENESIS",
+    "data": {
+      "project": "QNT/USD trading bot - Deep Learning, AMD/ICT strategies, multi-agent decisions",
+      "author": "Elhabib EL OUAJRI",
+      "description": "GSTR S3 Deep Learning project, simulated trading with 1,000,000 USD virtual budget",
+      "python": "3.14.6",
+      "platform": "Windows-11-10.0.22621-SP0",
+      "local_time": "2026-11-11T18:36:47+01:00",
+      "timezone": "Morocco Standard Time"
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "78e12bdaee8241e54e60fd001ff2127c5aaa827d31bea07ead8b14328879748c"
+  },
+  {
+    "index": 1,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_USD_1D_clean.csv",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_USD_1D_clean.csv",
+      "status": "NEW",
+      "sha256": "0909d25bc03de6792b8db0d9d39072836517be2e36e96cc5bd1d557d5d6196c8",
+      "previous_sha256": null,
+      "size_bytes": 484136,
+      "snapshot": "ledger_snapshots\\0909d25bc03de679_QNT_USD_1D_clean.csv",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "78e12bdaee8241e54e60fd001ff2127c5aaa827d31bea07ead8b14328879748c",
+    "hash": "30b220088620f4b99f70929fa5c2076786f8212c94735c3e301aa6fe91402b7f"
+  },
+  {
+    "index": 2,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "NEW",
+      "sha256": "cc5737713d9f9410976c097ce4371eec69566a13682a67095f5c8bff5b3602b9",
+      "previous_sha256": null,
+      "size_bytes": 73513,
+      "snapshot": "ledger_snapshots\\cc5737713d9f9410_Sth is cooking.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "30b220088620f4b99f70929fa5c2076786f8212c94735c3e301aa6fe91402b7f",
+    "hash": "74adc3481f2bb0e2ca8b42e02dd5c96e2be3865582aabe0eea77d620a96aed62"
+  },
+  {
+    "index": 3,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Untitled.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Untitled.ipynb",
+      "status": "NEW",
+      "sha256": "0ad4bba91e251753eee6603b63462bad7242a7b17f5169feb3be8ba1d0d57b8e",
+      "previous_sha256": null,
+      "size_bytes": 283628,
+      "snapshot": "ledger_snapshots\\0ad4bba91e251753_Untitled.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "74adc3481f2bb0e2ca8b42e02dd5c96e2be3865582aabe0eea77d620a96aed62",
+    "hash": "0131eeb51d0df18d3bd8990411dcf9e8fa34d99ffff6cfd4ac90d2aa846011f9"
+  },
+  {
+    "index": 4,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "code.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\code.ipynb",
+      "status": "NEW",
+      "sha256": "30be24eb986ef3286abbd349d9860671d811fe5d0a957d9f9e0776d2c3c380db",
+      "previous_sha256": null,
+      "size_bytes": 10001,
+      "snapshot": "ledger_snapshots\\30be24eb986ef328_code.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "0131eeb51d0df18d3bd8990411dcf9e8fa34d99ffff6cfd4ac90d2aa846011f9",
+    "hash": "960737c976b3c0a3ac2625e62bd804b45f9b928698acd6d8d076c0ce60ed4a35"
+  },
+  {
+    "index": 5,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "ledger_setup.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\ledger_setup.ipynb",
+      "status": "NEW",
+      "sha256": "e8950cd710fb012df319de41a02ed36e97a00c69fe889f0c961744ab544ba6be",
+      "previous_sha256": null,
+      "size_bytes": 9916,
+      "snapshot": "ledger_snapshots\\e8950cd710fb012d_ledger_setup.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "960737c976b3c0a3ac2625e62bd804b45f9b928698acd6d8d076c0ce60ed4a35",
+    "hash": "cfdc7c4d347a9213215fbcd3cfe533e59d13e6db07944cf23d9484f08be35909"
+  },
+  {
+    "index": 6,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "project_ledger.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\project_ledger.py",
+      "status": "NEW",
+      "sha256": "53ac73829ed21b9a29d4a6f70a0f142e87c6a281db1cce32b8c12d402c2b8534",
+      "previous_sha256": null,
+      "size_bytes": 6945,
+      "snapshot": "ledger_snapshots\\53ac73829ed21b9a_project_ledger.py",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "cfdc7c4d347a9213215fbcd3cfe533e59d13e6db07944cf23d9484f08be35909",
+    "hash": "05c4397f1ba8fc380b460b8e59eab61cc8a65c5f05b6618228c25d1cb6d344ee"
+  },
+  {
+    "index": 7,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Dataset chosen: QNT/USD daily (QNT_USD_1D_clean.csv), 2,983 rows",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "05c4397f1ba8fc380b460b8e59eab61cc8a65c5f05b6618228c25d1cb6d344ee",
+    "hash": "358cd424fe2223081d11454fef59af048cf50f22ba39039c1ec52decb54161f3"
+  },
+  {
+    "index": 8,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Python 3.12 + TensorFlow 2.21 environment created",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "358cd424fe2223081d11454fef59af048cf50f22ba39039c1ec52decb54161f3",
+    "hash": "4c2c729906c3883aaa05dbde11a9b8379f206c72b6b46fbb6595b8fbb3abc72d"
+  },
+  {
+    "index": 9,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Data loaded, cleaned and quality-checked",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "4c2c729906c3883aaa05dbde11a9b8379f206c72b6b46fbb6595b8fbb3abc72d",
+    "hash": "ce1f5c9e524a629e1e2dff821fce14a76aeb12082332a39831137a72396e3d55"
+  },
+  {
+    "index": 10,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Features built: base indicators, AMD and ICT rules",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "ce1f5c9e524a629e1e2dff821fce14a76aeb12082332a39831137a72396e3d55",
+    "hash": "9887260bd7abf807f2b2306debec84e10de379a3bd408d122b722dab174c860d"
+  },
+  {
+    "index": 11,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Neural network and walk-forward evaluation implemented",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "9887260bd7abf807f2b2306debec84e10de379a3bd408d122b722dab174c860d",
+    "hash": "338c78276884424d598e919289fa61edc9e46e9935b4b8dbed5c0a590f8eef80"
+  },
+  {
+    "index": 12,
+    "timestamp": "2026-11-11T18:51:22+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "338c78276884424d598e919289fa61edc9e46e9935b4b8dbed5c0a590f8eef80",
+    "hash": "d29a0bb76b7d745595db4da235c3819ef4f67ec9d4bdd643fbbad33853971a66"
+  },
+  {
+    "index": 13,
+    "timestamp": "2026-11-11T19:41:35+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "d29a0bb76b7d745595db4da235c3819ef4f67ec9d4bdd643fbbad33853971a66",
+    "hash": "caa8d724807229c3c45d653bb31b2d6a87ffe3e58b245efbcbcfd22a8d48ee77"
+  },
+  {
+    "index": 14,
+    "timestamp": "2026-11-11T20:39:14+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "caa8d724807229c3c45d653bb31b2d6a87ffe3e58b245efbcbcfd22a8d48ee77",
+    "hash": "ac7f0e24a429619ddeede33064883162f433e4d024648b26f4693f544103abb1"
+  },
+  {
+    "index": 15,
+    "timestamp": "2026-11-11T21:04:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "ac7f0e24a429619ddeede33064883162f433e4d024648b26f4693f544103abb1",
+    "hash": "47be03f2f15b96af5de90436cb5f13619f9c6a3ae1919cff682fe9db2ea03f92"
+  },
+  {
+    "index": 16,
+    "timestamp": "2026-11-11T21:05:53+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "47be03f2f15b96af5de90436cb5f13619f9c6a3ae1919cff682fe9db2ea03f92",
+    "hash": "0835855b4d0c48457cc052ab0fd0f6ef87fe3522a3ed60e8bd4fb570fac9d439"
+  },
+  {
+    "index": 17,
+    "timestamp": "2026-11-11T21:06:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "0835855b4d0c48457cc052ab0fd0f6ef87fe3522a3ed60e8bd4fb570fac9d439",
+    "hash": "e978157573ac10327a0a659106945f6c18b08601f665563fa3c5761d54bc1f56"
+  },
+  {
+    "index": 18,
+    "timestamp": "2026-11-11T21:06:27+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "e978157573ac10327a0a659106945f6c18b08601f665563fa3c5761d54bc1f56",
+    "hash": "4e36d80beaa562748ba7734a2cf3013ae533ffc57792b2cdecb37d953064c468"
+  },
+  {
+    "index": 19,
+    "timestamp": "2026-11-11T21:07:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "4e36d80beaa562748ba7734a2cf3013ae533ffc57792b2cdecb37d953064c468",
+    "hash": "ff55ae649c1bc27ad79643f82463b13cd0128a4e7460f76ef4b2a1e24eae144b"
+  },
+  {
+    "index": 20,
+    "timestamp": "2026-11-11T21:07:45+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "6b962d96608cb057204660097e093f22bc47ad68fb528f036aea77af9e2e6b1c",
+      "previous_sha256": "cc5737713d9f9410976c097ce4371eec69566a13682a67095f5c8bff5b3602b9",
+      "size_bytes": 207574,
+      "snapshot": "ledger_snapshots\\6b962d96608cb057_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "ff55ae649c1bc27ad79643f82463b13cd0128a4e7460f76ef4b2a1e24eae144b",
+    "hash": "b683baa0b9622c81ad911955f80f4307c86e836fe3409f92ba716fc57408209d"
+  },
+  {
+    "index": 21,
+    "timestamp": "2026-11-12T13:12:02+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "b683baa0b9622c81ad911955f80f4307c86e836fe3409f92ba716fc57408209d",
+    "hash": "8b590d959d7f82074b9250308f97a3ea5d9d0deed61d56a9f61a434b1efef589"
+  },
+  {
+    "index": 22,
+    "timestamp": "2026-11-12T13:38:10+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.4
+    },
+    "previous_hash": "8b590d959d7f82074b9250308f97a3ea5d9d0deed61d56a9f61a434b1efef589",
+    "hash": "86cbd6273444d61056ed4a48b73aed47023829ea25c0001416a223a32f5c5e9e"
+  },
+  {
+    "index": 23,
+    "timestamp": "2026-11-12T14:06:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "86cbd6273444d61056ed4a48b73aed47023829ea25c0001416a223a32f5c5e9e",
+    "hash": "26d2fc6cb92cb541f6e27582c4faed153b59d05094d4fb705fdcb9d807e154b2"
+  },
+  {
+    "index": 24,
+    "timestamp": "2026-11-12T14:18:07+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "26d2fc6cb92cb541f6e27582c4faed153b59d05094d4fb705fdcb9d807e154b2",
+    "hash": "f2c776e7894309544d9b918cb6ae72a769e9d2a10046811930eb02593741f66c"
+  },
+  {
+    "index": 25,
+    "timestamp": "2026-11-12T14:18:08+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "f2c776e7894309544d9b918cb6ae72a769e9d2a10046811930eb02593741f66c",
+    "hash": "6177e48b993d51b977e3353f531deb58ac73fcefa422eb3a049d08580b3dc799"
+  },
+  {
+    "index": 26,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "6177e48b993d51b977e3353f531deb58ac73fcefa422eb3a049d08580b3dc799",
+    "hash": "146b2e2aa39c77271f6a048983815b07cfa7d5ff2c9ce12d4d255d331b3d86f1"
+  },
+  {
+    "index": 27,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "146b2e2aa39c77271f6a048983815b07cfa7d5ff2c9ce12d4d255d331b3d86f1",
+    "hash": "3fa14be027ef31851b444f64c6777c93b667e4432b9ac53fd1f2675b21f8a1e9"
+  },
+  {
+    "index": 28,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "9df4da955bfada1730fcbf9211cff7ed23fddf0042ac7386922134db22e0c082",
+      "previous_sha256": "6b962d96608cb057204660097e093f22bc47ad68fb528f036aea77af9e2e6b1c",
+      "size_bytes": 437982,
+      "snapshot": "ledger_snapshots\\9df4da955bfada17_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "3fa14be027ef31851b444f64c6777c93b667e4432b9ac53fd1f2675b21f8a1e9",
+    "hash": "d8cbe6737bc92cb0887e5a6d9f3479d623f59de122861343aece4ce9d034bb1b"
+  },
+  {
+    "index": 29,
+    "timestamp": "2026-11-12T16:48:08+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "d8cbe6737bc92cb0887e5a6d9f3479d623f59de122861343aece4ce9d034bb1b",
+    "hash": "f1bbbff50d6982ccae273b6a333cfb21f4a7de17fabfaeec3a5118b78d9967d3"
+  },
+  {
+    "index": 30,
+    "timestamp": "2026-11-12T17:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "f1bbbff50d6982ccae273b6a333cfb21f4a7de17fabfaeec3a5118b78d9967d3",
+    "hash": "5ad316b4c01d1c11dbb8798171da0569b3c9e6b7c863927e146c2bd6e01a883e"
+  },
+  {
+    "index": 31,
+    "timestamp": "2026-11-12T17:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.4
+    },
+    "previous_hash": "5ad316b4c01d1c11dbb8798171da0569b3c9e6b7c863927e146c2bd6e01a883e",
+    "hash": "51e56571a761a5b94e67c745f01230c49ab32744528852fc4b9483341371679e"
+  },
+  {
+    "index": 32,
+    "timestamp": "2026-11-12T19:25:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "51e56571a761a5b94e67c745f01230c49ab32744528852fc4b9483341371679e",
+    "hash": "62a0c872c8a11cdde9197e791feb390a6a8ecc7e8a27511f7ff6482ca03ea3db"
+  },
+  {
+    "index": 33,
+    "timestamp": "2026-11-12T19:48:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "62a0c872c8a11cdde9197e791feb390a6a8ecc7e8a27511f7ff6482ca03ea3db",
+    "hash": "1c63208bfe8fd9fcb8c6fe090be5aef1170d943a59e03d3c8b91a7667240d7cc"
+  },
+  {
+    "index": 34,
+    "timestamp": "2026-11-12T19:48:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "1c63208bfe8fd9fcb8c6fe090be5aef1170d943a59e03d3c8b91a7667240d7cc",
+    "hash": "b168ab1d937c8a16a5493ca1d5355e681a1d92f9cec6d9bc524a1628cac40209"
+  },
+  {
+    "index": 35,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "b168ab1d937c8a16a5493ca1d5355e681a1d92f9cec6d9bc524a1628cac40209",
+    "hash": "2d7be7c7f7d14e3f06f10df44db77c9efc2ed77841cb623024ae6a99230de66d"
+  },
+  {
+    "index": 36,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "2d7be7c7f7d14e3f06f10df44db77c9efc2ed77841cb623024ae6a99230de66d",
+    "hash": "bc9cd6896b137f34fc491f438024bf9c0b289af4e0f7f9b4e9d88b9491cb8421"
+  },
+  {
+    "index": 37,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "38e36e3ba366842b00c4c49d0e45e2396d33ccb7a224c013512f87625886cf0d",
+      "previous_sha256": "9df4da955bfada1730fcbf9211cff7ed23fddf0042ac7386922134db22e0c082",
+      "size_bytes": 543819,
+      "snapshot": "ledger_snapshots\\38e36e3ba366842b_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "bc9cd6896b137f34fc491f438024bf9c0b289af4e0f7f9b4e9d88b9491cb8421",
+    "hash": "2b80a6086c2f028dbc879593b6de59a7a69b856fbf5766b785677c7b080c926f"
+  },
+  {
+    "index": 38,
+    "timestamp": "2026-11-14T15:58:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "2b80a6086c2f028dbc879593b6de59a7a69b856fbf5766b785677c7b080c926f",
+    "hash": "2a406a27da7710d34416ee5b1824072f3bddf420af2062004171f63e66374b0e"
+  },
+  {
+    "index": 39,
+    "timestamp": "2026-11-14T16:56:10+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.411
+    },
+    "previous_hash": "2a406a27da7710d34416ee5b1824072f3bddf420af2062004171f63e66374b0e",
+    "hash": "616421715c7e03e644ca55f01c9275c96deabe183ce8439e05de0995230dc431"
+  },
+  {
+    "index": 40,
+    "timestamp": "2026-11-14T18:28:04+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "616421715c7e03e644ca55f01c9275c96deabe183ce8439e05de0995230dc431",
+    "hash": "646ceb3463cd36dad61c6e06a443d738850062b4d46597795adfc337c6949afa"
+  },
+  {
+    "index": 41,
+    "timestamp": "2026-11-14T20:18:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "646ceb3463cd36dad61c6e06a443d738850062b4d46597795adfc337c6949afa",
+    "hash": "d6d868c75968da6cf8448835490a016482f66f836907068805e4084fcc4b7061"
+  },
+  {
+    "index": 42,
+    "timestamp": "2026-11-14T20:18:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "d6d868c75968da6cf8448835490a016482f66f836907068805e4084fcc4b7061",
+    "hash": "612b25687426fc39f0c812e4ba52773cbf422a44352332390e38896990706827"
+  },
+  {
+    "index": 43,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "612b25687426fc39f0c812e4ba52773cbf422a44352332390e38896990706827",
+    "hash": "3f8038a045f97719dd681ac708a5e3b6a03c9016aac82c2943b996fa9d7b9c94"
+  },
+  {
+    "index": 44,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.4
+    },
+    "previous_hash": "3f8038a045f97719dd681ac708a5e3b6a03c9016aac82c2943b996fa9d7b9c94",
+    "hash": "f2cbb7eb57cf4a22554f13e761b946da97b6f48b78a42d1d01b3d238256255f8"
+  },
+  {
+    "index": 45,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "f895e496423a7e50581b268d0c42058a0b1241b664bcbe52e2f723d34dfab5e3",
+      "previous_sha256": "38e36e3ba366842b00c4c49d0e45e2396d33ccb7a224c013512f87625886cf0d",
+      "size_bytes": 608931,
+      "snapshot": "ledger_snapshots\\f895e496423a7e50_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "f2cbb7eb57cf4a22554f13e761b946da97b6f48b78a42d1d01b3d238256255f8",
+    "hash": "2cb333fddc640d493eeb0f3c01e2ea9e6136bf34d466f5ba85a336a0688a9926"
+  },
+  {
+    "index": 46,
+    "timestamp": "2026-11-14T22:45:22+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.2,
+      "l2": 0.0001,
+      "lr": 0.0003
+    },
+    "previous_hash": "2cb333fddc640d493eeb0f3c01e2ea9e6136bf34d466f5ba85a336a0688a9926",
+    "hash": "25a65ad58ec2da2dcadf97c3b51aee9bb7ce13024038e9529ee4f669b3cb1cde"
+  },
+  {
+    "index": 47,
+    "timestamp": "2026-11-14T23:09:59+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.401
+    },
+    "previous_hash": "25a65ad58ec2da2dcadf97c3b51aee9bb7ce13024038e9529ee4f669b3cb1cde",
+    "hash": "6069401afba511b96cae50279f868ceaaa90ebbac2b3562df6b4807222518f14"
+  },
+  {
+    "index": 48,
+    "timestamp": "2026-11-15T02:50:11+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "6069401afba511b96cae50279f868ceaaa90ebbac2b3562df6b4807222518f14",
+    "hash": "21808599481b248e496132d40837b37ecec0453f55ef573aa0d3dea687b62fab"
+  },
+  {
+    "index": 49,
+    "timestamp": "2026-11-15T03:36:37+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "21808599481b248e496132d40837b37ecec0453f55ef573aa0d3dea687b62fab",
+    "hash": "3a803c59b84f17c925a7c414d0c784c2f91e2e2b619786c868b3e0e9cb617e91"
+  },
+  {
+    "index": 50,
+    "timestamp": "2026-11-15T03:36:37+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "3a803c59b84f17c925a7c414d0c784c2f91e2e2b619786c868b3e0e9cb617e91",
+    "hash": "1257f19d9a4202ffd902a9c0e493fbc177eaf4a7c51bba2d36e4763b3bbadce3"
+  },
+  {
+    "index": 51,
+    "timestamp": "2026-11-15T03:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "1257f19d9a4202ffd902a9c0e493fbc177eaf4a7c51bba2d36e4763b3bbadce3",
+    "hash": "f45e3a37dfeb887fbc39a74374bea2f4f036c69116ccfaef1f9253b63ef74801"
+  },
+  {
+    "index": 52,
+    "timestamp": "2026-11-15T03:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "f45e3a37dfeb887fbc39a74374bea2f4f036c69116ccfaef1f9253b63ef74801",
+    "hash": "ecd4ff9aac8ad741758627955624e788f625d492af30542a643b813e210ad74f"
+  },
+  {
+    "index": 53,
+    "timestamp": "2026-11-15T20:14:35+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.2,
+      "l2": 0.0001,
+      "lr": 0.0003
+    },
+    "previous_hash": "ecd4ff9aac8ad741758627955624e788f625d492af30542a643b813e210ad74f",
+    "hash": "1ac80db033440e6c679dc311fd2481eeb9e86a3a7969ee95f4bd6dd9ce913271"
+  },
+  {
+    "index": 54,
+    "timestamp": "2026-11-15T20:28:42+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.401
+    },
+    "previous_hash": "1ac80db033440e6c679dc311fd2481eeb9e86a3a7969ee95f4bd6dd9ce913271",
+    "hash": "bf57c1bd3301498b81c6ba55663ff57a5813214fcc2a3e6953b8c42eae6ad95b"
+  },
+  {
+    "index": 55,
+    "timestamp": "2026-11-15T21:32:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "bf57c1bd3301498b81c6ba55663ff57a5813214fcc2a3e6953b8c42eae6ad95b",
+    "hash": "c21f515ee4aa5978b5bf4dcac787a750e7b3eecbfd3b4f98e60500aa7456c85b"
+  },
+  {
+    "index": 56,
+    "timestamp": "2026-11-15T22:10:00+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "c21f515ee4aa5978b5bf4dcac787a750e7b3eecbfd3b4f98e60500aa7456c85b",
+    "hash": "6383aa9abd6043f0cfab4f3fe7b6ce25f29c140498557ed5ed1e148d389bfd82"
+  },
+  {
+    "index": 57,
+    "timestamp": "2026-11-15T22:10:00+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "6383aa9abd6043f0cfab4f3fe7b6ce25f29c140498557ed5ed1e148d389bfd82",
+    "hash": "973161930ada39721f0ef2351c3bef605a9ea9ea04867c8ef420a3f12f46f8c4"
+  },
+  {
+    "index": 58,
+    "timestamp": "2026-11-15T22:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "973161930ada39721f0ef2351c3bef605a9ea9ea04867c8ef420a3f12f46f8c4",
+    "hash": "af880da4ba917da66fcc5345142c09c9498af7f2e8da55a22eaa51d699143843"
+  },
+  {
+    "index": 59,
+    "timestamp": "2026-11-15T22:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "af880da4ba917da66fcc5345142c09c9498af7f2e8da55a22eaa51d699143843",
+    "hash": "0b53cf575ae06aeac8c1ec2038c656f82198d333f426c56c83db9861559dea77"
+  },
+  {
+    "index": 60,
+    "timestamp": "2026-11-15T22:47:23+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "0b53cf575ae06aeac8c1ec2038c656f82198d333f426c56c83db9861559dea77",
+    "hash": "458a9ca2b19f0aebe601dc0deee1675614a6e34a6f86a1c7b507c18b720d0bc6"
+  },
+  {
+    "index": 61,
+    "timestamp": "2026-11-15T22:47:23+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_improved_with_paper_engine.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_improved_with_paper_engine.ipynb",
+      "status": "NEW",
+      "sha256": "f22b56b4c4261cb04116e26a9781a2540178cb6df0cf9d33538039841af7fe07",
+      "previous_sha256": null,
+      "size_bytes": 644736,
+      "snapshot": "ledger_snapshots\\f22b56b4c4261cb0_QNT_improved_with_paper_engine.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "458a9ca2b19f0aebe601dc0deee1675614a6e34a6f86a1c7b507c18b720d0bc6",
+    "hash": "a7818981c365a5c3c334a8e51e2ed7b6ec3b6f0b9f07cbe0d2304afc684c7b8e"
+  },
+  {
+    "index": 62,
+    "timestamp": "2026-11-18T23:38:47+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "a7818981c365a5c3c334a8e51e2ed7b6ec3b6f0b9f07cbe0d2304afc684c7b8e",
+    "hash": "e5fb9f0a99c13c33e9f41573e435a5c7a4528830b3001541f8cab769c0ddfcf0"
+  },
+  {
+    "index": 63,
+    "timestamp": "2026-11-19T00:00:12+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "e5fb9f0a99c13c33e9f41573e435a5c7a4528830b3001541f8cab769c0ddfcf0",
+    "hash": "c50eb57a6c6f5f6f9e12ca423ec03868adb2825f99d5b84736a52c30eea3b3f2"
+  },
+  {
+    "index": 64,
+    "timestamp": "2026-11-19T00:06:13+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "c50eb57a6c6f5f6f9e12ca423ec03868adb2825f99d5b84736a52c30eea3b3f2",
+    "hash": "326acdd9bcec57e44c441f3eb99983502e38c2c75b6b6c59c06b48ce8cb6c043"
+  },
+  {
+    "index": 65,
+    "timestamp": "2026-11-19T04:50:04+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "326acdd9bcec57e44c441f3eb99983502e38c2c75b6b6c59c06b48ce8cb6c043",
+    "hash": "0931eaf3adc8ddc762976bdcfefaae4e12e5504dde315047ff3b71705a5e606e"
+  },
+  {
+    "index": 66,
+    "timestamp": "2026-11-19T05:05:54+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "0931eaf3adc8ddc762976bdcfefaae4e12e5504dde315047ff3b71705a5e606e",
+    "hash": "618e243434e4523ebc2939aa20728d377fe5f45a3872fb0337c9a4a72df5a4ad"
+  },
+  {
+    "index": 67,
+    "timestamp": "2026-11-19T05:22:28+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "618e243434e4523ebc2939aa20728d377fe5f45a3872fb0337c9a4a72df5a4ad",
+    "hash": "26fbbd0680b310d8c0c9914cc4be45b3f6918e3b70b49e1627dbb57dae7734d1"
+  },
+  {
+    "index": 68,
+    "timestamp": "2026-11-19T05:35:05+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "26fbbd0680b310d8c0c9914cc4be45b3f6918e3b70b49e1627dbb57dae7734d1",
+    "hash": "9339447a379d3fbd9cb47c776c2adc2435fcce1cdf19b1dcd6576446d9cf5666"
+  },
+  {
+    "index": 69,
+    "timestamp": "2026-11-19T14:38:11+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_improved_with_paper_engine.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_improved_with_paper_engine.ipynb",
+      "status": "CHANGED",
+      "sha256": "ec80286213dd1748e463db7b9438a1e28ba2af20805524ba1267083577851c05",
+      "previous_sha256": "f22b56b4c4261cb04116e26a9781a2540178cb6df0cf9d33538039841af7fe07",
+      "size_bytes": 2034451,
+      "snapshot": "ledger_snapshots\\ec80286213dd1748_QNT_improved_with_paper_engine.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "9339447a379d3fbd9cb47c776c2adc2435fcce1cdf19b1dcd6576446d9cf5666",
+    "hash": "74555ab51e3ca4851dfbf2d2900a4e5b309d4c66029151b8efc1cc1b66f324b7"
+  },
+  {
+    "index": 70,
+    "timestamp": "2026-11-20T17:59:07+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "74555ab51e3ca4851dfbf2d2900a4e5b309d4c66029151b8efc1cc1b66f324b7",
+    "hash": "cf29e6b38bed84a7cf54acc247c03714ead046531f6aa6c977c422bd5dc0803c"
+  },
+  {
+    "index": 71,
+    "timestamp": "2026-11-20T18:18:57+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "cf29e6b38bed84a7cf54acc247c03714ead046531f6aa6c977c422bd5dc0803c",
+    "hash": "f20c26950a3a1b3395166f124322849fa40579ddf67533405f32dc8ab9195ad0"
+  },
+  {
+    "index": 72,
+    "timestamp": "2026-11-20T18:18:57+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "f20c26950a3a1b3395166f124322849fa40579ddf67533405f32dc8ab9195ad0",
+    "hash": "db99d37f699b8bab4b05a25a8dd87e4a0ba3b78491639e07b79a4771f5f2b05d"
+  },
+  {
+    "index": 73,
+    "timestamp": "2026-11-20T19:07:14+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "db99d37f699b8bab4b05a25a8dd87e4a0ba3b78491639e07b79a4771f5f2b05d",
+    "hash": "1356f6ef05113bbab5c796501f98ec99dcc6de6c2f3732a7caa0203dfd027d13"
+  },
+  {
+    "index": 74,
+    "timestamp": "2026-11-20T19:22:42+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "1356f6ef05113bbab5c796501f98ec99dcc6de6c2f3732a7caa0203dfd027d13",
+    "hash": "7f86d8bf0ffc005e2e326cf5406a070ed99bba8e0f67400accb65b8e6312924f"
+  },
+  {
+    "index": 75,
+    "timestamp": "2026-11-20T19:40:33+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "7f86d8bf0ffc005e2e326cf5406a070ed99bba8e0f67400accb65b8e6312924f",
+    "hash": "50ed4711416cb8fa0e5cae80d238dcdde97d1ab5e116fe4852b20304e48009a2"
+  },
+  {
+    "index": 76,
+    "timestamp": "2026-11-20T19:54:29+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "50ed4711416cb8fa0e5cae80d238dcdde97d1ab5e116fe4852b20304e48009a2",
+    "hash": "e9ad6763458257990993ff4ea3ed2571bda1055529bba7dae3d5f5631544d24f"
+  }
+]

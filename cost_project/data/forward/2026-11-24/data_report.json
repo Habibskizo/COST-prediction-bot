@@ -1,0 +1,54 @@
+{
+ "yfinance": "1.8.0",
+ "auto_adjust": true,
+ "start": "1986-01-01",
+ "end_exclusive": "2026-11-25",
+ "fetched_at": "2026-11-25T14:22:34",
+ "COST": {
+  "rows": 10174,
+  "start": "1986-07-09",
+  "end": "2026-11-24",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1986-09-18",
+   "1992-04-02",
+   "1992-11-06",
+   "1993-06-16",
+   "2000-03-15",
+   "2000-05-24",
+   "2003-08-05"
+  ],
+  "new_sessions": [
+   "2026-11-23",
+   "2026-11-24"
+  ],
+  "max_rel_diff_old_history": 1.3554458111464385e-06,
+  "dividend_rescale_factor": 0.9726753889882216,
+  "sha256": "ed09c3628152670d550b2574709f7b0307c35143bc1e9583419ec48d460a894a"
+ },
+ "^GSPC": {
+  "rows": 10304,
+  "start": "1986-01-02",
+  "end": "2026-11-24",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1987-10-19"
+  ],
+  "new_sessions": [
+   "2026-11-23",
+   "2026-11-24"
+  ],
+  "max_rel_diff_old_history": 0.0,
+  "dividend_rescale_factor": null,
+  "sha256": "a68cc16ded608bdeeeb147b3caad2377aa3023703ccfc3de678fabed1203642b"
+ },
+ "provisional_volume_warning": false,
+ "fetched_same_day_as_last_session": false,
+ "provisional": false
+}

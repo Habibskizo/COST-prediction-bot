@@ -1,0 +1,12 @@
+[2026-11-25T13:21:01Z] === scheduled run start ===
+[2026-11-25T13:21:07Z] cost_forward stopped: COST: history up to 2026-11-20 differs from the frozen file (max rel 0.027, last 60 identical False) - stop, nothing written
+[2026-11-25T13:21:07Z] WARNING 2026-11-23: the next session has already opened but its bar is not in the data yet; DECISION not written (it would not be a pre-open commitment) - it will be logged as a late DECISION+FILL once the fill bar is available
+[2026-11-25T13:21:07Z] forward data end 2026-11-23 (final bar); 36 blocks; 1 to add: 2026-11-20 DECISION+FILL
+[2026-11-25T13:21:07Z] written: chain valid (37 blocks); tip 81138a9e3d22efa2; backup ledger_backups\auto\blockchain_ledger_20261125T132107Z.json
+[2026-11-25T13:21:07Z] git: no repository yet - skipped
+[2026-11-25T13:21:07Z] === run end ===
+[2026-11-25T13:22:33Z] === scheduled run start ===
+[2026-11-25T13:27:59Z] STOPPED, ledger unchanged: 2026-11-23: portfolio_before 1191824.97 does not continue the chain (1191825.01) - stop
+[2026-11-25T13:28:22Z] forward data end 2026-11-24 (final bar); 37 blocks; 2 to add: 2026-11-23 DECISION+FILL, 2026-11-24 DECISION
+[2026-11-25T13:28:35Z] forward data end 2026-11-24 (final bar); 37 blocks; 2 to add: 2026-11-23 DECISION+FILL, 2026-11-24 DECISION
+[2026-11-25T13:28:35Z] written: chain valid (39 blocks); tip b4f05a3a6de4a3fe; backup ledger_backups\auto\blockchain_ledger_20261125T132835Z.json

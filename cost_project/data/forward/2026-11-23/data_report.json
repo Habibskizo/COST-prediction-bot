@@ -1,0 +1,50 @@
+{
+ "yfinance": "1.8.0",
+ "auto_adjust": true,
+ "start": "1986-01-01",
+ "end_exclusive": "2026-11-24",
+ "fetched_at": "2026-11-24T15:01:33",
+ "COST": {
+  "rows": 10173,
+  "start": "1986-07-09",
+  "end": "2026-11-23",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1986-09-18",
+   "1992-04-02",
+   "1992-11-06",
+   "1993-06-16",
+   "2000-03-15",
+   "2000-05-24",
+   "2003-08-05"
+  ],
+  "new_sessions": [
+   "2026-11-23"
+  ],
+  "max_rel_diff_old_history": 1.2563817461952453e-06,
+  "sha256": "01fe39c5744bc3c99f0854e85b269feb95541220dfc641764b10e971fd62cbcd"
+ },
+ "^GSPC": {
+  "rows": 10303,
+  "start": "1986-01-02",
+  "end": "2026-11-23",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1987-10-19"
+  ],
+  "new_sessions": [
+   "2026-11-23"
+  ],
+  "max_rel_diff_old_history": 0.0,
+  "sha256": "5a2740cfcae3635fc8b8c8d39d05f66c2f031b420200e57ee3abdf09a307b5e6"
+ },
+ "provisional_volume_warning": false,
+ "fetched_same_day_as_last_session": false,
+ "provisional": false
+}

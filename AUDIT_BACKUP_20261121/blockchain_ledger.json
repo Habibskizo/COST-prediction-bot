@@ -1,0 +1,982 @@
+[
+  {
+    "index": 0,
+    "data": {
+      "datetime": "2026-09-30",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4178451672196388,
+        "HOLD": 0.09259187616407871,
+        "BUY": 0.4895629361271858
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 286.1956481933594,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "abc5728c29996b6d5561e159461a2f4a734e4353f1c2b0d393b317607ae4fd76"
+  },
+  {
+    "index": 1,
+    "data": {
+      "datetime": "2026-10-01",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.36302192136645317,
+        "HOLD": 0.1345881801098585,
+        "BUY": 0.5023899078369141
+      },
+      "signal": "BUY",
+      "action": "BUY",
+      "quantity": 408.2978747786816,
+      "price": 244.67455274963376,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000570.8576932596
+    },
+    "prev_hash": "abc5728c29996b6d5561e159461a2f4a734e4353f1c2b0d393b317607ae4fd76",
+    "hash": "1320330d2204ea9aa68d3433bf560256033351a8d4b3c8a838fb378002fbd857"
+  },
+  {
+    "index": 2,
+    "data": {
+      "datetime": "2026-10-02",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.35674087703227997,
+        "HOLD": 0.18422750942409039,
+        "BUY": 0.4590316191315651
+      },
+      "signal": "SELL",
+      "action": "SELL",
+      "quantity": 408.2978747786816,
+      "price": 246.23137594604495,
+      "portfolio_before": 1000570.8576932596,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "1320330d2204ea9aa68d3433bf560256033351a8d4b3c8a838fb378002fbd857",
+    "hash": "2f2c9363727290de8874c6b91cd253aa4721ad94611262051630a6f045085e08"
+  },
+  {
+    "index": 3,
+    "data": {
+      "datetime": "2026-10-03",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4603124409914017,
+        "HOLD": 0.2328825518488884,
+        "BUY": 0.30680500343441963
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 256.707763671875,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "2f2c9363727290de8874c6b91cd253aa4721ad94611262051630a6f045085e08",
+    "hash": "316c16d09b90163ae69df2b513d0b8e0b537bb1102df11f5cc1617a7055b9a7b"
+  },
+  {
+    "index": 4,
+    "data": {
+      "datetime": "2026-10-04",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.46926771104335785,
+        "HOLD": 0.26039350777864456,
+        "BUY": 0.27033881098032
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 252.63320922851562,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "316c16d09b90163ae69df2b513d0b8e0b537bb1102df11f5cc1617a7055b9a7b",
+    "hash": "286a8eb53e014279531a4f43b110ee649e00c83d83b1079a1a19b052e2d1489a"
+  },
+  {
+    "index": 5,
+    "data": {
+      "datetime": "2026-10-05",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4928513243794441,
+        "HOLD": 0.2794366478919983,
+        "BUY": 0.22771205008029938
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 262.68511962890625,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "286a8eb53e014279531a4f43b110ee649e00c83d83b1079a1a19b052e2d1489a",
+    "hash": "3f597983f00ea6d4ea691c37e51d3af78438e35a6a05ec828c32c9ffb035c32c"
+  },
+  {
+    "index": 6,
+    "data": {
+      "datetime": "2026-10-06",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.5199263095855713,
+        "HOLD": 0.26434624567627907,
+        "BUY": 0.21572743728756905
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 265.47210693359375,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "3f597983f00ea6d4ea691c37e51d3af78438e35a6a05ec828c32c9ffb035c32c",
+    "hash": "206c495fce82b5ee6f8645898f1cd4f30768cc267ff8de1a0dd686868438fa38"
+  },
+  {
+    "index": 7,
+    "data": {
+      "datetime": "2026-10-07",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.5341721177101135,
+        "HOLD": 0.2620754837989807,
+        "BUY": 0.20375240920111537
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 252.9572296142578,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "206c495fce82b5ee6f8645898f1cd4f30768cc267ff8de1a0dd686868438fa38",
+    "hash": "366b592e6e21e3a7b85643fec12037b818a3d80a81cff1a74327214d10227046"
+  },
+  {
+    "index": 8,
+    "data": {
+      "datetime": "2026-10-08",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.487593412399292,
+        "HOLD": 0.23636705800890923,
+        "BUY": 0.276039507240057
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 236.36013793945312,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "366b592e6e21e3a7b85643fec12037b818a3d80a81cff1a74327214d10227046",
+    "hash": "9ed4c84c60d05fa0cf5aafce656a157f5e873a945ac57d22f492841616a6df26"
+  },
+  {
+    "index": 9,
+    "data": {
+      "datetime": "2026-10-09",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4702589884400368,
+        "HOLD": 0.24125203490257263,
+        "BUY": 0.2884889505803585
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 248.34031677246094,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "9ed4c84c60d05fa0cf5aafce656a157f5e873a945ac57d22f492841616a6df26",
+    "hash": "05ce52ae70961efd0180527cba981291ea4e1e059ab761af89cef5f3779e57c6"
+  },
+  {
+    "index": 10,
+    "data": {
+      "datetime": "2026-10-10",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.474125400185585,
+        "HOLD": 0.247314240783453,
+        "BUY": 0.2785603441298008
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 239.70513916015625,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "05ce52ae70961efd0180527cba981291ea4e1e059ab761af89cef5f3779e57c6",
+    "hash": "bb3f1d86141a21fb048aefe9d27ce7362aa3999becff92cfe8e6b70576f1aab4"
+  },
+  {
+    "index": 11,
+    "data": {
+      "datetime": "2026-10-11",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4539715498685837,
+        "HOLD": 0.27026862651109695,
+        "BUY": 0.2757597863674164
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 237.8610076904297,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "bb3f1d86141a21fb048aefe9d27ce7362aa3999becff92cfe8e6b70576f1aab4",
+    "hash": "fda23e49e8a3995b24d461ebee04f505c6cdf3754b459cd39248a314081f07b4"
+  },
+  {
+    "index": 12,
+    "data": {
+      "datetime": "2026-10-12",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.42354564368724823,
+        "HOLD": 0.26940029487013817,
+        "BUY": 0.3070540130138397
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 225.9383087158203,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "fda23e49e8a3995b24d461ebee04f505c6cdf3754b459cd39248a314081f07b4",
+    "hash": "828d6c51ae12d44a3592646abf83864149304512a0b1e70605e29c30c4e37191"
+  },
+  {
+    "index": 13,
+    "data": {
+      "datetime": "2026-10-13",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3948521316051483,
+        "HOLD": 0.24813862144947052,
+        "BUY": 0.35700925067067146
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 209.58474731445312,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "828d6c51ae12d44a3592646abf83864149304512a0b1e70605e29c30c4e37191",
+    "hash": "09cfde3303885b73d26611bf4aaa29eacdb25ebf1cf1bb1c9ffa52ec03aec369"
+  },
+  {
+    "index": 14,
+    "data": {
+      "datetime": "2026-10-14",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3683656007051468,
+        "HOLD": 0.24643279239535332,
+        "BUY": 0.385201595723629
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 204.37742614746094,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 1000435.2117550981
+    },
+    "prev_hash": "09cfde3303885b73d26611bf4aaa29eacdb25ebf1cf1bb1c9ffa52ec03aec369",
+    "hash": "44dd4808b7ba447c452cc8b9d6fc1ae63cf5a5984b263971c281f1f77e5eb587"
+  },
+  {
+    "index": 15,
+    "data": {
+      "datetime": "2026-10-15",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4092213734984398,
+        "HOLD": 0.24789520725607872,
+        "BUY": 0.3428834602236748
+      },
+      "signal": "BUY",
+      "action": "BUY",
+      "quantity": 489.1258762449077,
+      "price": 204.33099627685544,
+      "portfolio_before": 1000435.2117550981,
+      "portfolio_after": 998508.4262282816
+    },
+    "prev_hash": "44dd4808b7ba447c452cc8b9d6fc1ae63cf5a5984b263971c281f1f77e5eb587",
+    "hash": "37d15c27e68281f09ef4f1aa4c9f29110db22a12ef48708e7ab0b7ada7766afa"
+  },
+  {
+    "index": 16,
+    "data": {
+      "datetime": "2026-10-16",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3400935046374798,
+        "HOLD": 0.2511347346007824,
+        "BUY": 0.4087717831134796
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 200.59608459472656,
+      "portfolio_before": 998508.4262282816,
+      "portfolio_after": 995995.6928011385
+    },
+    "prev_hash": "37d15c27e68281f09ef4f1aa4c9f29110db22a12ef48708e7ab0b7ada7766afa",
+    "hash": "c81840c595b42854c21d6432188ba7d4f6a0ea8e0bdcca52b0fcbd9be23f74be"
+  },
+  {
+    "index": 17,
+    "data": {
+      "datetime": "2026-10-17",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.33572162687778473,
+        "HOLD": 0.2645167261362076,
+        "BUY": 0.3997616209089756
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 195.45889282226562,
+      "portfolio_before": 995995.6928011385,
+      "portfolio_after": 994274.4975332537
+    },
+    "prev_hash": "c81840c595b42854c21d6432188ba7d4f6a0ea8e0bdcca52b0fcbd9be23f74be",
+    "hash": "3337df25364d6053cebef8039b649f87d1b9f65ddacacf61f1801c5dfe011c9e"
+  },
+  {
+    "index": 18,
+    "data": {
+      "datetime": "2026-10-18",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.35556336492300034,
+        "HOLD": 0.2822473421692848,
+        "BUY": 0.36218929290771484
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 191.93997192382812,
+      "portfolio_before": 994274.4975332537,
+      "portfolio_after": 995478.5341369422
+    },
+    "prev_hash": "3337df25364d6053cebef8039b649f87d1b9f65ddacacf61f1801c5dfe011c9e",
+    "hash": "0f6ea2f50b73cc0ab387d7d0a3fbc738395c60411d93ca11763b8b8cbabf4da3"
+  },
+  {
+    "index": 19,
+    "data": {
+      "datetime": "2026-10-19",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3547934964299202,
+        "HOLD": 0.3267054185271263,
+        "BUY": 0.3185010999441147
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 194.40158081054688,
+      "portfolio_before": 995478.5341369422,
+      "portfolio_after": 995661.8742423798
+    },
+    "prev_hash": "0f6ea2f50b73cc0ab387d7d0a3fbc738395c60411d93ca11763b8b8cbabf4da3",
+    "hash": "3f9ca5970cc2cc22a37d7eab41ca2f742c19500ed1ce1c39398997ded4d206be"
+  },
+  {
+    "index": 20,
+    "data": {
+      "datetime": "2026-10-20",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3318464197218418,
+        "HOLD": 0.3319084905087948,
+        "BUY": 0.336245097219944
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 194.7764129638672,
+      "portfolio_before": 995661.8742423798,
+      "portfolio_after": 1000477.1175774371
+    },
+    "prev_hash": "3f9ca5970cc2cc22a37d7eab41ca2f742c19500ed1ce1c39398997ded4d206be",
+    "hash": "43955d30fdc7ad9e577a53f227bccfcaf53ef83d85ef5d9c4589b67c4b05dbf5"
+  },
+  {
+    "index": 21,
+    "data": {
+      "datetime": "2026-10-21",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.35229720920324326,
+        "HOLD": 0.32772867381572723,
+        "BUY": 0.3199741281569004
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 204.62100219726562,
+      "portfolio_before": 1000477.1175774371,
+      "portfolio_after": 991897.6962591875
+    },
+    "prev_hash": "43955d30fdc7ad9e577a53f227bccfcaf53ef83d85ef5d9c4589b67c4b05dbf5",
+    "hash": "08098b60397458ab31288cc9d6f471b0b999a7f00dfaeee71a6bdbf1dd5df04f"
+  },
+  {
+    "index": 22,
+    "data": {
+      "datetime": "2026-10-22",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.2964899092912674,
+        "HOLD": 0.3177037462592125,
+        "BUY": 0.3858063295483589
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 187.0806884765625,
+      "portfolio_before": 991897.6962591875,
+      "portfolio_after": 988940.6103037548
+    },
+    "prev_hash": "08098b60397458ab31288cc9d6f471b0b999a7f00dfaeee71a6bdbf1dd5df04f",
+    "hash": "c5e8fda2e99edfbe071c01a19d9fd5120a3589686c5740487956cc6b415988fe"
+  },
+  {
+    "index": 23,
+    "data": {
+      "datetime": "2026-10-23",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.2912767380475998,
+        "HOLD": 0.33826087415218353,
+        "BUY": 0.3704623803496361
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 181.0350341796875,
+      "portfolio_before": 988940.6103037548,
+      "portfolio_after": 987948.4242554436
+    },
+    "prev_hash": "c5e8fda2e99edfbe071c01a19d9fd5120a3589686c5740487956cc6b415988fe",
+    "hash": "f969722f30246e56b23250076c5eafceb775ff81c0880fc3d33735fd705283e1"
+  },
+  {
+    "index": 24,
+    "data": {
+      "datetime": "2026-10-24",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3224853426218033,
+        "HOLD": 0.3924989849328995,
+        "BUY": 0.28501565381884575
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 179.0065460205078,
+      "portfolio_before": 987948.4242554436,
+      "portfolio_after": 993281.5949919597
+    },
+    "prev_hash": "f969722f30246e56b23250076c5eafceb775ff81c0880fc3d33735fd705283e1",
+    "hash": "96da40876076e9b8e2f06621c9d8478fe6ee73d443cc886e7282c32f490cb9b3"
+  },
+  {
+    "index": 25,
+    "data": {
+      "datetime": "2026-10-25",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3726683408021927,
+        "HOLD": 0.3175847940146923,
+        "BUY": 0.3097468689084053
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 189.91001892089844,
+      "portfolio_before": 993281.5949919597,
+      "portfolio_after": 999872.800527273
+    },
+    "prev_hash": "96da40876076e9b8e2f06621c9d8478fe6ee73d443cc886e7282c32f490cb9b3",
+    "hash": "14cd16509dff3830c9c30b647099b9a817344833d5c61c667f7d58c1417a7c84"
+  },
+  {
+    "index": 26,
+    "data": {
+      "datetime": "2026-10-26",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.39605897665023804,
+        "HOLD": 0.27252911403775215,
+        "BUY": 0.331411886960268
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 203.385498046875,
+      "portfolio_before": 999872.800527273,
+      "portfolio_after": 997800.3818919229
+    },
+    "prev_hash": "14cd16509dff3830c9c30b647099b9a817344833d5c61c667f7d58c1417a7c84",
+    "hash": "8d6bc6bea8f6eb6d67998b9db74c434ad45eade25752ce71df0c5cc5ed6ee344"
+  },
+  {
+    "index": 27,
+    "data": {
+      "datetime": "2026-10-27",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3220733441412449,
+        "HOLD": 0.39598018676042557,
+        "BUY": 0.28194647282361984
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 199.1485137939453,
+      "portfolio_before": 997800.3818919229,
+      "portfolio_after": 998837.8114867093
+    },
+    "prev_hash": "8d6bc6bea8f6eb6d67998b9db74c434ad45eade25752ce71df0c5cc5ed6ee344",
+    "hash": "7a5b57b60011f285fbaef5f2f3adf6276b5af7d3603e6cae9bdaa1c12ec62e02"
+  },
+  {
+    "index": 28,
+    "data": {
+      "datetime": "2026-10-28",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.33010633289813995,
+        "HOLD": 0.3797525092959404,
+        "BUY": 0.29014116153120995
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 201.26950073242188,
+      "portfolio_before": 998837.8114867093,
+      "portfolio_after": 989552.3535051466
+    },
+    "prev_hash": "7a5b57b60011f285fbaef5f2f3adf6276b5af7d3603e6cae9bdaa1c12ec62e02",
+    "hash": "7ab89489bdade7c3aab7048590fec8b97599e35789bb0af554faf5caa6b844b7"
+  },
+  {
+    "index": 29,
+    "data": {
+      "datetime": "2026-10-29",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.27675021812319756,
+        "HOLD": 0.3850080370903015,
+        "BUY": 0.338241770863533
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 182.2857208251953,
+      "portfolio_before": 989552.3535051466,
+      "portfolio_after": 994606.1442226582
+    },
+    "prev_hash": "7ab89489bdade7c3aab7048590fec8b97599e35789bb0af554faf5caa6b844b7",
+    "hash": "cb23291beb073356dae6d4594f407103a073a58e7157e03e35babb2b14c94c42"
+  },
+  {
+    "index": 30,
+    "data": {
+      "datetime": "2026-10-30",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3450203500688076,
+        "HOLD": 0.32518744096159935,
+        "BUY": 0.32979222759604454
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 192.61801147460938,
+      "portfolio_before": 994606.1442226582,
+      "portfolio_after": 998650.8889163578
+    },
+    "prev_hash": "cb23291beb073356dae6d4594f407103a073a58e7157e03e35babb2b14c94c42",
+    "hash": "152680fe3f94c152950ee179a0832cc1e0e4ade496abaeb195266b44a13e2d7c"
+  },
+  {
+    "index": 31,
+    "data": {
+      "datetime": "2026-10-31",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3582709953188896,
+        "HOLD": 0.3242364749312401,
+        "BUY": 0.3174925372004509
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 200.88734436035156,
+      "portfolio_before": 998650.8889163578,
+      "portfolio_after": 998913.5582292326
+    },
+    "prev_hash": "152680fe3f94c152950ee179a0832cc1e0e4ade496abaeb195266b44a13e2d7c",
+    "hash": "1329dcbe31d95cd6febda917a07fd0da53122a73e0f62daba615d79aad15b424"
+  },
+  {
+    "index": 32,
+    "data": {
+      "datetime": "2026-11-01",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3057057037949562,
+        "HOLD": 0.35763275623321533,
+        "BUY": 0.33666157349944115
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 201.4243621826172,
+      "portfolio_before": 998913.5582292326,
+      "portfolio_after": 995289.8501880082
+    },
+    "prev_hash": "1329dcbe31d95cd6febda917a07fd0da53122a73e0f62daba615d79aad15b424",
+    "hash": "b7e4cabb45cbb995582145730a2e86365b0dc9e22d2347b8a98028947caf4430"
+  },
+  {
+    "index": 33,
+    "data": {
+      "datetime": "2026-11-02",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.32133128494024277,
+        "HOLD": 0.3759787455201149,
+        "BUY": 0.30268995091319084
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 194.0158233642578,
+      "portfolio_before": 995289.8501880082,
+      "portfolio_after": 994470.3613389528
+    },
+    "prev_hash": "b7e4cabb45cbb995582145730a2e86365b0dc9e22d2347b8a98028947caf4430",
+    "hash": "6cec9e2db07bdca6a5a561dc15c3b79c716e6de1c5a33a398a9a0cd2afaf716e"
+  },
+  {
+    "index": 34,
+    "data": {
+      "datetime": "2026-11-03",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.27878252416849136,
+        "HOLD": 0.4818725809454918,
+        "BUY": 0.23934487998485565
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 192.3404083251953,
+      "portfolio_before": 994470.3613389528,
+      "portfolio_after": 999853.5074610179
+    },
+    "prev_hash": "6cec9e2db07bdca6a5a561dc15c3b79c716e6de1c5a33a398a9a0cd2afaf716e",
+    "hash": "5a633380f22a709b8b8e92605ff52fb3c9517aa4973ce87e8f39037bf7dba6e0"
+  },
+  {
+    "index": 35,
+    "data": {
+      "datetime": "2026-11-04",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4064835011959076,
+        "HOLD": 0.2904733791947365,
+        "BUY": 0.3030431233346462
+      },
+      "signal": "SELL",
+      "action": "SELL",
+      "quantity": 489.1258762449077,
+      "price": 203.24438105010987,
+      "portfolio_before": 999853.5074610179,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "5a633380f22a709b8b8e92605ff52fb3c9517aa4973ce87e8f39037bf7dba6e0",
+    "hash": "fdf023d2c74fd50902006ee16f7ae77576fc02052b38e5bf88c5822500d25351"
+  },
+  {
+    "index": 36,
+    "data": {
+      "datetime": "2026-11-05",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.29867152869701385,
+        "HOLD": 0.31384724006056786,
+        "BUY": 0.3874811977148056
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 188.2073516845703,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "fdf023d2c74fd50902006ee16f7ae77576fc02052b38e5bf88c5822500d25351",
+    "hash": "2e7f4f70d4a7f0e426b03c80c9d79d7579eeca652ea2c6ee78088885ab4bc402"
+  },
+  {
+    "index": 37,
+    "data": {
+      "datetime": "2026-11-06",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.33591727167367935,
+        "HOLD": 0.33877482265233994,
+        "BUY": 0.3253079168498516
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 193.86666870117188,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "2e7f4f70d4a7f0e426b03c80c9d79d7579eeca652ea2c6ee78088885ab4bc402",
+    "hash": "24353e6236c4a7dd3baeb40071f44a5dacbdad13ac589012f9222027b9d18f1a"
+  },
+  {
+    "index": 38,
+    "data": {
+      "datetime": "2026-11-07",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3427579402923584,
+        "HOLD": 0.34825921803712845,
+        "BUY": 0.30898282304406166
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 195.65684509277344,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "24353e6236c4a7dd3baeb40071f44a5dacbdad13ac589012f9222027b9d18f1a",
+    "hash": "e2e8805e0420a2f4aca0f63f758fd7848d42f67c0cf6a3711e6a45cec169cdc7"
+  },
+  {
+    "index": 39,
+    "data": {
+      "datetime": "2026-11-08",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.30200156196951866,
+        "HOLD": 0.37485171854496,
+        "BUY": 0.323146753013134
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 194.56369018554688,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "e2e8805e0420a2f4aca0f63f758fd7848d42f67c0cf6a3711e6a45cec169cdc7",
+    "hash": "87ad4e5740a469f5344ff1ed809dee47a3f969924d9333aac526eff54f74faa2"
+  },
+  {
+    "index": 40,
+    "data": {
+      "datetime": "2026-11-09",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3081849664449692,
+        "HOLD": 0.38718774169683456,
+        "BUY": 0.30462732911109924
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 194.27804565429688,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "87ad4e5740a469f5344ff1ed809dee47a3f969924d9333aac526eff54f74faa2",
+    "hash": "06c68b4160528a9158d8112c2cb9b19aff74249b70d5f930f33ad748b9e3bdd1"
+  },
+  {
+    "index": 41,
+    "data": {
+      "datetime": "2026-11-10",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3060595728456974,
+        "HOLD": 0.34148813411593437,
+        "BUY": 0.3524523004889488
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 181.1580047607422,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "06c68b4160528a9158d8112c2cb9b19aff74249b70d5f930f33ad748b9e3bdd1",
+    "hash": "f433d68bfd8206be77a07b4ba3c7958fb99acf48da2c525651d10ca0713d4168"
+  },
+  {
+    "index": 42,
+    "data": {
+      "datetime": "2026-11-11",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.26544420048594475,
+        "HOLD": 0.31177007406949997,
+        "BUY": 0.4227857142686844
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 170.8672332763672,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "f433d68bfd8206be77a07b4ba3c7958fb99acf48da2c525651d10ca0713d4168",
+    "hash": "ef088424fb7a56696016537dbf738f946a6e8bf909cf5ed98644b31fa3090070"
+  },
+  {
+    "index": 43,
+    "data": {
+      "datetime": "2026-11-12",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.28980009257793427,
+        "HOLD": 0.33323148265480995,
+        "BUY": 0.3769684359431267
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 163.3944549560547,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "ef088424fb7a56696016537dbf738f946a6e8bf909cf5ed98644b31fa3090070",
+    "hash": "f66c4b1f0c86dead750ffaa4c0f7e7d5fe7dab458f0bee23d86bdd549e5af6a7"
+  },
+  {
+    "index": 44,
+    "data": {
+      "datetime": "2026-11-13",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.304631344974041,
+        "HOLD": 0.29700298607349396,
+        "BUY": 0.39836568385362625
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 159.53065490722656,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 999704.3644666042
+    },
+    "prev_hash": "f66c4b1f0c86dead750ffaa4c0f7e7d5fe7dab458f0bee23d86bdd549e5af6a7",
+    "hash": "a4c18cddd8fb027b5732485446718863db76b400e8d067d6a6c32f04782a4c1c"
+  },
+  {
+    "index": 45,
+    "data": {
+      "datetime": "2026-11-14",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.2630418390035629,
+        "HOLD": 0.18414153903722763,
+        "BUY": 0.5528166070580482
+      },
+      "signal": "BUY",
+      "action": "BUY",
+      "quantity": 722.57218279942,
+      "price": 143.30301523590086,
+      "portfolio_before": 999704.3644666042,
+      "portfolio_after": 1009339.1426476939
+    },
+    "prev_hash": "a4c18cddd8fb027b5732485446718863db76b400e8d067d6a6c32f04782a4c1c",
+    "hash": "63be26f6e5f2c5a180220ebe55c355cc53224f12fac5d71c6e338e35e1128b07"
+  },
+  {
+    "index": 46,
+    "data": {
+      "datetime": "2026-11-15",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.4075024202466011,
+        "HOLD": 0.24108696728944778,
+        "BUY": 0.3514106497168541
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 156.7803192138672,
+      "portfolio_before": 1009339.1426476939,
+      "portfolio_after": 1007223.0037462551
+    },
+    "prev_hash": "63be26f6e5f2c5a180220ebe55c355cc53224f12fac5d71c6e338e35e1128b07",
+    "hash": "66de8a4aaf4e7374bbe6f0842549125f0297bafa37a2b581864401f23e69269f"
+  },
+  {
+    "index": 47,
+    "data": {
+      "datetime": "2026-11-16",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.34800420701503754,
+        "HOLD": 0.3063339442014694,
+        "BUY": 0.34566184133291245
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 153.85169982910156,
+      "portfolio_before": 1007223.0037462551,
+      "portfolio_after": 1008810.8962510553
+    },
+    "prev_hash": "66de8a4aaf4e7374bbe6f0842549125f0297bafa37a2b581864401f23e69269f",
+    "hash": "134adf721074efc8e9e1970bb75a566a45cb866e1811d7012c52fcbe750a726f"
+  },
+  {
+    "index": 48,
+    "data": {
+      "datetime": "2026-11-17",
+      "agent_id": "JUDGE-FULL",
+      "forecast": {
+        "SELL": 0.3659220039844513,
+        "HOLD": 0.3298018015921116,
+        "BUY": 0.3042761906981468
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 156.04925537109375,
+      "portfolio_before": 1008810.8962510553,
+      "portfolio_after": 1006020.5433454328
+    },
+    "prev_hash": "134adf721074efc8e9e1970bb75a566a45cb866e1811d7012c52fcbe750a726f",
+    "hash": "c09a64ed3070d33fe2ac0ac8937d477d7623fa27a0b4fd66b87e126dfede581d"
+  }
+]

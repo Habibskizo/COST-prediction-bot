@@ -1,0 +1,938 @@
+[
+  {
+    "index": 0,
+    "data": {
+      "datetime": "2026-10-01",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-02",
+      "forecast": {
+        "SELL": 0.164234,
+        "HOLD": 0.535284,
+        "BUY": 0.300482
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 919.820507,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "e78f2378112a747dab5f4213baefcbd2748415a8f1e3635c7f29110525a4e636"
+  },
+  {
+    "index": 1,
+    "data": {
+      "datetime": "2026-10-02",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-05",
+      "forecast": {
+        "SELL": 0.188575,
+        "HOLD": 0.519594,
+        "BUY": 0.291831
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 918.64228,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "e78f2378112a747dab5f4213baefcbd2748415a8f1e3635c7f29110525a4e636",
+    "hash": "e5288cd312aff9b4618e617b9ad68a223027ac056ea7461b5c94283288963683"
+  },
+  {
+    "index": 2,
+    "data": {
+      "datetime": "2026-10-05",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-06",
+      "forecast": {
+        "SELL": 0.13934,
+        "HOLD": 0.635965,
+        "BUY": 0.224696
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 919.96034,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "e5288cd312aff9b4618e617b9ad68a223027ac056ea7461b5c94283288963683",
+    "hash": "6742db7e5a74c848456d7cff4dcd1711baacd8ab82100e15e768021b0e1d6237"
+  },
+  {
+    "index": 3,
+    "data": {
+      "datetime": "2026-10-06",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-07",
+      "forecast": {
+        "SELL": 0.143226,
+        "HOLD": 0.586872,
+        "BUY": 0.269901
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 939.451544,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "6742db7e5a74c848456d7cff4dcd1711baacd8ab82100e15e768021b0e1d6237",
+    "hash": "2455be1a3ba98084ca939b7b0d914eda2a3c4fa0f92cc85df513e4e90bec502f"
+  },
+  {
+    "index": 4,
+    "data": {
+      "datetime": "2026-10-07",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-08",
+      "forecast": {
+        "SELL": 0.153451,
+        "HOLD": 0.651286,
+        "BUY": 0.195263
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 951.513678,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "2455be1a3ba98084ca939b7b0d914eda2a3c4fa0f92cc85df513e4e90bec502f",
+    "hash": "a536bf20bef2b63a090f93277e333c51d218742ea9198a55ce1c3cd2b51dd1a1"
+  },
+  {
+    "index": 5,
+    "data": {
+      "datetime": "2026-10-08",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-09",
+      "forecast": {
+        "SELL": 0.136333,
+        "HOLD": 0.594618,
+        "BUY": 0.269049
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 943.605373,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "a536bf20bef2b63a090f93277e333c51d218742ea9198a55ce1c3cd2b51dd1a1",
+    "hash": "545ed70f30fbb31ce983400c620c1f6506cb18573d261548a122da980fb7b6f0"
+  },
+  {
+    "index": 6,
+    "data": {
+      "datetime": "2026-10-09",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-12",
+      "forecast": {
+        "SELL": 0.086998,
+        "HOLD": 0.694921,
+        "BUY": 0.218081
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 948.058796,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "545ed70f30fbb31ce983400c620c1f6506cb18573d261548a122da980fb7b6f0",
+    "hash": "06c0c9d9cb0e238cb20c7a53961d34e152f83b216b9ef7063187ac9ce257701a"
+  },
+  {
+    "index": 7,
+    "data": {
+      "datetime": "2026-10-12",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-13",
+      "forecast": {
+        "SELL": 0.088616,
+        "HOLD": 0.719808,
+        "BUY": 0.191577
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 964.304724,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "06c0c9d9cb0e238cb20c7a53961d34e152f83b216b9ef7063187ac9ce257701a",
+    "hash": "6d0f6e788b848c64f81a9d6fae0dd7b422b5779350c34c557b07c3d74a890541"
+  },
+  {
+    "index": 8,
+    "data": {
+      "datetime": "2026-10-13",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-14",
+      "forecast": {
+        "SELL": 0.134453,
+        "HOLD": 0.719185,
+        "BUY": 0.146362
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 959.931232,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "6d0f6e788b848c64f81a9d6fae0dd7b422b5779350c34c557b07c3d74a890541",
+    "hash": "b6545a72df068125f7bd4b867411c6c94f49be66416bfc50ecd81a1cf4ddc0f4"
+  },
+  {
+    "index": 9,
+    "data": {
+      "datetime": "2026-10-14",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-15",
+      "forecast": {
+        "SELL": 0.239533,
+        "HOLD": 0.501988,
+        "BUY": 0.258478
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 996.636962,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "b6545a72df068125f7bd4b867411c6c94f49be66416bfc50ecd81a1cf4ddc0f4",
+    "hash": "d50de1f309c7632c2cb837fad1452d7f9956f7ab430c2ab7158d3f7e13a7024c"
+  },
+  {
+    "index": 10,
+    "data": {
+      "datetime": "2026-10-15",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-16",
+      "forecast": {
+        "SELL": 0.169519,
+        "HOLD": 0.670041,
+        "BUY": 0.160441
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 981.040043,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "d50de1f309c7632c2cb837fad1452d7f9956f7ab430c2ab7158d3f7e13a7024c",
+    "hash": "6d069534b8152ee29f1e499a8d8a7cb66c320e0b80623f64156fbb7b5e0d6f1c"
+  },
+  {
+    "index": 11,
+    "data": {
+      "datetime": "2026-10-16",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-19",
+      "forecast": {
+        "SELL": 0.137276,
+        "HOLD": 0.653203,
+        "BUY": 0.209521
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 984.544826,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "6d069534b8152ee29f1e499a8d8a7cb66c320e0b80623f64156fbb7b5e0d6f1c",
+    "hash": "d6438d9cd431be2d0c126bf5271b14e33678b30dae418a7cf68a2073f327da87"
+  },
+  {
+    "index": 12,
+    "data": {
+      "datetime": "2026-10-19",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-20",
+      "forecast": {
+        "SELL": 0.105464,
+        "HOLD": 0.709354,
+        "BUY": 0.185183
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 998.524211,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "d6438d9cd431be2d0c126bf5271b14e33678b30dae418a7cf68a2073f327da87",
+    "hash": "0b43d483e0e67d4fe6b4d76039f779c1314810d79a736db3cfd48f8a65e437f5"
+  },
+  {
+    "index": 13,
+    "data": {
+      "datetime": "2026-10-20",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-21",
+      "forecast": {
+        "SELL": 0.146593,
+        "HOLD": 0.668141,
+        "BUY": 0.185267
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 989.537461,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "0b43d483e0e67d4fe6b4d76039f779c1314810d79a736db3cfd48f8a65e437f5",
+    "hash": "428ed019269ac516877e351dea88e8f22d9a39f94ef7d0819b30714c704ecc77"
+  },
+  {
+    "index": 14,
+    "data": {
+      "datetime": "2026-10-21",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-22",
+      "forecast": {
+        "SELL": 0.175449,
+        "HOLD": 0.608379,
+        "BUY": 0.216172
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1005.823398,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "428ed019269ac516877e351dea88e8f22d9a39f94ef7d0819b30714c704ecc77",
+    "hash": "a30697accc8c5d6db0832eb8408e1a702df9d09cc8ed6018cc897f5b22e11928"
+  },
+  {
+    "index": 15,
+    "data": {
+      "datetime": "2026-10-22",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-23",
+      "forecast": {
+        "SELL": 0.189171,
+        "HOLD": 0.577296,
+        "BUY": 0.233533
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1014.500574,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "a30697accc8c5d6db0832eb8408e1a702df9d09cc8ed6018cc897f5b22e11928",
+    "hash": "44772888c31981bdf52cbea5b9f9125bf6aae8acea56338cf0a228b3ad296594"
+  },
+  {
+    "index": 16,
+    "data": {
+      "datetime": "2026-10-23",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-26",
+      "forecast": {
+        "SELL": 0.148895,
+        "HOLD": 0.69556,
+        "BUY": 0.155545
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 999.842276,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "44772888c31981bdf52cbea5b9f9125bf6aae8acea56338cf0a228b3ad296594",
+    "hash": "5f482239992789a205c1468644be07ce7fe646380a73f26eb4e04962d2b2c89b"
+  },
+  {
+    "index": 17,
+    "data": {
+      "datetime": "2026-10-26",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-27",
+      "forecast": {
+        "SELL": 0.251516,
+        "HOLD": 0.494357,
+        "BUY": 0.254127
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1000.62109,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "5f482239992789a205c1468644be07ce7fe646380a73f26eb4e04962d2b2c89b",
+    "hash": "468fa19b01df0eaebcf584ab81a7fee76ebcaea38123b4838a726d838204a2fa"
+  },
+  {
+    "index": 18,
+    "data": {
+      "datetime": "2026-10-27",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-28",
+      "forecast": {
+        "SELL": 0.237637,
+        "HOLD": 0.567954,
+        "BUY": 0.194409
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 982.457914,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "468fa19b01df0eaebcf584ab81a7fee76ebcaea38123b4838a726d838204a2fa",
+    "hash": "15b88abc3987c8782bfe51d02e2fc51b4cb205e3902d93c4c4e41d5d9cd957a1"
+  },
+  {
+    "index": 19,
+    "data": {
+      "datetime": "2026-10-28",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-29",
+      "forecast": {
+        "SELL": 0.25068,
+        "HOLD": 0.512729,
+        "BUY": 0.236592
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 991.514524,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "15b88abc3987c8782bfe51d02e2fc51b4cb205e3902d93c4c4e41d5d9cd957a1",
+    "hash": "f76e1aa09526050545407228deff171920e7fce12bfd069a5240c045840e4071"
+  },
+  {
+    "index": 20,
+    "data": {
+      "datetime": "2026-10-29",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-10-30",
+      "forecast": {
+        "SELL": 0.156799,
+        "HOLD": 0.630963,
+        "BUY": 0.212238
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1012.049988,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "f76e1aa09526050545407228deff171920e7fce12bfd069a5240c045840e4071",
+    "hash": "cf7a1521b2db0e776826c30e23730a583f59503e4b3202aad4f41855547b8895"
+  },
+  {
+    "index": 21,
+    "data": {
+      "datetime": "2026-10-30",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-02",
+      "forecast": {
+        "SELL": 0.186378,
+        "HOLD": 0.608949,
+        "BUY": 0.204673
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1015.869995,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "cf7a1521b2db0e776826c30e23730a583f59503e4b3202aad4f41855547b8895",
+    "hash": "1ab9c55833cf78ef49a884a1ec6f9e454e95dd41ee9296889dc6301695728953"
+  },
+  {
+    "index": 22,
+    "data": {
+      "datetime": "2026-11-02",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-03",
+      "forecast": {
+        "SELL": 0.16706,
+        "HOLD": 0.620633,
+        "BUY": 0.212306
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1031.180054,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "1ab9c55833cf78ef49a884a1ec6f9e454e95dd41ee9296889dc6301695728953",
+    "hash": "1e6a534774c20287c8e4073194e9bb733a816dbd68512ee623e6c83897b876f8"
+  },
+  {
+    "index": 23,
+    "data": {
+      "datetime": "2026-11-03",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-04",
+      "forecast": {
+        "SELL": 0.227597,
+        "HOLD": 0.586009,
+        "BUY": 0.186394
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1036.829956,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "1e6a534774c20287c8e4073194e9bb733a816dbd68512ee623e6c83897b876f8",
+    "hash": "dab4fae2ef905756e810995eb99d82ff4cebf271a3e9c23c0165009c018bea2d"
+  },
+  {
+    "index": 24,
+    "data": {
+      "datetime": "2026-11-04",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-05",
+      "forecast": {
+        "SELL": 0.263991,
+        "HOLD": 0.515155,
+        "BUY": 0.220855
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1070.98999,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "dab4fae2ef905756e810995eb99d82ff4cebf271a3e9c23c0165009c018bea2d",
+    "hash": "f5f6cafd3cd93a0e5654379366d6dab96f1ce25f0355db291c805e8a19c1eb34"
+  },
+  {
+    "index": 25,
+    "data": {
+      "datetime": "2026-11-05",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-06",
+      "forecast": {
+        "SELL": 0.292366,
+        "HOLD": 0.496633,
+        "BUY": 0.211001
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1045.25,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "f5f6cafd3cd93a0e5654379366d6dab96f1ce25f0355db291c805e8a19c1eb34",
+    "hash": "26c450480863f569cebc6ef98624d2d6f57df0346f971ec937e9a100ae0ec6cb"
+  },
+  {
+    "index": 26,
+    "data": {
+      "datetime": "2026-11-06",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-09",
+      "forecast": {
+        "SELL": 0.300203,
+        "HOLD": 0.476934,
+        "BUY": 0.222863
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1046.560059,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "26c450480863f569cebc6ef98624d2d6f57df0346f971ec937e9a100ae0ec6cb",
+    "hash": "d856478538620ec12abd18662734d09b69a905b78bfc024b1de8a92bcb564922"
+  },
+  {
+    "index": 27,
+    "data": {
+      "datetime": "2026-11-09",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-10",
+      "forecast": {
+        "SELL": 0.255228,
+        "HOLD": 0.475007,
+        "BUY": 0.269766
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1063.910034,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "d856478538620ec12abd18662734d09b69a905b78bfc024b1de8a92bcb564922",
+    "hash": "e22881a85abe78c99ae7413a7d2f5e93468a5aeef2f84aa3bd78b4f4959ecd44"
+  },
+  {
+    "index": 28,
+    "data": {
+      "datetime": "2026-11-10",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-11",
+      "forecast": {
+        "SELL": 0.153208,
+        "HOLD": 0.68327,
+        "BUY": 0.163522
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1080.51001,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "e22881a85abe78c99ae7413a7d2f5e93468a5aeef2f84aa3bd78b4f4959ecd44",
+    "hash": "0e83544d86062cdfb5d490cfef7e857b1408f4969fba7bded3f8d917e95a6d4a"
+  },
+  {
+    "index": 29,
+    "data": {
+      "datetime": "2026-11-11",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-12",
+      "forecast": {
+        "SELL": 0.203633,
+        "HOLD": 0.538133,
+        "BUY": 0.258234
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1096.27002,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "0e83544d86062cdfb5d490cfef7e857b1408f4969fba7bded3f8d917e95a6d4a",
+    "hash": "8b2731b9d803c2b483db629f7b9adec88776511df9f0858556583b374ee45fa5"
+  },
+  {
+    "index": 30,
+    "data": {
+      "datetime": "2026-11-12",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-13",
+      "forecast": {
+        "SELL": 0.187323,
+        "HOLD": 0.651165,
+        "BUY": 0.161512
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1094.589966,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "8b2731b9d803c2b483db629f7b9adec88776511df9f0858556583b374ee45fa5",
+    "hash": "ad984225fff74cec98cdf1db52f702dd856d159441f6ec2d42246dd600582fd7"
+  },
+  {
+    "index": 31,
+    "data": {
+      "datetime": "2026-11-13",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-16",
+      "forecast": {
+        "SELL": 0.2327,
+        "HOLD": 0.561254,
+        "BUY": 0.206046
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1111.180054,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "ad984225fff74cec98cdf1db52f702dd856d159441f6ec2d42246dd600582fd7",
+    "hash": "ed742677aa80b1e3f67de6cc884404e15244ff70321c8a95d817c29daffc4700"
+  },
+  {
+    "index": 32,
+    "data": {
+      "datetime": "2026-11-16",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-17",
+      "forecast": {
+        "SELL": 0.222403,
+        "HOLD": 0.572794,
+        "BUY": 0.204803
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1110.48999,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "ed742677aa80b1e3f67de6cc884404e15244ff70321c8a95d817c29daffc4700",
+    "hash": "292b1fee17b7f5a675b6e8b4e200e9f320b3e1e312a830a83aaef6910fe7a217"
+  },
+  {
+    "index": 33,
+    "data": {
+      "datetime": "2026-11-17",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-18",
+      "forecast": {
+        "SELL": 0.18242,
+        "HOLD": 0.67606,
+        "BUY": 0.14152
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1104.0,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "292b1fee17b7f5a675b6e8b4e200e9f320b3e1e312a830a83aaef6910fe7a217",
+    "hash": "9dda8bf3c6fa33446a6875ddd7e24957d6390c95951fcd62677ebad810dd4b2f"
+  },
+  {
+    "index": 34,
+    "data": {
+      "datetime": "2026-11-18",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-19",
+      "forecast": {
+        "SELL": 0.282854,
+        "HOLD": 0.473603,
+        "BUY": 0.243544
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1089.5,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "9dda8bf3c6fa33446a6875ddd7e24957d6390c95951fcd62677ebad810dd4b2f",
+    "hash": "434a0b59610cf3c06844b24597630914a7be6c6f93a48fcb4ab0a90f7be89363"
+  },
+  {
+    "index": 35,
+    "data": {
+      "datetime": "2026-11-19",
+      "agent_id": "COST-JUDGE-FULL",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "fill_date": "2026-11-20",
+      "forecast": {
+        "SELL": 0.231013,
+        "HOLD": 0.576017,
+        "BUY": 0.19297
+      },
+      "signal": "HOLD",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1102.040039,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 1000000.0,
+      "model_version": "cost-trackA-mlp-lb20-dr0.5-l20.01-lr0.0003-refit2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M start on 2026-10-01, not live"
+    },
+    "prev_hash": "434a0b59610cf3c06844b24597630914a7be6c6f93a48fcb4ab0a90f7be89363",
+    "hash": "c3c09daf6ac0de59aa8199cfda965112130bc802f713a357f2a54b9dec155056"
+  }
+]

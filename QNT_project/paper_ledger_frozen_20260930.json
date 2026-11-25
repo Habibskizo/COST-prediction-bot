@@ -1,0 +1,1175 @@
+[
+  {
+    "index": 0,
+    "data": {
+      "decision_date": "2026-09-30",
+      "fill_date": "2026-10-01",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.17193,
+        0.156943,
+        0.671127
+      ],
+      "qty": 348.88781658,
+      "price": 286.33874602,
+      "equity_close": 985312.57,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.312031+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "0fd950bd7518cf5f826c744b2c770b0c4df58927f8f009df07c260d4bd1af08f"
+  },
+  {
+    "index": 1,
+    "data": {
+      "decision_date": "2026-10-01",
+      "fill_date": "2026-10-02",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "STOP",
+      "p": [
+        0.287469,
+        0.294057,
+        0.418474
+      ],
+      "qty": 348.88781658,
+      "price": 228.95646132,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.312436+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "0fd950bd7518cf5f826c744b2c770b0c4df58927f8f009df07c260d4bd1af08f",
+    "hash": "d76065476df418c9877824901d98a7731885f7497f2d97d47c8c050e45f5bd39"
+  },
+  {
+    "index": 2,
+    "data": {
+      "decision_date": "2026-10-02",
+      "fill_date": "2026-10-03",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.383198,
+        0.425687,
+        0.191115
+      ],
+      "qty": 0.0,
+      "price": 246.35455322,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.312702+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "d76065476df418c9877824901d98a7731885f7497f2d97d47c8c050e45f5bd39",
+    "hash": "847bfbc2b337298830c44d69daac5ac3fd409f353d2c757938683106a465dac9"
+  },
+  {
+    "index": 3,
+    "data": {
+      "decision_date": "2026-10-03",
+      "fill_date": "2026-10-04",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.558877,
+        0.358818,
+        0.082305
+      ],
+      "qty": 0.0,
+      "price": 256.70776367,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.312948+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "847bfbc2b337298830c44d69daac5ac3fd409f353d2c757938683106a465dac9",
+    "hash": "01d7b28c71bdaab1bc1fa8721a54f2fb9b2bf9ccecdbf6c5b3400f60009a0aee"
+  },
+  {
+    "index": 4,
+    "data": {
+      "decision_date": "2026-10-04",
+      "fill_date": "2026-10-05",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.632115,
+        0.317168,
+        0.050717
+      ],
+      "qty": 0.0,
+      "price": 252.63320923,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.313189+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "01d7b28c71bdaab1bc1fa8721a54f2fb9b2bf9ccecdbf6c5b3400f60009a0aee",
+    "hash": "d82428a3c3a6d468390f1c6503346dc861cd834f895a95df54fe57735c7fea19"
+  },
+  {
+    "index": 5,
+    "data": {
+      "decision_date": "2026-10-05",
+      "fill_date": "2026-10-06",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.63385,
+        0.330808,
+        0.035343
+      ],
+      "qty": 0.0,
+      "price": 262.68511963,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.313431+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "d82428a3c3a6d468390f1c6503346dc861cd834f895a95df54fe57735c7fea19",
+    "hash": "b41f54924aa393a3d8497c20c7b7226b6a7a2202f86736fdcf0b4b9ace443599"
+  },
+  {
+    "index": 6,
+    "data": {
+      "decision_date": "2026-10-06",
+      "fill_date": "2026-10-07",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.620747,
+        0.327263,
+        0.05199
+      ],
+      "qty": 0.0,
+      "price": 265.47210693,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.313668+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "b41f54924aa393a3d8497c20c7b7226b6a7a2202f86736fdcf0b4b9ace443599",
+    "hash": "9ead5c2b6bba3ff93b9b52aadea28529ae0a4259c35f9aa79a40bbb70a38654c"
+  },
+  {
+    "index": 7,
+    "data": {
+      "decision_date": "2026-10-07",
+      "fill_date": "2026-10-08",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.675932,
+        0.265596,
+        0.058472
+      ],
+      "qty": 0.0,
+      "price": 252.95722961,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.313903+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "9ead5c2b6bba3ff93b9b52aadea28529ae0a4259c35f9aa79a40bbb70a38654c",
+    "hash": "ea53687827434efa374a6add33537bda44c771763dc87e19986673ddbed36c59"
+  },
+  {
+    "index": 8,
+    "data": {
+      "decision_date": "2026-10-08",
+      "fill_date": "2026-10-09",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.700813,
+        0.178572,
+        0.120615
+      ],
+      "qty": 0.0,
+      "price": 236.36013794,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.314137+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "ea53687827434efa374a6add33537bda44c771763dc87e19986673ddbed36c59",
+    "hash": "a219886cf62d5de3a236d08cb06d87d018e368ec77d223a630d41adeff5234d0"
+  },
+  {
+    "index": 9,
+    "data": {
+      "decision_date": "2026-10-09",
+      "fill_date": "2026-10-10",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.561481,
+        0.136978,
+        0.301541
+      ],
+      "qty": 0.0,
+      "price": 248.34031677,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.314370+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "a219886cf62d5de3a236d08cb06d87d018e368ec77d223a630d41adeff5234d0",
+    "hash": "e0c82cd1bb4969a5a1b6ded886e25ede32b1badaaec5a04767735759012a0571"
+  },
+  {
+    "index": 10,
+    "data": {
+      "decision_date": "2026-10-10",
+      "fill_date": "2026-10-11",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.631682,
+        0.137078,
+        0.23124
+      ],
+      "qty": 0.0,
+      "price": 239.70513916,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.314605+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "e0c82cd1bb4969a5a1b6ded886e25ede32b1badaaec5a04767735759012a0571",
+    "hash": "04eaeb80c750ffff336b5ee2c7bea58fbba875b92974b7715483b8e5f681e678"
+  },
+  {
+    "index": 11,
+    "data": {
+      "decision_date": "2026-10-11",
+      "fill_date": "2026-10-12",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.636411,
+        0.155421,
+        0.208167
+      ],
+      "qty": 0.0,
+      "price": 237.86100769,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.314841+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "04eaeb80c750ffff336b5ee2c7bea58fbba875b92974b7715483b8e5f681e678",
+    "hash": "ffaa62c4369a1bc1d2beeab30186e68eac1e1aeaccc7b6952f22f8865df3593f"
+  },
+  {
+    "index": 12,
+    "data": {
+      "decision_date": "2026-10-12",
+      "fill_date": "2026-10-13",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.466331,
+        0.202487,
+        0.331182
+      ],
+      "qty": 0.0,
+      "price": 225.93830872,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.315078+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "ffaa62c4369a1bc1d2beeab30186e68eac1e1aeaccc7b6952f22f8865df3593f",
+    "hash": "31a444b3f63733a4a246ee1412d1c6cd4c83ad7f2cc419faaa87b49b3ceb1c9a"
+  },
+  {
+    "index": 13,
+    "data": {
+      "decision_date": "2026-10-13",
+      "fill_date": "2026-10-14",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.360561,
+        0.186219,
+        0.45322
+      ],
+      "qty": 0.0,
+      "price": 209.58474731,
+      "equity_close": 979800.24,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.315316+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "31a444b3f63733a4a246ee1412d1c6cd4c83ad7f2cc419faaa87b49b3ceb1c9a",
+    "hash": "e9709b6e4bc579b4a909da75f9e823c57eb211fe841f4838af46b307d0f0a503"
+  },
+  {
+    "index": 14,
+    "data": {
+      "decision_date": "2026-10-14",
+      "fill_date": "2026-10-15",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.403513,
+        0.188172,
+        0.408315
+      ],
+      "qty": 478.68899744,
+      "price": 204.47961486,
+      "equity_close": 979582.33,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.315556+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "e9709b6e4bc579b4a909da75f9e823c57eb211fe841f4838af46b307d0f0a503",
+    "hash": "8aa508a1baf3c63e92a8bc5a358a6db96b44d8717864cd7b9247dde3f8cbc64d"
+  },
+  {
+    "index": 15,
+    "data": {
+      "decision_date": "2026-10-15",
+      "fill_date": "2026-10-16",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.32067,
+        0.273681,
+        0.405649
+      ],
+      "qty": 431.13345139,
+      "price": 204.33099628,
+      "equity_close": 976145.02,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.315834+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "8aa508a1baf3c63e92a8bc5a358a6db96b44d8717864cd7b9247dde3f8cbc64d",
+    "hash": "1db085c5eb7001f972a715ff069dd0659960acdd68373ada52e6d1961c452120"
+  },
+  {
+    "index": 16,
+    "data": {
+      "decision_date": "2026-10-16",
+      "fill_date": "2026-10-17",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.269475,
+        0.316817,
+        0.413708
+      ],
+      "qty": 0.0,
+      "price": 200.59608459,
+      "equity_close": 971471.08,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.316077+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "1db085c5eb7001f972a715ff069dd0659960acdd68373ada52e6d1961c452120",
+    "hash": "a77d8b207a7e3251631a3ea22c7845634c2c2f25ba6a5bfb46cf659fadcbcd8e"
+  },
+  {
+    "index": 17,
+    "data": {
+      "decision_date": "2026-10-17",
+      "fill_date": "2026-10-18",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.262309,
+        0.370898,
+        0.366793
+      ],
+      "qty": 0.0,
+      "price": 195.45889282,
+      "equity_close": 968269.49,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.316313+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "a77d8b207a7e3251631a3ea22c7845634c2c2f25ba6a5bfb46cf659fadcbcd8e",
+    "hash": "e549d6a8cae2c49bce5ed4cdd63c716676a93a4e21cf73aa40ab04e51e0c3b8c"
+  },
+  {
+    "index": 18,
+    "data": {
+      "decision_date": "2026-10-18",
+      "fill_date": "2026-10-19",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.238622,
+        0.32657,
+        0.434808
+      ],
+      "qty": 412.86299896,
+      "price": 192.03594191,
+      "equity_close": 971406.52,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.316555+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "e549d6a8cae2c49bce5ed4cdd63c716676a93a4e21cf73aa40ab04e51e0c3b8c",
+    "hash": "d99c5bddbb696e466c1babb1f79f6125bfdc2350b83dc6300cbe9b21edd8e4f5"
+  },
+  {
+    "index": 19,
+    "data": {
+      "decision_date": "2026-10-19",
+      "fill_date": "2026-10-20",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.35236,
+        0.314039,
+        0.3336
+      ],
+      "qty": 0.0,
+      "price": 194.40158081,
+      "equity_close": 971902.3,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.316791+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "d99c5bddbb696e466c1babb1f79f6125bfdc2350b83dc6300cbe9b21edd8e4f5",
+    "hash": "40c7654d572360cac2c627ea02e74e49d58a45df5953af302c369a2ac11466d1"
+  },
+  {
+    "index": 20,
+    "data": {
+      "decision_date": "2026-10-20",
+      "fill_date": "2026-10-21",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.29979,
+        0.348672,
+        0.351538
+      ],
+      "qty": 0.0,
+      "price": 194.77641296,
+      "equity_close": 984923.6,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.317026+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "40c7654d572360cac2c627ea02e74e49d58a45df5953af302c369a2ac11466d1",
+    "hash": "7a05ef552dbb9bef5c1fac7abf73f60993884ec7fb2cebb0e0233051bc8abc3a"
+  },
+  {
+    "index": 21,
+    "data": {
+      "decision_date": "2026-10-21",
+      "fill_date": "2026-10-22",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.341258,
+        0.334213,
+        0.324529
+      ],
+      "qty": 0.0,
+      "price": 204.6210022,
+      "equity_close": 961723.28,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.317259+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "7a05ef552dbb9bef5c1fac7abf73f60993884ec7fb2cebb0e0233051bc8abc3a",
+    "hash": "c42dd8907fbf2d9d9d377b4bc0e777150e25122a3cff62a26a9553aaf16ac29d"
+  },
+  {
+    "index": 22,
+    "data": {
+      "decision_date": "2026-10-22",
+      "fill_date": "2026-10-23",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.181637,
+        0.42945,
+        0.388913
+      ],
+      "qty": 0.0,
+      "price": 187.08068848,
+      "equity_close": 953726.78,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.317497+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "c42dd8907fbf2d9d9d377b4bc0e777150e25122a3cff62a26a9553aaf16ac29d",
+    "hash": "f6355b6e64967a8a324b64a704540c760d3cab6b0504e30bfa3b7b4b4385f791"
+  },
+  {
+    "index": 23,
+    "data": {
+      "decision_date": "2026-10-23",
+      "fill_date": "2026-10-24",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.184409,
+        0.386283,
+        0.429308
+      ],
+      "qty": 0.0,
+      "price": 181.03503418,
+      "equity_close": 951043.73,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.317731+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "f6355b6e64967a8a324b64a704540c760d3cab6b0504e30bfa3b7b4b4385f791",
+    "hash": "27cf6a9a2ac5283074a4b107b4a2a66cda8d8bc5ad8531d8933e0ab966aef96e"
+  },
+  {
+    "index": 24,
+    "data": {
+      "decision_date": "2026-10-24",
+      "fill_date": "2026-10-25",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.230706,
+        0.457502,
+        0.311793
+      ],
+      "qty": 0.0,
+      "price": 179.00654602,
+      "equity_close": 965465.59,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.317965+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "27cf6a9a2ac5283074a4b107b4a2a66cda8d8bc5ad8531d8933e0ab966aef96e",
+    "hash": "7ba40c1502b60987183c189e965fb2534c06c05e57de2183910c397456da3ebc"
+  },
+  {
+    "index": 25,
+    "data": {
+      "decision_date": "2026-10-25",
+      "fill_date": "2026-10-26",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.384635,
+        0.431725,
+        0.18364
+      ],
+      "qty": 0.0,
+      "price": 189.91001892,
+      "equity_close": 983289.41,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.318201+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "7ba40c1502b60987183c189e965fb2534c06c05e57de2183910c397456da3ebc",
+    "hash": "2619c02afad83d8845963f6c74cc9253f87f37d4272a5e812e11b4d9daaef44b"
+  },
+  {
+    "index": 26,
+    "data": {
+      "decision_date": "2026-10-26",
+      "fill_date": "2026-10-27",
+      "mode": "FULL",
+      "signal": "SELL",
+      "executed": "SELL",
+      "p": [
+        0.510288,
+        0.292151,
+        0.197561
+      ],
+      "qty": 1322.68544779,
+      "price": 203.2838053,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.318432+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "2619c02afad83d8845963f6c74cc9253f87f37d4272a5e812e11b4d9daaef44b",
+    "hash": "5b0c651288d3d03cc10605dc03deb15707311afe8451048b0c048889bb18b3b0"
+  },
+  {
+    "index": 27,
+    "data": {
+      "decision_date": "2026-10-27",
+      "fill_date": "2026-10-28",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.235812,
+        0.548158,
+        0.216029
+      ],
+      "qty": 0.0,
+      "price": 199.14851379,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.318667+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "5b0c651288d3d03cc10605dc03deb15707311afe8451048b0c048889bb18b3b0",
+    "hash": "c3a28b6c4aecee3f2171ba4b92436c1eb0be05fae3c6ddbdd3b874fb92d9e346"
+  },
+  {
+    "index": 28,
+    "data": {
+      "decision_date": "2026-10-28",
+      "fill_date": "2026-10-29",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.262455,
+        0.475267,
+        0.262278
+      ],
+      "qty": 0.0,
+      "price": 201.26950073,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.318900+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "c3a28b6c4aecee3f2171ba4b92436c1eb0be05fae3c6ddbdd3b874fb92d9e346",
+    "hash": "0ec17eafd84423bdd74fc0732df24532a1e9961c83291d345b973e6f51d25978"
+  },
+  {
+    "index": 29,
+    "data": {
+      "decision_date": "2026-10-29",
+      "fill_date": "2026-10-30",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.192151,
+        0.546234,
+        0.261616
+      ],
+      "qty": 0.0,
+      "price": 182.28572083,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.319137+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "0ec17eafd84423bdd74fc0732df24532a1e9961c83291d345b973e6f51d25978",
+    "hash": "d17cb01ed08e63927deed8ba18282e0fd7f70ea329d0c05c0e81192410f54592"
+  },
+  {
+    "index": 30,
+    "data": {
+      "decision_date": "2026-10-30",
+      "fill_date": "2026-10-31",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.33297,
+        0.448247,
+        0.218783
+      ],
+      "qty": 0.0,
+      "price": 192.61801147,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.319369+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "d17cb01ed08e63927deed8ba18282e0fd7f70ea329d0c05c0e81192410f54592",
+    "hash": "8ddef09cf79bf34baeb9211b1051840535f7087b4fcb48ca4eac0eda153255e2"
+  },
+  {
+    "index": 31,
+    "data": {
+      "decision_date": "2026-10-31",
+      "fill_date": "2026-11-01",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.343378,
+        0.445,
+        0.211622
+      ],
+      "qty": 0.0,
+      "price": 200.88734436,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.319601+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "8ddef09cf79bf34baeb9211b1051840535f7087b4fcb48ca4eac0eda153255e2",
+    "hash": "84c8302867053f14dc497bd78efbeacd66323068e6b9646ec9fb94eb253b53d3"
+  },
+  {
+    "index": 32,
+    "data": {
+      "decision_date": "2026-11-01",
+      "fill_date": "2026-11-02",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.323397,
+        0.37382,
+        0.302783
+      ],
+      "qty": 0.0,
+      "price": 201.42436218,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.319835+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "84c8302867053f14dc497bd78efbeacd66323068e6b9646ec9fb94eb253b53d3",
+    "hash": "f861c1fec06a2d93f50e9bd24bb81f4bd74f545e4094bdef87c649daf32586a6"
+  },
+  {
+    "index": 33,
+    "data": {
+      "decision_date": "2026-11-02",
+      "fill_date": "2026-11-03",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.38445,
+        0.360205,
+        0.255345
+      ],
+      "qty": 0.0,
+      "price": 194.01582336,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.320070+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "f861c1fec06a2d93f50e9bd24bb81f4bd74f545e4094bdef87c649daf32586a6",
+    "hash": "196aedb3678c004930e4601094714f45568e2b8933b8c4b9d3fbdddd25438159"
+  },
+  {
+    "index": 34,
+    "data": {
+      "decision_date": "2026-11-03",
+      "fill_date": "2026-11-04",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.218286,
+        0.616349,
+        0.165365
+      ],
+      "qty": 0.0,
+      "price": 192.34040833,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.320364+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "196aedb3678c004930e4601094714f45568e2b8933b8c4b9d3fbdddd25438159",
+    "hash": "8b42d74c98e5f8c285b1df5cdefaca717a0bbd5e46d8ff65d93745753a05e3b7"
+  },
+  {
+    "index": 35,
+    "data": {
+      "decision_date": "2026-11-04",
+      "fill_date": "2026-11-05",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.402445,
+        0.323933,
+        0.273621
+      ],
+      "qty": 0.0,
+      "price": 203.34605408,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.320624+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "8b42d74c98e5f8c285b1df5cdefaca717a0bbd5e46d8ff65d93745753a05e3b7",
+    "hash": "aaae36f20585846dde2fb7b6bc9620ca0874495e5b011aac3a1d5a55013e3067"
+  },
+  {
+    "index": 36,
+    "data": {
+      "decision_date": "2026-11-05",
+      "fill_date": "2026-11-06",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.269937,
+        0.428762,
+        0.3013
+      ],
+      "qty": 0.0,
+      "price": 188.20735168,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.320869+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "aaae36f20585846dde2fb7b6bc9620ca0874495e5b011aac3a1d5a55013e3067",
+    "hash": "d5db1408b5d90d423a75b88c26529290d0910f9ac5e0129c7e2c44f54d976d91"
+  },
+  {
+    "index": 37,
+    "data": {
+      "decision_date": "2026-11-06",
+      "fill_date": "2026-11-07",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.250179,
+        0.512502,
+        0.237319
+      ],
+      "qty": 0.0,
+      "price": 193.8666687,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.321107+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "d5db1408b5d90d423a75b88c26529290d0910f9ac5e0129c7e2c44f54d976d91",
+    "hash": "82d74d5502f5a3eaad91bdbcd796a70737c46ec7d0df05fe9998f3e2cbd7dc43"
+  },
+  {
+    "index": 38,
+    "data": {
+      "decision_date": "2026-11-07",
+      "fill_date": "2026-11-08",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.315839,
+        0.436585,
+        0.247577
+      ],
+      "qty": 0.0,
+      "price": 195.65684509,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.321355+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "82d74d5502f5a3eaad91bdbcd796a70737c46ec7d0df05fe9998f3e2cbd7dc43",
+    "hash": "6c4348ef766c707c80867dd3e38c8683c448f7deff7d2405fd8e57281cc46a50"
+  },
+  {
+    "index": 39,
+    "data": {
+      "decision_date": "2026-11-08",
+      "fill_date": "2026-11-09",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.260001,
+        0.47586,
+        0.264139
+      ],
+      "qty": 0.0,
+      "price": 194.56369019,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.321592+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "6c4348ef766c707c80867dd3e38c8683c448f7deff7d2405fd8e57281cc46a50",
+    "hash": "67ea14f708326fc95f19fe75b6e79029472549aca98fe542a63abca5e5de791c"
+  },
+  {
+    "index": 40,
+    "data": {
+      "decision_date": "2026-11-09",
+      "fill_date": "2026-11-10",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.300189,
+        0.457983,
+        0.241829
+      ],
+      "qty": 0.0,
+      "price": 194.27804565,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.321828+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "67ea14f708326fc95f19fe75b6e79029472549aca98fe542a63abca5e5de791c",
+    "hash": "2e255b44e11eee3b17ab6219e67667b8462cc727b9d4fe8b4f443eed43efd07b"
+  },
+  {
+    "index": 41,
+    "data": {
+      "decision_date": "2026-11-10",
+      "fill_date": "2026-11-11",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.216579,
+        0.4697,
+        0.313721
+      ],
+      "qty": 0.0,
+      "price": 181.15800476,
+      "equity_close": 982886.03,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.322065+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "2e255b44e11eee3b17ab6219e67667b8462cc727b9d4fe8b4f443eed43efd07b",
+    "hash": "e4df52f3d50426d7d0f33c5e6008448f8e3c5a80fc9ea273fbf26ef87c9decab"
+  },
+  {
+    "index": 42,
+    "data": {
+      "decision_date": "2026-11-11",
+      "fill_date": "2026-11-12",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.097585,
+        0.350015,
+        0.5524
+      ],
+      "qty": 658.83764249,
+      "price": 170.95266689,
+      "equity_close": 977793.76,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.322305+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "e4df52f3d50426d7d0f33c5e6008448f8e3c5a80fc9ea273fbf26ef87c9decab",
+    "hash": "48e882f1c701055e9db802fab7e93767a44a78eb1d144f99dc59d743e62cd792"
+  },
+  {
+    "index": 43,
+    "data": {
+      "decision_date": "2026-11-12",
+      "fill_date": "2026-11-13",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.180602,
+        0.264779,
+        0.554618
+      ],
+      "qty": 610.91401049,
+      "price": 163.47615218,
+      "equity_close": 972737.91,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.322541+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "48e882f1c701055e9db802fab7e93767a44a78eb1d144f99dc59d743e62cd792",
+    "hash": "08a5642c06f96468173ea6bf42452c9cd30e9ba087a4f5332c23eb8067482969"
+  },
+  {
+    "index": 44,
+    "data": {
+      "decision_date": "2026-11-13",
+      "fill_date": "2026-11-14",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.355984,
+        0.234096,
+        0.40992
+      ],
+      "qty": 0.0,
+      "price": 159.53065491,
+      "equity_close": 952041.91,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.322777+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "08a5642c06f96468173ea6bf42452c9cd30e9ba087a4f5332c23eb8067482969",
+    "hash": "71c2d93c0d85be9ca7f9d1a67a7e468b3cb6bd21be55262c93d253f3f2e35d24"
+  },
+  {
+    "index": 45,
+    "data": {
+      "decision_date": "2026-11-14",
+      "fill_date": "2026-11-15",
+      "mode": "FULL",
+      "signal": "BUY",
+      "executed": "BUY",
+      "p": [
+        0.171066,
+        0.175474,
+        0.65346
+      ],
+      "qty": 556.67059204,
+      "price": 143.30301524,
+      "equity_close": 976668.32,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.323015+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "71c2d93c0d85be9ca7f9d1a67a7e468b3cb6bd21be55262c93d253f3f2e35d24",
+    "hash": "78dbc09cb3ec6dc5a431f924bc38acfde0b2b9b3cfc0aadabb7a7f5a49b75d95"
+  },
+  {
+    "index": 46,
+    "data": {
+      "decision_date": "2026-11-15",
+      "fill_date": "2026-11-16",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.495999,
+        0.295446,
+        0.208554
+      ],
+      "qty": 0.0,
+      "price": 156.78031921,
+      "equity_close": 971319.42,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.323253+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "78dbc09cb3ec6dc5a431f924bc38acfde0b2b9b3cfc0aadabb7a7f5a49b75d95",
+    "hash": "da74350f9d83cd3b4ecdef0f5c6f7da35bf461d95d8099e58c84cb47175a61a4"
+  },
+  {
+    "index": 47,
+    "data": {
+      "decision_date": "2026-11-16",
+      "fill_date": "2026-11-17",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.391959,
+        0.349104,
+        0.258937
+      ],
+      "qty": 0.0,
+      "price": 153.85169983,
+      "equity_close": 975333.09,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.323491+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "da74350f9d83cd3b4ecdef0f5c6f7da35bf461d95d8099e58c84cb47175a61a4",
+    "hash": "9a200b7927c29862734554eacceade7d99cc0f3ad28d4745f202609d9ca2b7cf"
+  },
+  {
+    "index": 48,
+    "data": {
+      "decision_date": "2026-11-17",
+      "fill_date": "2026-11-18",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.274936,
+        0.367181,
+        0.357884
+      ],
+      "qty": 0.0,
+      "price": 156.04925537,
+      "equity_close": 968280.0,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.323730+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "9a200b7927c29862734554eacceade7d99cc0f3ad28d4745f202609d9ca2b7cf",
+    "hash": "76cf43e3889e1c201eed3ead401a5859b9376fdfff2d605350489ce43cf72314"
+  },
+  {
+    "index": 49,
+    "data": {
+      "decision_date": "2026-11-18",
+      "fill_date": "2026-11-19",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.324378,
+        0.281844,
+        0.393779
+      ],
+      "qty": 0.0,
+      "price": 152.18756104,
+      "equity_close": 963293.04,
+      "data_sha256": "07d032fc14a4741cab78d88d065c3311b7de7229f7ff969b42f2ebb4d32330f5",
+      "recorded_utc": "2026-11-21T13:36:29.324012+00:00",
+      "sealed_forward": false
+    },
+    "prev_hash": "76cf43e3889e1c201eed3ead401a5859b9376fdfff2d605350489ce43cf72314",
+    "hash": "2ab91466e479a888b39226b789a16b2ba236649b2c078a93fb5cd2ca79a648e9"
+  },
+  {
+    "index": 50,
+    "data": {
+      "decision_date": "2026-11-19",
+      "fill_date": "2026-11-20",
+      "mode": "FULL",
+      "signal": "HOLD",
+      "executed": "HOLD",
+      "p": [
+        0.288676,
+        0.293809,
+        0.417515
+      ],
+      "qty": 0.0,
+      "price": 149.45710754,
+      "equity_close": 944758.8,
+      "data_sha256": "b61cc034a482b48f52f0079c44a3abbb5609849d7eda284862f161ff044f4591",
+      "recorded_utc": "2026-11-21T13:37:09.134537+00:00",
+      "sealed_forward": true
+    },
+    "prev_hash": "2ab91466e479a888b39226b789a16b2ba236649b2c078a93fb5cd2ca79a648e9",
+    "hash": "466a3545602b830848406884fea59f1efc1d54849004c27760726c309d57de9a"
+  }
+]

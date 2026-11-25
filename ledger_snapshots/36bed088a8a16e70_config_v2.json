@@ -1,0 +1,41 @@
+{
+ "selected": "Buy&Hold",
+ "qualification": [
+  {
+   "strategy": "V1 SMA200 filter",
+   "qualifies": false,
+   "min_sub_sharpe": 0.5754594493591342
+  },
+  {
+   "strategy": "V2 SMA200 half",
+   "qualifies": false,
+   "min_sub_sharpe": 0.8400355660776168
+  },
+  {
+   "strategy": "V3 Vol-target 25%",
+   "qualifies": false,
+   "min_sub_sharpe": 1.0951511693748563
+  },
+  {
+   "strategy": "V4 Risk overlay HGB",
+   "qualifies": false,
+   "min_sub_sharpe": 0.9962041329608691
+  },
+  {
+   "strategy": "V5 Risk overlay LR",
+   "qualifies": false,
+   "min_sub_sharpe": 1.001472213681844
+  }
+ ],
+ "rule": "Sharpe>=B&H and maxDD better in S1 and S2; max min-Sharpe",
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+ "env": {
+  "python": "3.14.6",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.0",
+  "tensorflow": "2.22.0rc0",
+  "scipy": "1.18.0",
+  "yfinance": "1.8.0"
+ }
+}

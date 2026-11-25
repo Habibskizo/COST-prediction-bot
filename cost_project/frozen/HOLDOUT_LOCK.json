@@ -1,0 +1,45 @@
+{
+ "started": "2026-11-21T17:19:47.713392",
+ "config_A": {
+  "track": "A",
+  "lookback": 20,
+  "dropout": 0.5,
+  "l2": 0.01,
+  "lr": 0.0003,
+  "val_balanced_acc": 0.3518409788305214,
+  "val_ba_std": 0.007913379696480032,
+  "chance": 0.3333333333333333,
+  "selection": "16-trial grid random.Random(0), purged, val 2012-2015, 3 seeds",
+  "env": {
+   "python": "3.14.6",
+   "numpy": "2.4.6",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0",
+   "tensorflow": "2.22.0rc0",
+   "scipy": "1.18.0",
+   "yfinance": "1.8.0"
+  },
+  "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+ },
+ "config_B": {
+  "track": "B",
+  "H": 1,
+  "model": "HGB",
+  "param": 2,
+  "val_balanced_acc": 0.5429344797388742,
+  "val_accuracy": 0.549800796812749,
+  "val_p_acc>majority": 4.909547796495991e-07,
+  "selection": "21-config grid, val 2012-2015 balanced accuracy, ties LR<HGB<RF",
+  "env": {
+   "python": "3.14.6",
+   "numpy": "2.4.6",
+   "pandas": "3.1.1",
+   "scikit-learn": "1.9.0",
+   "tensorflow": "2.22.0rc0",
+   "scipy": "1.18.0",
+   "yfinance": "1.8.0"
+  },
+  "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+ },
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+}

@@ -1,0 +1,443 @@
+{
+ "window": "confirm",
+ "years": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2020
+ ],
+ "decisions": [
+  "2016-01-04",
+  "2020-12-31"
+ ],
+ "trackA": {
+  "config": {
+   "track": "A",
+   "lookback": 20,
+   "dropout": 0.5,
+   "l2": 0.01,
+   "lr": 0.0003,
+   "val_balanced_acc": 0.3518409788305214,
+   "val_ba_std": 0.007913379696480032,
+   "chance": 0.3333333333333333,
+   "selection": "16-trial grid random.Random(0), purged, val 2012-2015, 3 seeds",
+   "env": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.0",
+    "tensorflow": "2.22.0rc0",
+    "scipy": "1.18.0",
+    "yfinance": "1.8.0"
+   },
+   "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+  },
+  "refits": [
+   {
+    "year": 2016,
+    "train_rows": 7176,
+    "fit_rows": 6098,
+    "inner_val_rows": 1077,
+    "last_train_outcome": "2015-12-31",
+    "theta": 0.010463810066598845,
+    "atr_extreme": 0.05252584696211154,
+    "class_counts_SHB": [
+     1722,
+     3654,
+     1800
+    ],
+    "epochs": [
+     43,
+     33,
+     37,
+     33,
+     37
+    ]
+   },
+   {
+    "year": 2017,
+    "train_rows": 7428,
+    "fit_rows": 6312,
+    "inner_val_rows": 1115,
+    "last_train_outcome": "2016-12-30",
+    "theta": 0.010335119150048859,
+    "atr_extreme": 0.0520899726196143,
+    "class_counts_SHB": [
+     1781,
+     3799,
+     1848
+    ],
+    "epochs": [
+     36,
+     38,
+     39,
+     37,
+     41
+    ]
+   },
+   {
+    "year": 2018,
+    "train_rows": 7679,
+    "fit_rows": 6526,
+    "inner_val_rows": 1152,
+    "last_train_outcome": "2017-12-29",
+    "theta": 0.01022138444463506,
+    "atr_extreme": 0.05172601550019905,
+    "class_counts_SHB": [
+     1811,
+     3976,
+     1892
+    ],
+    "epochs": [
+     37,
+     35,
+     36,
+     37,
+     34
+    ]
+   },
+   {
+    "year": 2019,
+    "train_rows": 7930,
+    "fit_rows": 6739,
+    "inner_val_rows": 1190,
+    "last_train_outcome": "2018-12-31",
+    "theta": 0.010135615073554314,
+    "atr_extreme": 0.05146194193488494,
+    "class_counts_SHB": [
+     1856,
+     4126,
+     1948
+    ],
+    "epochs": [
+     41,
+     43,
+     39,
+     49,
+     36
+    ]
+   },
+   {
+    "year": 2020,
+    "train_rows": 8182,
+    "fit_rows": 6953,
+    "inner_val_rows": 1228,
+    "last_train_outcome": "2019-12-31",
+    "theta": 0.010017922095966546,
+    "atr_extreme": 0.05098149368915609,
+    "class_counts_SHB": [
+     1892,
+     4290,
+     2000
+    ],
+    "epochs": [
+     50,
+     42,
+     51,
+     46,
+     43
+    ]
+   }
+  ],
+  "classification": {
+   "n": 1259,
+   "class_share_SHB": [
+    0.1263,
+    0.7141,
+    0.1597
+   ],
+   "accuracy": 0.6806989674344718,
+   "majority_baseline(train majority)": 0.7140587768069897,
+   "balanced_acc": 0.3685210065273774,
+   "chance_balanced_acc": 0.3333333333333333,
+   "macro_f1": 0.36292550321020767,
+   "precision_SHB": [
+    0.2364,
+    0.7419,
+    0.2292
+   ],
+   "recall_SHB": [
+    0.0818,
+    0.9143,
+    0.1095
+   ],
+   "confusion_rows_true_SHB": [
+    [
+     13,
+     122,
+     24
+    ],
+    [
+     27,
+     822,
+     50
+    ],
+    [
+     15,
+     164,
+     22
+    ]
+   ],
+   "log_loss": 0.8335141539573669,
+   "log_loss_in_window_prior(optimistic)": 0.7947263281961521,
+   "directional_signals": 151,
+   "directional_accuracy": 0.4966887417218543,
+   "pred_share_SHB": [
+    0.0437,
+    0.8801,
+    0.0763
+   ]
+  },
+  "portfolio": {
+   "FULL": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1106438.0846086293,
+    "return_%": 10.643808460862925,
+    "cagr_%": 2.042670730544649,
+    "max_dd_%": -17.60585031211397,
+    "sharpe_ann252": 0.24551053194987604,
+    "fees_usd": 26278.640615766664,
+    "slippage_usd": 13139.148155002056,
+    "turnover_usd": 26292130.811411172,
+    "open_units": 2333.655798728861,
+    "cash": 271970.68613276695,
+    "liquidation_value": 1105186.8007446148,
+    "closed_trades": 18,
+    "win_rate_%": 33.33333333333333,
+    "executions": 69,
+    "exposure_%": 60.841938046068314
+   },
+   "NN": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1216331.9965191367,
+    "return_%": 21.63319965191368,
+    "cagr_%": 3.992841093834132,
+    "max_dd_%": -19.689931871773624,
+    "sharpe_ann252": 0.3507021638185655,
+    "fees_usd": 43859.63119946121,
+    "slippage_usd": 21929.88613010907,
+    "turnover_usd": 43881430.919247076,
+    "open_units": 0.0,
+    "cash": 1216331.9965191367,
+    "liquidation_value": 1216331.9965191367,
+    "closed_trades": 30,
+    "win_rate_%": 40.0,
+    "executions": 121
+   },
+   "AMD": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1087830.4831026131,
+    "return_%": 8.78304831026131,
+    "cagr_%": 1.6972579233063723,
+    "max_dd_%": -14.007425391498218,
+    "sharpe_ann252": 0.2858073212034218,
+    "fees_usd": 33496.86331634462,
+    "slippage_usd": 16748.466177125454,
+    "turnover_usd": 33513551.08432958,
+    "open_units": 0.0,
+    "cash": 1087830.4831026131,
+    "liquidation_value": 1087830.4831026131,
+    "closed_trades": 20,
+    "win_rate_%": 60.0,
+    "executions": 77
+   },
+   "Buy&Hold": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 2664827.217143857,
+    "return_%": 166.4827217143857,
+    "cagr_%": 21.64628849600101,
+    "max_dd_%": -22.017288310948004,
+    "sharpe_ann252": 1.0276085846845364
+   },
+   "shuffled_FULL": {
+    "runs": 200,
+    "median_final_usd": 1261188.3075120295,
+    "p5": 980647.7459395673,
+    "p95": 1549661.8115917589,
+    "share_real_beats": 0.17
+   }
+  }
+ },
+ "trackB": {
+  "config": {
+   "track": "B",
+   "H": 1,
+   "model": "HGB",
+   "param": 2,
+   "val_balanced_acc": 0.5429344797388742,
+   "val_accuracy": 0.549800796812749,
+   "val_p_acc>majority": 4.909547796495991e-07,
+   "selection": "21-config grid, val 2012-2015 balanced accuracy, ties LR<HGB<RF",
+   "env": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.0",
+    "tensorflow": "2.22.0rc0",
+    "scipy": "1.18.0",
+    "yfinance": "1.8.0"
+   },
+   "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+  },
+  "refits": [
+   {
+    "year": 2016,
+    "train_rows": 7194,
+    "last_train_outcome": "2015-12-31"
+   },
+   {
+    "year": 2017,
+    "train_rows": 7446,
+    "last_train_outcome": "2016-12-30"
+   },
+   {
+    "year": 2018,
+    "train_rows": 7697,
+    "last_train_outcome": "2017-12-29"
+   },
+   {
+    "year": 2019,
+    "train_rows": 7948,
+    "last_train_outcome": "2018-12-31"
+   },
+   {
+    "year": 2020,
+    "train_rows": 8200,
+    "last_train_outcome": "2019-12-31"
+   }
+  ],
+  "classification": {
+   "n": 1259,
+   "up_share": 0.5488482922954726,
+   "accuracy": 0.4924543288324067,
+   "majority_baseline(train maj=1)": 0.5488482922954726,
+   "always_up_acc": 0.5488482922954726,
+   "balanced_acc": 0.4856046554289558,
+   "macro_f1": 0.4853423508662167,
+   "prec_up": 0.5363128491620112,
+   "rec_up": 0.5557163531114327,
+   "prec_down": 0.43462246777163904,
+   "rec_down": 0.4154929577464789,
+   "log_loss": 0.6974295777251479,
+   "brier": 0.2521053065692841,
+   "pred_up_share": 0.5687053216838761,
+   "p_acc>majority": 0.9999732202603189,
+   "confusion[[TN,FP],[FN,TP]]": [
+    [
+     236,
+     332
+    ],
+    [
+     307,
+     384
+    ]
+   ]
+  },
+  "portfolio": {
+   "Model": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1129682.8581415373,
+    "return_%": 12.968285814153724,
+    "cagr_%": 2.4676933543169577,
+    "max_dd_%": -22.74431146628443,
+    "sharpe_ann252": 0.22919065881273856,
+    "trades": 308,
+    "fees_usd": 285445.30684625526,
+    "slippage_usd": 142722.51046508204,
+    "turnover_usd": 285445306.8462554,
+    "exposure_%": 56.87053216838761,
+    "open_units": 3159.2497890771087
+   },
+   "Buy&Hold": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 2664827.217143857,
+    "return_%": 166.4827217143857,
+    "cagr_%": 21.64628849600101,
+    "max_dd_%": -22.017288310948004,
+    "sharpe_ann252": 1.0276085846845362,
+    "trades": 1,
+    "fees_usd": 999.0009990009991,
+    "slippage_usd": 499.2508740634678,
+    "turnover_usd": 999000.999000999,
+    "exposure_%": 100.0,
+    "open_units": 7452.405569416789
+   },
+   "SMA50 vol-target (no model)": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1457539.6781261386,
+    "return_%": 45.75396781261387,
+    "cagr_%": 7.822809456798918,
+    "max_dd_%": -24.647071949074085,
+    "sharpe_ann252": 0.5715852808153139,
+    "trades": 90,
+    "fees_usd": 100126.96464364877,
+    "slippage_usd": 50063.26986938301,
+    "turnover_usd": 100126964.64364877,
+    "exposure_%": 68.7847498014297,
+    "open_units": 4076.127992476448
+   },
+   "Donchian 20/10": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1481494.9802141138,
+    "return_%": 48.149498021411375,
+    "cagr_%": 8.174780357935841,
+    "max_dd_%": -16.35984179798774,
+    "sharpe_ann252": 0.6842337826640807,
+    "trades": 40,
+    "fees_usd": 53114.883062198554,
+    "slippage_usd": 26557.581822960557,
+    "turnover_usd": 53114883.062198535,
+    "exposure_%": 56.87053216838761,
+    "open_units": 0.0
+   },
+   "Always cash": {
+    "start": "2016-01-04",
+    "end": "2021-01-04",
+    "final_usd": 1000000.0,
+    "return_%": 0.0,
+    "cagr_%": 0.0,
+    "max_dd_%": 0.0,
+    "sharpe_ann252": NaN,
+    "trades": 0,
+    "fees_usd": 0.0,
+    "slippage_usd": 0.0,
+    "turnover_usd": 0.0,
+    "exposure_%": 0.0,
+    "open_units": 0.0
+   },
+   "shuffled_signal": {
+    "runs": 200,
+    "median_final_usd": 716129.5730150439,
+    "share_real_beats": 0.99
+   }
+  }
+ },
+ "env": {
+  "python": "3.14.6",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.0",
+  "tensorflow": "2.22.0rc0",
+  "scipy": "1.18.0",
+  "yfinance": "1.8.0"
+ },
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+ "pending_forward_signal": {
+  "decision_date": "2020-12-31",
+  "A_probs_SHB": [
+   0.2047,
+   0.6857,
+   0.1096
+  ],
+  "B_p_up": 0.5074
+ }
+}

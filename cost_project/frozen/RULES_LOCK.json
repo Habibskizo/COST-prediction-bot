@@ -1,0 +1,69 @@
+{
+ "started": "2026-11-24T13:27:04",
+ "params": {
+  "rsi_threshold": {
+   "lo": 35,
+   "hi": 50
+  },
+  "rsi_mean_reversion": {
+   "n": 3,
+   "lo": 15
+  },
+  "bb_reversion": {
+   "n": 20,
+   "k": 2.0
+  },
+  "percent_b_reversion": {
+   "lo": 0.0,
+   "hi": 1.0
+  },
+  "keltner_mean_reversion": {
+   "m": 2.0
+  },
+  "bb_rsi_combo": {
+   "k": 2.0,
+   "lo": 50
+  },
+  "linear_regression_slope": {
+   "n": 50
+  },
+  "atr_breakout": {
+   "m": 0.5
+  },
+  "price_sma_crossover": {
+   "n": 200
+  },
+  "vwma_crossover": {
+   "f": 20,
+   "s": 50
+  },
+  "bb_bandwidth": {
+   "q": 0.5
+  },
+  "pivot_bounce": {
+   "hold": 5
+  },
+  "volume_trend_combo": {
+   "n": 50,
+   "m": 1.0
+  },
+  "ema_crossover": {
+   "f": 20,
+   "s": 50
+  },
+  "macd_zero_cross": {
+   "f": 19,
+   "s": 39
+  },
+  "ichimoku_cloud": {
+   "t": 20,
+   "k": 60,
+   "b": 120
+  },
+  "cci_strategy": {
+   "k": 100
+  }
+ },
+ "qualified": [],
+ "data_sha": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23"
+}

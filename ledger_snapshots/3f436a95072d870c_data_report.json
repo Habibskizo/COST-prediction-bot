@@ -1,0 +1,43 @@
+{
+ "yfinance": "1.8.0",
+ "auto_adjust": true,
+ "start": "1986-01-01",
+ "end_exclusive": "2026-11-21",
+ "COST": {
+  "rows": 10172,
+  "start": "1986-07-09",
+  "end": "2026-11-20",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1986-09-18",
+   "1992-04-02",
+   "1992-11-06",
+   "1993-06-16",
+   "2000-03-15",
+   "2000-05-24",
+   "2003-08-05"
+  ],
+  "sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+  "file": "cost_project\\data\\COST_1D.csv",
+  "snapshot": "data_snapshots\\COST_1D_2026-11-20_83493619230f.csv"
+ },
+ "^GSPC": {
+  "rows": 10302,
+  "start": "1986-01-02",
+  "end": "2026-11-20",
+  "max_gap_days": 7,
+  "gaps_over_5d": [
+   "2001-09-17"
+  ],
+  "abs_ret_over_15%": [
+   "1987-10-19"
+  ],
+  "sha256": "320eef66112a08e68ad9af18e362af21b139858d3d924bcf11369afb5d025376",
+  "file": "cost_project\\data\\SPX_1D.csv",
+  "snapshot": "data_snapshots\\SPX_1D_2026-11-20_320eef66112a.csv"
+ },
+ "cost_dates_missing_in_spx": 0
+}

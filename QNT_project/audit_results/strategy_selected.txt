@@ -1,0 +1,2 @@
+None
+selected 2026-11-21T13:46:36.866571+00:00 using data < 2026-09-30 only

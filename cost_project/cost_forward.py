@@ -91,7 +91,9 @@ def fetch_forward():
         path = os.path.join(fdir, fname)
         if os.path.exists(path):
             prev = pd.read_csv(path, index_col=0, parse_dates=True)
-            if not (prev.index.equals(df.index) and np.allclose(prev.values, df.values, rtol=0, atol=1e-9)):
+            # after a dividend rescale every download carries ~5e-8 noise from the estimated factor: keep the saved file
+            rescaled_here = rep["COST" if fname.startswith("COST") else "^GSPC"].get("dividend_rescale_factor") is not None
+            if not (prev.index.equals(df.index) and np.allclose(prev.values, df.values, rtol=1e-6 if rescaled_here else 0, atol=1e-9)):
                 raise SystemExit(f"{path} exists with different content (bar revised?) - stop; archive it first")
         else:
             df.to_csv(path)
@@ -167,6 +169,13 @@ pA_global, cfgA_atr_global, decA_global = [None], [None], [None]
 
 def main():
     t0 = time.time()
+    import refit_bundle as RB                                # frozen refit weights: train+save once on the PC, load everywhere
+    save_bundle = "--save-bundle" in sys.argv
+    refit_source = "trained+saved" if save_bundle else ("bundle" if RB.available() else "trained")
+    if save_bundle:
+        RB.install("save")
+    elif RB.available():
+        RB.install("load")
     fdir, end, rep = fetch_forward()
     cfgA = json.load(open(os.path.join(cp.FROZEN, "config_A.json")))
     cfgB = json.load(open(os.path.join(cp.FROZEN, "config_B.json")))
@@ -226,7 +235,10 @@ def main():
                                   "return_since_start": float(mark.iloc[-1] / cp.INITIAL - 1)},
             "v2_new_decisions_not_in_ledger": new_dec,
             "trackA_value_at_data_end": float(eqA.iloc[-1]), "review_window_all_strategies": review["table"],
-            "review_window_checks": review["checks"], "runtime_s": round(time.time() - t0)}
+            "review_window_checks": review["checks"], "refit_source": refit_source, "runtime_s": round(time.time() - t0)}
+    if save_bundle:                                          # reached only if every reproduction check passed
+        man = RB.write_manifest({"trackA_max_abs_prob_diff": diffA, "trackB_max_abs_prob_diff": diffB, **review["checks"]})
+        print(f"refit bundle saved: {len(man['files'])} model files -> {os.path.relpath(RB.DIR, HERE)}")
     review["equity"].to_csv(os.path.join(cp.RES, f"{tag}_review_equity.csv"))
     review["positions"].to_csv(os.path.join(cp.RES, f"{tag}_review_positions.csv"))
     cp.jdump(summ, os.path.join(cp.RES, f"{tag}_summary.json"), overwrite=True)

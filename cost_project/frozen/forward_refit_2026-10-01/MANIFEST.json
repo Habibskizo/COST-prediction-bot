@@ -1,0 +1,38 @@
+{
+ "refit_boundary": "2026-10-01",
+ "created_by": "cost_forward.py --save-bundle (research PC)",
+ "reproduction_checks_passed": {
+  "trackA_max_abs_prob_diff": 2.7754211373576254e-08,
+  "trackB_max_abs_prob_diff": 0.0,
+  "trackC_max_forecast_diff_vs_locked": 4.92748259729725e-11,
+  "rules_equal_locked_on_common_dates": true,
+  "trackC_equal_locked_on_common_dates": true,
+  "headline_equal_locked_on_common_dates": true
+ },
+ "trackA_epochs": [
+  43,
+  41,
+  35,
+  36,
+  32
+ ],
+ "trackC_epochs": [
+  10,
+  9,
+  9,
+  14,
+  15
+ ],
+ "files": {
+  "trackA_seed42.keras": "edc4b1b0920f2dfb1391f7d469fcb9e3d302b2165aa16b1986d6432ff03c4ec6",
+  "trackA_seed43.keras": "bb3d3db2c23809aaa83b010102f9634638ccfc43de40b7712f1cb18b46e596c2",
+  "trackA_seed44.keras": "a545a0e1301d508425565e43923e98e31ebbfd090e5960e42e6a6f3f79db8170",
+  "trackA_seed45.keras": "a751f0cafa11c27c1594958f0194ad758646203498b3231689c23f94c2f60474",
+  "trackA_seed46.keras": "70b117020a86209d484d864f8680e88f175b96e9f9ecb3cfe203559168eb1c5a",
+  "trackC_seed42.keras": "d5946c2567ce8335434366928c0d2aa7861c4e55e0f16df4d5150c711b48a37e",
+  "trackC_seed43.keras": "19f5a148bc5b87087f494f04f9e982009ddd1e2ba2c9c78622ab68f753c5b1b7",
+  "trackC_seed44.keras": "1fb4b1ac8bc4bc412387f59be99f1ed75166063e09588084e120d61431601ac1",
+  "trackC_seed45.keras": "8f4350ea548c122c394b77204fa79ec6117b18a23d9376560cf6e860da7c7ee2",
+  "trackC_seed46.keras": "bf3b9697fc645b79fdc21253580080751e67449305af6b25d73dae5ce6d3a2f2"
+ }
+}

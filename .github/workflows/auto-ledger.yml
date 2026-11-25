@@ -1,7 +1,7 @@
 # Nightly paper-decision ledger for the COST project (hypothetical paper decisions only: no broker, no orders).
 #
-# Who writes the ledger is controlled by the repository variable LEDGER_WRITER:
-#   LEDGER_WRITER != "cloud"  -> scheduled runs are CHECK runs: fetch + reproduce the locked models + dry-run, nothing committed.
+# Who writes the ledger is controlled by the committed file cost_project/LEDGER_WRITER ("local" or "cloud"):
+#   LEDGER_WRITER != "cloud"   -> scheduled runs are CHECK runs: fetch + reproduce the locked models + dry-run, nothing committed.
 #   LEDGER_WRITER == "cloud"  -> scheduled runs WRITE: blocks appended to blockchain_ledger.json, committed and pushed.
 # Only one writer at a time: the local Windows task must be in pull-only mode when the cloud writes.
 name: auto-ledger
@@ -47,10 +47,10 @@ jobs:
         run: |
           MODE="${{ inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "${{ vars.LEDGER_WRITER }}" = "cloud" ]; then MODE=run; else MODE=check; fi
+            if [ "$(cat cost_project/LEDGER_WRITER 2>/dev/null)" = "cloud" ]; then MODE=run; else MODE=check; fi
           fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          echo "Mode: $MODE (LEDGER_WRITER='${{ vars.LEDGER_WRITER }}')"
+          echo "Mode: $MODE (cost_project/LEDGER_WRITER='$(cat cost_project/LEDGER_WRITER 2>/dev/null)')"
 
       - name: Check run (nothing written)
         if: steps.m.outputs.mode == 'check'

@@ -34,6 +34,13 @@ ROOT = os.path.dirname(HERE)
 BC = os.path.join(ROOT, "blockchain_ledger.json")
 RES = os.path.join(HERE, "results")
 LOG = os.path.join(HERE, "auto_ledger_log.txt")
+# Who writes the ledger: "local" (this PC) or "cloud" (GitHub Actions). File committed in the repo.
+WRITER = (open(os.path.join(HERE, "LEDGER_WRITER")).read().strip()
+          if os.path.exists(os.path.join(HERE, "LEDGER_WRITER")) else "local")
+IN_CLOUD = os.environ.get("GITHUB_ACTIONS") == "true"
+MIRROR = WRITER == "cloud" and not IN_CLOUD          # this PC only mirrors GitHub: never writes tracked files
+if MIRROR:
+    LOG = os.path.join(HERE, "auto_ledger_local_log.txt")      # untracked, so `git pull` never conflicts
 RECEIPTS = os.path.join(ROOT, "ledger_receipts.txt")
 BACKUPS = os.path.join(ROOT, "ledger_backups", "auto")
 LOCK = os.path.join(HERE, "auto_ledger.lock")
@@ -312,7 +319,7 @@ def run_job():
 # ---------------------------------------------------------------- health check: verify, self-repair, alert
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 GH = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
-HEALTH = os.path.join(HERE, "health_status.json")
+HEALTH = os.path.join(HERE, "health_status_local.json" if MIRROR else "health_status.json")
 # NYSE full-day closures (official calendar); only used to know which session should already be in the ledger
 NYSE_HOLIDAYS = {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03",
                  "2026-09-07", "2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26",
@@ -355,7 +362,38 @@ def alert(problems):
         log(f"alert: GitHub issue failed {e}")
 
 
+def mirror_health(notify=True):
+    """This PC when the cloud writes: pull GitHub, verify the local copy, alert if the cloud is behind. Never writes the ledger."""
+    git = lambda *a: subprocess.run([GIT, *a], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    problems = []
+    r = git("pull", "--ff-only", "-q", "origin", "main")
+    if r.returncode != 0:
+        problems.append("git pull failed: " + r.stderr.strip()[-200:])
+    chain = json.load(open(BC))
+    ok, msg = chain_valid(chain)
+    last = max(b["data"]["datetime"] for b in chain if b["data"].get("agent_id") == AGENT)
+    expected = last_complete_session()
+    if not ok:
+        problems.append(f"chain INVALID: {msg}")
+    # the cloud writes at ~22:30 UTC (GitHub may start late): give it 6 hours before calling the ledger late
+    due = last_complete_session(pd.Timestamp.now(tz="UTC").tz_localize(None) - pd.Timedelta(hours=6))
+    if last < due:
+        problems.append(f"cloud ledger behind: last decision {last}, expected {expected} (check GitHub Actions)")
+    status = {"checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "mode": "mirror (cloud writes)",
+              "expected_session": expected, "last_decision": last, "blocks": len(chain), "chain": msg,
+              "tip": chain[-1]["hash"], "problems": problems, "ok": not problems}
+    with open(HEALTH, "w") as f:
+        json.dump(status, f, indent=1)
+    log(f"MIRROR {'OK' if not problems else 'PROBLEMS'}: pulled, {msg}, last {last}, expected {expected}"
+        + (f"; problems: {problems}" if problems else ""))
+    if problems and notify:
+        alert(problems)
+    return 0 if not problems else 3
+
+
 def health(repair=True, notify=True):
+    if MIRROR:
+        return mirror_health(notify)
     git = lambda *a: subprocess.run([GIT, *a], cwd=ROOT, capture_output=True, text=True, timeout=300)
     expected = last_complete_session()
     problems, actions = [], []
@@ -407,7 +445,7 @@ def health(repair=True, notify=True):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "dry-run"
     if cmd == "run":
-        sys.exit(run_job())
+        sys.exit(mirror_health() if MIRROR else run_job())   # mirror PC: the 23:30 task only pulls
     elif cmd == "health":
         sys.exit(health())
     elif cmd == "test-alert":

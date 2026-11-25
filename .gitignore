@@ -5,3 +5,6 @@ __pycache__/
 cost_project/auto_ledger.lock
 .claude/settings.local.json
 .env
+cost_project/auto_ledger_local_log.txt
+cost_project/health_status_local.json
+cost_project/auto_ledger_stdout.txt

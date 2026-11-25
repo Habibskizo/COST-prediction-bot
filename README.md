@@ -36,3 +36,12 @@ University project (S7). It began as a QNT/USD study and switched to **Costco (C
 Decisions dated after 2026-11-30 use the phase `forward_live_paper_2026-12-01_onward`. They are still paper decisions.
 
 Commands: `python cost_project/auto_ledger.py verify | dry-run | sync | snapshot`.
+
+### Health check (self-repair + alerts)
+`cost_project/auto_ledger.py health` runs through the Windows task "COST auto ledger health": daily at 09:00 (before the US open) and 5 minutes after every logon. Each run:
+1. Re-runs the job if the ledger is behind the last completed NYSE session. A night missed while the PC was off is therefore caught up before the next open.
+2. Commits and pushes anything not yet on GitHub.
+3. Checks that the GitHub copy of the ledger is byte-identical to the local one.
+4. Writes `cost_project/health_status.json`.
+
+If a problem remains, it raises a Windows notification and opens a GitHub issue, at most one per day.

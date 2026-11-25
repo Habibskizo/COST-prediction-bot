@@ -567,3 +567,9 @@ Buy-and-hold: USD 1M → **3.09M** (+208.8%, CAGR 21.2%, max DD −31.4%, Sharpe
   - Yahoo outages.
   - A stock split would still stop the run, by design.
   - US holidays are harmless (no new bar means nothing is written).
+- **Health check** (added 2026-11-25, user request "everything automatic"): `auto_ledger.py health`, run by the task "COST auto ledger health" daily at 09:00 and 5 minutes after logon (run-when-available, wake, battery). It re-runs a missed night, commits and pushes, and checks that the GitHub ledger is byte-identical to the local one. On remaining problems it sends a Windows toast and opens one GitHub issue per day. Hard-coded NYSE holiday list for 2026–27. [executed]:
+  - `health` → OK.
+  - Run through Task Scheduler → Last Result 0, OK.
+  - `test-alert` → GitHub issue #1 created, then closed.
+  - The calendar returns the right last session on 6 dates (Thanksgiving, weekend, Christmas).
+- GitHub repo `Habibskizo/COST-prediction-bot` (private) created and pushed 2026-11-25. `.gitattributes` `* -text`, so files are byte-identical; checked by SHA-256.

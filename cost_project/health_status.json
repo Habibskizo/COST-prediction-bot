@@ -1,0 +1,11 @@
+{
+ "checked_at_utc": "2026-11-25T13:41:33Z",
+ "expected_session": "2026-11-24",
+ "last_decision": "2026-11-24",
+ "blocks": 39,
+ "chain": "chain valid (39 blocks)",
+ "tip": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7",
+ "actions": [],
+ "problems": [],
+ "ok": true
+}

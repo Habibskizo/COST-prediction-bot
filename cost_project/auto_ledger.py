@@ -21,6 +21,7 @@ import glob
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -266,7 +267,7 @@ def git_publish(added):
     paths = ["blockchain_ledger.json", "ledger_receipts.txt", "ledger_backups", "cost_project/auto_ledger_log.txt",
              "cost_project/results", "cost_project/data/forward"] + glob.glob(os.path.join(ROOT, "blockchain_ledger_*.json*"))
     paths = [os.path.relpath(p, ROOT) if os.path.isabs(p) else p for p in paths]
-    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    run = lambda *a: subprocess.run([GIT, *a], cwd=ROOT, capture_output=True, text=True)
     run("add", "--", *[p for p in paths if os.path.exists(os.path.join(ROOT, p))])
     if run("diff", "--cached", "--quiet").returncode == 0:
         log("git: nothing to commit")
@@ -308,10 +309,109 @@ def run_job():
         os.remove(LOCK)
 
 
+# ---------------------------------------------------------------- health check: verify, self-repair, alert
+GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
+GH = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
+HEALTH = os.path.join(HERE, "health_status.json")
+# NYSE full-day closures (official calendar); only used to know which session should already be in the ledger
+NYSE_HOLIDAYS = {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03",
+                 "2026-09-07", "2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26",
+                 "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
+
+
+def last_complete_session(now=None):
+    now = now if now is not None else pd.Timestamp.now(tz="UTC").tz_localize(None)
+    d = now.normalize() if now.hour >= 22 else now.normalize() - pd.Timedelta(days=1)
+    while d.weekday() >= 5 or str(d.date()) in NYSE_HOLIDAYS:
+        d -= pd.Timedelta(days=1)
+    return str(d.date())
+
+
+def alert(problems):
+    text = "; ".join(problems)[:240]
+    ps = ("[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null;"
+          "$t = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);"
+          "$x = $t.GetElementsByTagName('text'); $x[0].AppendChild($t.CreateTextNode('COST auto ledger: action needed')) > $null;"
+          "$x[1].AppendChild($t.CreateTextNode($env:AL_MSG)) > $null;"
+          "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("
+          "'{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe')"
+          ".Show([Windows.UI.Notifications.ToastNotification]::new($t))")
+    try:
+        subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps], env={**os.environ, "AL_MSG": text},
+                       capture_output=True, timeout=60)
+    except Exception as e:
+        log(f"alert: toast failed {e}")
+    try:                                                     # one GitHub issue per day (GitHub e-mails you about it)
+        title = f"auto-ledger health check failed {time.strftime('%Y-%m-%d')}"
+        body = ("Automatic health check of the paper-decision ledger found problems that self-repair could not fix:\n\n"
+                + "\n".join(f"- {p}" for p in problems) + "\n\nSee `cost_project/auto_ledger_log.txt`. "
+                "The ledger is never modified when a run stops.")
+        have = subprocess.run([GH, "issue", "list", "--state", "open", "--search", title, "--json", "title"],
+                              cwd=ROOT, capture_output=True, text=True, timeout=60).stdout
+        if title not in have:
+            subprocess.run([GH, "issue", "create", "--title", title, "--body", body], cwd=ROOT,
+                           capture_output=True, text=True, timeout=60)
+    except Exception as e:
+        log(f"alert: GitHub issue failed {e}")
+
+
+def health(repair=True, notify=True):
+    git = lambda *a: subprocess.run([GIT, *a], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    expected = last_complete_session()
+    problems, actions = [], []
+
+    def state():
+        ch = json.load(open(BC))
+        ok, msg = chain_valid(ch)
+        last = max(b["data"]["datetime"] for b in ch if b["data"].get("agent_id") == AGENT)
+        return ch, ok, msg, last
+
+    chain, ok, msg, last = state()
+    if ok and last < expected and repair:                    # missed night (PC off, Yahoo down...) -> run now
+        actions.append(f"ledger behind ({last} < {expected}): re-ran the job")
+        run_job()
+        chain, ok, msg, last = state()
+    if not ok:
+        problems.append(f"chain INVALID: {msg}")
+    if last < expected:
+        problems.append(f"ledger behind: last decision {last}, expected {expected}")
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        if git("status", "--porcelain", "--", "blockchain_ledger.json").stdout.strip() and repair:
+            actions.append("uncommitted ledger change: committed")
+            git_publish(0)
+        git("fetch", "-q", "origin")
+        ahead = git("rev-list", "--count", "origin/main..HEAD").stdout.strip()
+        if ahead not in ("", "0") and repair:
+            r = git("push", "-q")
+            actions.append(f"{ahead} unpushed commit(s): push {'ok' if r.returncode == 0 else 'FAILED'}")
+            ahead = git("rev-list", "--count", "origin/main..HEAD").stdout.strip()
+        if ahead not in ("", "0"):
+            problems.append(f"{ahead} commit(s) not on GitHub")
+        remote = subprocess.run([GIT, "show", "origin/main:blockchain_ledger.json"], cwd=ROOT, capture_output=True).stdout
+        if not remote or hashlib.sha256(remote).hexdigest() != file_sha(BC):      # bytes: .gitattributes is * -text
+            problems.append("GitHub copy of blockchain_ledger.json differs from the local file")
+    else:
+        problems.append("no git repository")
+    status = {"checked_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "expected_session": expected,
+              "last_decision": last, "blocks": len(chain), "chain": msg, "tip": chain[-1]["hash"],
+              "actions": actions, "problems": problems, "ok": not problems}
+    with open(HEALTH, "w") as f:
+        json.dump(status, f, indent=1)
+    log(f"HEALTH {'OK' if not problems else 'PROBLEMS'}: {msg}, last {last}, expected {expected}"
+        + (f"; actions: {actions}" if actions else "") + (f"; problems: {problems}" if problems else ""))
+    if problems and notify:
+        alert(problems)
+    return 0 if not problems else 3
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "dry-run"
     if cmd == "run":
         sys.exit(run_job())
+    elif cmd == "health":
+        sys.exit(health())
+    elif cmd == "test-alert":
+        alert(["test alert from auto_ledger.py - nothing is wrong"])
     elif cmd == "sync":
         chain, added = sync(write=True); snapshot(auto=True); receipt(chain)
     elif cmd == "dry-run":

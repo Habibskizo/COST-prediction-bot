@@ -591,3 +591,37 @@ Buy-and-hold: USD 1M → **3.09M** (+208.8%, CAGR 21.2%, max DD −31.4%, Sharpe
   - **Block 38** (2026-11-24 DECISION) says `13:28:35Z`; the true time was about **14:29:18 UTC**. That is still before the 2026-11-25 open (14:30 UTC), but by about 40 s, not about 1 h.
   - Blocks 36–37 (late entries) are affected the same way.
   - Blocks are not edited (that would break the chain). From 2026-11-25 22:30 UTC all blocks are written by GitHub Actions, whose clock is NTP-synced.
+
+## 6w. Investment window ends at the 30 Nov close + dashboard follows the ledger (user requests, 2026-11-25)
+- **User rule:** the investment runs 1 Oct → 30 Nov 2026. Buy & hold is held **without interruption** and the investor's result is the value at the **30 Nov close**; nothing is sold early.
+- **Problem found:** the old code closed the review window with the FILL of the 30 Nov decision. That FILL is valued at the 1 Dec close, so the "review result" would have included a December session. The all-strategy comparison in `cost_forward.py` was also open-ended, running to the newest session.
+- **Fix** (backups `AUDIT_BACKUP_20261121/auto_ledger_before_review_end.py`, `cost_forward_before_review_end.py`):
+  - `auto_ledger.py`: decisions **before** 30 Nov are review phase. The decision at the 30 Nov close executes on 1 Dec, so it is forward phase.
+    - A one-off **`REVIEW_END`** block (datetime 2026-11-30, review phase) is written right after the FILL that ends at the 30 Nov close. Its contents:
+      - final value = units × 30 Nov close, which must equal that FILL's portfolio_after; otherwise the job stops;
+      - net profit, return, and the entry costs taken from the locked v2 summary ($1,498.25);
+      - "position NOT sold", the dividend note, and the exit cost if sold (info only).
+    - The professor's snapshot `blockchain_ledger_SUBMITTED_2026-10-01_2026-11-30.json` is written as soon as REVIEW_END exists, which is the 30 Nov night run. It ends with REVIEW_END.
+    - Health checks ignore REVIEW_END when they find the latest decision (`last_decision`).
+  - `cost_forward.py review_all`: once the data reaches 30 Nov, decisions are cut before 30 Nov. Equity at the 30 Nov close depends only on decisions up to 27 Nov, because fills happen at the next open. So every strategy ends at the 30 Nov close.
+    - A guard stops the job if any curve ends elsewhere. While building it, the guard caught a Track B alignment bug: the weight series was aligned on the full pB index. Fixed.
+    - The summary gains a `review_window` field (start, end, complete, valued_at, note).
+- **Dashboard** (`dashboard.py`, backup `dashboard_before_forward_extend.py`), still read-only:
+  - The review window now adds the sessions after the locked data end (2026-11-20) from the newest forward update. These are appended only if the forward curves equal the locked run on common dates (rtol 1e-9). It is capped at the 30 Nov close.
+  - Prices are extended the same way (last 60 common sessions must agree, rtol 1e-6).
+  - The v2 decision log is extended from `blockchain_ledger.json`.
+  - Loader caches expire after 5 minutes, so nightly pulls show without a restart.
+  - The Overview shows "window running" or "window closed: final value".
+- **Dashboard follows every ledger write:** `cost_project/tests/dashboard_smoke.py` loads the dashboard headless (AppTest, 3 windows) and checks three things:
+  - no exception;
+  - the review window reaches min(newest data end, 30 Nov);
+  - the sidebar shows "VALID · N blocks" for the current ledger.
+  - The GitHub workflow runs it after every write (and in check runs), so a failure fails the run and GitHub e-mails the owner. `requirements-ledger.txt` gains streamlit 1.58.0 and plotly 6.7.0.
+- **Tests executed:**
+  - `tests/test_review_end.py`: window shortened to 23 Nov on real data, temp copy of the ledger.
+    - Blocks produced: 11-20 late review, REVIEW_END = 23 Nov FILL value ($1,191,824.97), 11-23 forward.
+    - Sync is idempotent, the snapshot ends with REVIEW_END and is written once, and the real ledger is untouched.
+  - `tests/test_auto_ledger.py`: pass.
+  - `cost_forward.main()` sandbox with the window end set to 23 Nov: every curve ends 23 Nov, headline $1,191,824.97. Files were restored byte-for-byte.
+  - A real `cost_forward.py` run today reproduced `forward_2026-11-24_*` exactly (final values diff 0.0, equity identical).
+  - Dashboard smoke test: OK (39 blocks, to 2026-11-24, 0 exceptions).

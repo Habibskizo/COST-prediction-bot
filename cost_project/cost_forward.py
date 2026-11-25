@@ -112,18 +112,22 @@ def review_all(df, d, pB, eqA, cfgA):
     Settings are the frozen ones; on the dates already in the locked run each curve must be identical."""
     import cost_rules as RL
     import cost_trackc as TC
-    idx = pB.index                                           # decisions 2026-10-01 .. data end
+    # The investment window ends at the 30 Nov 2026 close. Equity at that close depends only on decisions made up to the
+    # previous session (every fill is at the next open), so decisions are cut before REVIEW_END; nothing is sold early.
+    past = pB.index.max() >= REVIEW_END
+    idx = pB.index[pB.index < REVIEW_END] if past else pB.index   # decisions 2026-10-01 .. data end (or .. 27 Nov)
     volw = (cp.VOL_TARGET / d.rv20).clip(upper=1.0); cc = d.Close
     hi, lo = d.High.rolling(20).max().shift(1), d.Low.rolling(10).min().shift(1); don, posn = [], 0.0
     for t in d.index:
         posn = 1.0 if cc[t] > hi[t] else (0.0 if cc[t] < lo[t] else posn); don.append(posn)
     W = {"v2 Buy & Hold (headline)": pd.Series(1.0, index=idx),
-         "Track B · vol-targeted": ((pB.p_up > cp.P_THR).astype(float) * volw.reindex(idx)).fillna(0.0),
+         "Track B · vol-targeted": ((pB.p_up.reindex(idx) > cp.P_THR).astype(float) * volw.reindex(idx)).fillna(0.0),
          "Donchian 20/10": pd.Series(don, index=d.index).reindex(idx),
          "SMA50 vol-target": ((cc > cc.rolling(50).mean()).astype(float) * volw).reindex(idx),
          "5-day momentum": (cc / cc.shift(5) - 1 > 0).astype(float).reindex(idx)}
     cfgC = json.load(open(os.path.join(cp.FROZEN, "config_C.json")))
     pC, _ = TC.review_window(d, cfgC)
+    pC = pC.loc[pC.index.isin(idx)]
     oC = pd.read_csv(TC.R("octnov_predictions.csv"), index_col=0, parse_dates=True)
     diffC = float(np.abs(pC.loc[oC.index, "mu"].values - oC.mu.values).max())
     cfgR = json.load(open(RL.CFG_PATH))["strategies"]
@@ -135,17 +139,21 @@ def review_all(df, d, pB, eqA, cfgA):
         rows[k] = {**cp.perf(eq), "trades": s["trades"], "costs_usd": s["fees_usd"] + s["slippage_usd"], "next_open_weight": float(w.iloc[-1])}
         pos[k] = w
     eqC, wC, evC, sC = TC.run_agents(pC, d, cfgC["tau"], agent_id=f"COST-C-{cfgC['cell']}")
-    # pending decision at the last close (the agent loop stops where no next open exists yet)
-    fC = TC.forecast_agent(pC.iloc[-1]); inpos = float(evC.units_after.iloc[-1]) > 0
-    sigC = TC.strategy_agent(fC, inpos, cfgC["tau"])
-    wC.loc[pC.index[-1]], whyC = TC.risk_agent(sigC, fC, float(d.rv20.loc[pC.index[-1]]), inpos, float(eqC.iloc[-1] / eqC.max() - 1), 0)
+    if not past:   # pending decision at the last close (the agent loop stops where no next open exists yet)
+        fC = TC.forecast_agent(pC.iloc[-1]); inpos = float(evC.units_after.iloc[-1]) > 0
+        sigC = TC.strategy_agent(fC, inpos, cfgC["tau"])
+        wC.loc[pC.index[-1]], whyC = TC.risk_agent(sigC, fC, float(d.rv20.loc[pC.index[-1]]), inpos, float(eqC.iloc[-1] / eqC.max() - 1), 0)
     eqs["Track C · LSTM + 4 agents"] = eqC; pos["Track C · LSTM + 4 agents"] = wC
     rows["Track C · LSTM + 4 agents"] = {**cp.perf(eqC), "trades": sC["trades"], "costs_usd": sC["fees_usd"] + sC["slippage_usd"],
                                          "next_open_weight": float(wC.iloc[-1])}
-    _, logA, sA = q.simulate(pA_global[0], d, cfgA_atr_global[0], "FULL")
+    pA_ = pA_global[0].loc[pA_global[0].index.isin(idx)]
+    _, logA, sA = q.simulate(pA_, d, cfgA_atr_global[0], "FULL")     # trade counts: decisions inside the window only
+    if past:
+        eqA = eqA.loc[:REVIEW_END]          # value at the 30 Nov close depends only on decisions up to 27 Nov
     eqs["Track A · agents + judge"] = eqA
     pos["Track A · agents + judge"] = (logA.set_index("decision_date").units > 0).astype(float).reindex(idx).fillna(0.0)
-    pos["Track A · agents + judge"].iloc[-1] = 1.0 if (decA_global[0] == "BUY" or logA.units.iloc[-1] > 0) and decA_global[0] != "SELL" else 0.0
+    if not past:
+        pos["Track A · agents + judge"].iloc[-1] = 1.0 if (decA_global[0] == "BUY" or logA.units.iloc[-1] > 0) and decA_global[0] != "SELL" else 0.0
     rows["Track A · agents + judge"] = {**cp.perf(eqA), "trades": int(sA["executions"]),
                                         "costs_usd": sA["fees_usd"] + sA["slippage_usd"],
                                         "next_open_weight": float(pos["Track A · agents + judge"].iloc[-1])}
@@ -161,7 +169,18 @@ def review_all(df, d, pB, eqA, cfgA):
               "headline_equal_locked_on_common_dates": bool(common(E["v2 Buy & Hold (headline)"], lockV.dropna()))}
     if not (diffC < 1e-6 and all(v for k, v in checks.items() if k.endswith("dates"))):
         raise SystemExit(f"review-window extension does not reproduce the locked run: {checks} - stop")
-    return {"table": rows, "checks": checks, "equity": E, "positions": pd.DataFrame(pos)}
+    if past and E.index.max() != REVIEW_END:
+        late = {k: str(v.dropna().index.max().date()) for k, v in eqs.items() if v.dropna().index.max() != REVIEW_END}
+        raise SystemExit(f"review window should end at the {REVIEW_END.date()} close but ends {E.index.max().date()} "
+                         f"({late}) - stop")
+    return {"table": rows, "checks": checks, "equity": E, "positions": pd.DataFrame(pos),
+            "window": {"start": "2026-10-01", "end": str(REVIEW_END.date()), "complete": bool(past),
+                       "valued_at": str(E.index.max().date()) + " close",
+                       "note": f"buy & hold held without interruption; final value = mark-to-market at the {REVIEW_END.date()} close, "
+                               "nothing sold" if past else "window still running"}}
+
+
+REVIEW_END = pd.Timestamp("2026-11-30")
 
 
 pA_global, cfgA_atr_global, decA_global = [None], [None], [None]
@@ -235,7 +254,7 @@ def main():
                                   "return_since_start": float(mark.iloc[-1] / cp.INITIAL - 1)},
             "v2_new_decisions_not_in_ledger": new_dec,
             "trackA_value_at_data_end": float(eqA.iloc[-1]), "review_window_all_strategies": review["table"],
-            "review_window_checks": review["checks"], "refit_source": refit_source, "runtime_s": round(time.time() - t0)}
+            "review_window_checks": review["checks"], "review_window": review["window"], "refit_source": refit_source, "runtime_s": round(time.time() - t0)}
     if save_bundle:                                          # reached only if every reproduction check passed
         man = RB.write_manifest({"trackA_max_abs_prob_diff": diffA, "trackB_max_abs_prob_diff": diffB, **review["checks"]})
         print(f"refit bundle saved: {len(man['files'])} model files -> {os.path.relpath(RB.DIR, HERE)}")

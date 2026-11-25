@@ -100,6 +100,11 @@ def btype(b):
     return b["data"].get("block_type", "DECISION+FILL")
 
 
+def last_decision(chain):
+    """Date of the newest headline decision (the one-off REVIEW_END result block is not a decision)."""
+    return max(b["data"]["datetime"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) != "REVIEW_END")
+
+
 def newest_forward():
     best = None
     for p in glob.glob(os.path.join(RES, "forward_*_summary.json")):
@@ -144,21 +149,53 @@ def plan_blocks(chain, s, rep, px, sig):
         return {"trackA_probs": {"SELL": round(float(r.p_sell), 6), "HOLD": round(float(r.p_hold), 6),
                                  "BUY": round(float(r.p_buy), 6)}, "trackB_p_up": round(float(r.p_up), 6)}
 
-    def base(dd):
-        rv = dd <= REVIEW_TO
+    # The investment window is 1 Oct -> 30 Nov close. A decision made at the 30 Nov close executes at the 1 Dec open,
+    # so it belongs to the forward continuation; decisions up to 27 Nov (valued up to the 30 Nov close) are the review.
+    in_review = lambda dd: dd < REVIEW_TO
+
+    def base(dd, review=None):
+        rv = in_review(dd) if review is None else review
         return {"datetime": dd, "agent_id": AGENT, "asset": ASSET, "phase": REVIEW_PHASE if rv else FWD_PHASE,
                 "strategy": STRATEGY}
 
-    def tail(dd, extra):
+    def tail(dd, extra, review=None):
+        rv = in_review(dd) if review is None else review
         return {**extra, "model_version": model_version, "data_sha256": sha,
-                "note": NOTE_REVIEW if dd <= REVIEW_TO else NOTE_FWD, "logged_at_utc": now,
+                "note": NOTE_REVIEW if rv else NOTE_FWD, "logged_at_utc": now,
                 "logged_by": "auto_ledger.py", "bar_status": bar}
+
+    def review_end(t):
+        """One-off result block at the 30 Nov close: final value of the uninterrupted buy & hold, nothing sold."""
+        prev = (out or [None])[-1] or None
+        last_fill = prev if prev and prev.get("block_type") in ("FILL", "DECISION+FILL") else None
+        if last_fill is None:
+            fills = [b["data"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) in ("FILL", "DECISION+FILL")]
+            last_fill = fills[-1] if fills else None
+        final = round(U * float(px.Close[t]), 2)
+        if last_fill is None or last_fill.get("fill_date") != REVIEW_TO or abs(last_fill["portfolio_after"] - final) > 1e-6 * final:
+            raise SystemExit(f"{REVIEW_TO}: the last FILL does not end at the {REVIEW_TO} close with value {final} - stop")
+        start = float(v2.portfolio_before.iloc[0])
+        v2r = json.load(open(os.path.join(RES, "octnov_v2_summary.json")))["result"]    # locked entry costs (the only trade)
+        entry_costs = round(v2r["fees_usd"] + v2r["slippage_usd"], 2)
+        return {**base(REVIEW_TO, review=True), "block_type": "REVIEW_END", "action": "NONE (window closed; position kept)",
+                "valuation": f"mark-to-market at the {REVIEW_TO} close; position NOT sold - buy & hold held without interruption",
+                "close": round(float(px.Close[t]), 6), "units_held": round(U, 6), "cash": 0.0,
+                "start_capital_usd": start, "start_date": REVIEW_FROM, "first_fill": str(v2.fill_date.iloc[0].date()),
+                "final_value_usd": final, "net_profit_usd": round(final - start, 2),
+                "return_pct": round(100 * (final / start - 1), 4), "costs_paid_usd": entry_costs,
+                "dividends": "included through dividend-adjusted (total-return) prices, e.g. the $30 special dividend of 2026-11-24",
+                "info_exit_costs_if_sold_usd": round(final * 0.0015, 2),
+                **tail(REVIEW_TO, {}, review=True)}
+
+    has_end = any(btype(b) == "REVIEW_END" for b in chain)
 
     dates = [t for t in px.index if t >= pd.Timestamp(REVIEW_FROM)]
     out, warnings = [], []
     prev_after = chain[-1]["data"].get("portfolio_after")
     for i, t in enumerate(dates):
         dd = str(t.date())
+        if dd == REVIEW_TO and not has_end:
+            out.append(review_end(t)); has_end = True
         blocks = by_date.get(dd, [])
         types = {btype(b) for b in blocks}
         has_dec = bool(types & {"DECISION", "DECISION+FILL"})
@@ -242,7 +279,7 @@ def snapshot(auto=False):
     rv = [b for b in chain if b["data"].get("phase") == REVIEW_PHASE]
     if chain[:len(rv)] != rv:
         raise SystemExit("review blocks are not a prefix of the chain - stop")
-    complete = any(b["data"]["datetime"] == REVIEW_TO and btype(b) in ("FILL", "DECISION+FILL") for b in rv)
+    complete = any(btype(b) == "REVIEW_END" for b in rv)       # result at the 30 Nov close written
     final = os.path.join(ROOT, "blockchain_ledger_SUBMITTED_2026-10-01_2026-11-30.json")
     if auto:
         if not complete or os.path.exists(final):
@@ -371,7 +408,7 @@ def mirror_health(notify=True):
         problems.append("git pull failed: " + r.stderr.strip()[-200:])
     chain = json.load(open(BC))
     ok, msg = chain_valid(chain)
-    last = max(b["data"]["datetime"] for b in chain if b["data"].get("agent_id") == AGENT)
+    last = last_decision(chain)
     expected = last_complete_session()
     if not ok:
         problems.append(f"chain INVALID: {msg}")
@@ -401,7 +438,7 @@ def health(repair=True, notify=True):
     def state():
         ch = json.load(open(BC))
         ok, msg = chain_valid(ch)
-        last = max(b["data"]["datetime"] for b in ch if b["data"].get("agent_id") == AGENT)
+        last = last_decision(ch)
         return ch, ok, msg, last
 
     chain, ok, msg, last = state()

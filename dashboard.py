@@ -112,14 +112,60 @@ def _j(p):
     return json.loads(Path(p).read_text(encoding="utf-8").replace("NaN", "null"))
 
 
-@st.cache_data(show_spinner=False)
+def _newest_forward():
+    """Newest verified forward update written by cost_forward.py (read-only). None if absent or its checks failed."""
+    files = sorted(RES.glob("forward_*_summary.json"), key=lambda p: _j(p)["data_end"])
+    if not files:
+        return None
+    s = _j(files[-1]); base = str(files[-1])[: -len("_summary.json")]
+    if not all(v is True for k, v in s.get("review_window_checks", {}).items() if k.endswith("_on_common_dates")):
+        return None
+    return {"summary": s, "equity": pd.read_csv(base + "_review_equity.csv", index_col=0, parse_dates=True),
+            "signals": pd.read_csv(base + "_signals.csv", index_col=0, parse_dates=True),
+            "prices": pd.read_csv(CP / s["data_dir"] / "COST_1D.csv", index_col=0, parse_dates=True)}
+
+
+REVIEW_END = pd.Timestamp("2026-11-30")      # last day of the investment window (valued at its close, nothing sold)
+FWD_MAP = {"Buy & Hold": "v2 Buy & Hold (headline)", "Track A": "Track A · agents + judge", "Track B": "Track B · vol-targeted",
+           "Donchian 20/10": "Donchian 20/10", "SMA50 vol-target": "SMA50 vol-target"}
+
+
+def _extend_review(E, pA, pB, data_end):
+    """Append the sessions after the locked review data end, taken from the newest forward update.
+    The locked octnov_* files are not changed. The forward curves were checked by cost_forward.py to equal the locked run on
+    common dates; here we re-check that before appending anything (display only)."""
+    F = _newest_forward()
+    if F is None:
+        return E, pA, pB, data_end
+    fe, fs = F["equity"], F["signals"]
+    common = E.index.intersection(fe.index)
+    for k, fk in FWD_MAP.items():
+        if fk not in fe or not np.allclose(E.loc[common, k].values, fe.loc[common, fk].values, rtol=1e-9):
+            return E, pA, pB, data_end                      # mismatch -> show only the locked data
+    new = fe.index[(fe.index > E.index[-1]) & (fe.index <= REVIEW_END)]   # the investment window ends at the 30 Nov close
+    if len(new):
+        add = pd.DataFrame({k: fe.loc[new, fk] for k, fk in FWD_MAP.items()}, index=new)
+        E = pd.concat([E, add])
+    ns = fs.index[(fs.index > pA.index[-1]) & (fs.index < REVIEW_END)]    # a decision at the 30 Nov close is forward
+    if len(ns):
+        a = fs.loc[ns, ["p_sell", "p_hold", "p_buy", "fwd_ret", "label"]].copy()
+        for c in ("theta", "atr_extreme", "train_majority"):
+            a[c] = pA[c].iloc[-1]                           # same single refit at 2026-10-01 -> same constants
+        b = fs.loc[ns, ["p_up", "y", "fwd"]].copy(); b["train_up_share"] = pB["train_up_share"].iloc[-1]
+        pA, pB = pd.concat([pA, a]), pd.concat([pB, b])
+    return E, pA, pB, str(min(pd.Timestamp(F["summary"]["data_end"]), REVIEW_END).date())
+
+
+@st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
 def load_review():
-    """Review-window test (cost_project/cost_octnov.py): USD 1M on 2026-10-01, one refit at that boundary."""
+    """Review-window test (cost_project/cost_octnov.py): USD 1M on 2026-10-01, one refit at that boundary,
+    extended with the sessions after the locked data end from the newest verified forward update."""
     R = _j(RES / "octnov_summary.json"); o = R["portfolio"]
     e = pd.read_csv(RES / "octnov_equity.csv", index_col=0, parse_dates=True)
     E = pd.DataFrame({"Buy & Hold": e["Buy&Hold"], "Track A": e["Track A FULL"], "Track A (NN only)": e["Track A NN"],
                       "Track A (AMD only)": e["Track A AMD"], "Track B": e["Track B"], "Donchian 20/10": e["Donchian 20/10"],
                       "SMA50 vol-target": e["SMA50 vol-target"]}).dropna(how="all")
+    locked_end = R["data_end"]
     v2s = _j(RES / "octnov_v2_summary.json")["result"]
     S = {"trackA": {"portfolio": {"FULL": o["Track A FULL"], "NN": o["Track A NN"], "AMD": o["Track A AMD"],
                                   "shuffled_FULL": o["Track A FULL shuffled"]},
@@ -130,11 +176,13 @@ def load_review():
          "pending_forward_signal": R["pending_forward_signal"], "data_end": R["data_end"]}
     pA = pd.read_csv(RES / "octnov_A_predictions.csv", index_col=0, parse_dates=True)
     pB = pd.read_csv(RES / "octnov_B_predictions.csv", index_col=0, parse_dates=True)
+    E, pA, pB, S["data_end"] = _extend_review(E, pA, pB, R["data_end"])
+    S["locked_data_end"] = locked_end
     log = pd.read_csv(RES / "octnov_A_FULL_daily_log.csv", parse_dates=["decision_date", "fill_date"])
     return S, E, pA, pB, log
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
 def load_window(w):
     if w == "review":
         return load_review()
@@ -150,7 +198,7 @@ def load_window(w):
     return S, E, pA, pB, log
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
 def load_static():
     px_ = pd.read_csv(DATA / "COST_1D.csv", index_col=0, parse_dates=True)
     cfg = {k: _j(FROZEN / f"config_{k}.json") for k in ("A", "B", "v2")}
@@ -161,7 +209,37 @@ def load_static():
     v2sel = pd.read_csv(RES / "v2_selection_2012_2020.csv")
     sA, sB = pd.read_csv(RES / "A_validation_search.csv"), pd.read_csv(RES / "B_validation_search.csv")
     v2log = pd.read_csv(RES / "octnov_v2_daily_log.csv", parse_dates=["decision_date", "fill_date"])
+    F = _newest_forward()
+    if F is not None:                                        # prices after the frozen end (same total-return scale)
+        fp = F["prices"]; com = px_.index.intersection(fp.index)[-60:]
+        if np.allclose(px_.loc[com, ["Open", "Close"]].values, fp.loc[com, ["Open", "Close"]].values, rtol=1e-6):
+            px_ = pd.concat([px_, fp.loc[fp.index > px_.index[-1], px_.columns]])
+    v2log = _extend_v2log(v2log)
     return px_, cfg, lock, olock, rep, v2, v2sel, sA, sB, v2log
+
+
+def _extend_v2log(v2log):
+    """Add the headline decisions logged in blockchain_ledger.json after the locked v2 log (DECISION/FILL blocks merged per date)."""
+    try:
+        chain = _j(ROOT / "blockchain_ledger.json")
+    except Exception:
+        return v2log
+    rows = {}
+    for b in chain:
+        d = b["data"]
+        if (d.get("agent_id") != "COST-V2-SELECTED" or d.get("block_type") == "REVIEW_END"
+                or pd.Timestamp(d["datetime"]) <= v2log.decision_date.max()):
+            continue
+        rows.setdefault(d["datetime"], {}).update(d)
+    add = []
+    for dt, d in sorted(rows.items()):
+        mv = d.get("model_views_info_only", {}); pa = mv.get("trackA_probs", {})
+        add.append({"decision_date": pd.Timestamp(dt), "fill_date": pd.Timestamp(d["fill_date"]) if d.get("fill_date") else pd.NaT,
+                    "action": d.get("action"), "quantity": d.get("quantity"), "price": d.get("price"),
+                    "units": d.get("units_held"), "cash": d.get("cash"), "portfolio_before": d.get("portfolio_before"),
+                    "portfolio_after": d.get("portfolio_after"), "trackA_p_sell": pa.get("SELL"), "trackA_p_hold": pa.get("HOLD"),
+                    "trackA_p_buy": pa.get("BUY"), "trackB_p_up": mv.get("trackB_p_up")})
+    return pd.concat([v2log, pd.DataFrame(add)], ignore_index=True) if add else v2log
 
 
 def block_hash(b):
@@ -211,7 +289,7 @@ def simulate_w(w, px, initial=START_USD, fee=FEE, slip=SLIP, band=BAND):
 mom_signal = lambda close, n=N_MOM: (close / close.shift(n) - 1 > 0).astype(float)   # closes up to t only
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
 def momentum(w):
     px = load_static()[0]; idx = load_window(w)[3].index                 # same decision dates as Track B / v2
     sig = mom_signal(px.Close)
@@ -250,7 +328,7 @@ def momentum(w):
     return eq, s, float((pr == yy).mean()), float(yy.mean()), pd.DataFrame(trades), audit
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
 def positions(w):
     """Target exposure (0–1) chosen at each decision close, per strategy. Track A = actual exposure after its decision."""
     px = load_static()[0]; S_, E_, pA_, pB_, log_ = load_window(w); idx = pB_.index
@@ -263,6 +341,9 @@ def positions(w):
     don = pd.Series(don, index=px.index)
     lg = log_.set_index("decision_date")
     a_exp = (lg.units * c.reindex(lg.index) / lg.equity).clip(0, 1).reindex(idx)
+    after = idx > lg.index.max()                             # forward sessions: no Track A log rows
+    if after.any() and E_["Track A"].loc[lg.index.max():].nunique() == 1:
+        a_exp[after] = 0.0                                   # equity unchanged since the log end -> still in cash
     return pd.DataFrame({"Buy & Hold": 1.0, "Track A": a_exp,
                          "Track B": ((pB_.p_up > 0.5).astype(float) * volw.reindex(idx)).fillna(0.0),
                          "5-day momentum": mom_signal(c).reindex(idx),
@@ -465,6 +546,15 @@ tabs = st.tabs(["🏠 Overview", "🏁 Strategy arena (Oct–Nov)", "🌳 Model 
 
 # ==================================================================================== 1. OVERVIEW
 with tabs[0]:
+    if W == "review":                                        # investment window status (1 Oct -> 30 Nov 2026 close)
+        if E_full.index.max() >= REVIEW_END:
+            fin = E_full["Buy & Hold"].loc[REVIEW_END]
+            st.success(f"Investment window closed at the 30 Nov 2026 close. Buy & hold was held without interruption "
+                       f"(nothing sold): {usd(invest)} on 1 Oct → **{usd(fin)}** ({spct(fin / invest - 1)}). "
+                       f"Decisions after that are the forward paper continuation (📡 Live signal tab).")
+        else:
+            st.info(f"Investment window running: 1 Oct → 30 Nov 2026 close. Latest close {E_full.index.max():%d %b %Y}; "
+                    f"buy & hold is held without interruption until the window closes.")
     c = st.columns(6)
     tb = P["Track B"]
     if W == "review":
@@ -586,7 +676,9 @@ with tabs[0]:
         <b>4. Luck test:</b> all 200 date-shuffled versions of Track A's signals also stayed flat
         ({pct(sh_.get('share_real_ties', np.nan), 0)} ties), because no single day had a strong BUY vote.<br>
         <b>5. Protocol.</b> Settings frozen (chosen on 2012–2015); both models refit once on outcomes before 1 Oct 2026;
-        test run once (<code>frozen/OCTNOV_LOCK.json</code>). Data end {S['data_end']}; later November sessions are forward days.
+        test run once (<code>frozen/OCTNOV_LOCK.json</code>, data end {S.get('locked_data_end', S['data_end'])}). Sessions after that
+        are added from the newest forward update (same frozen models, checked equal to the locked run on common dates), now to the
+        close of {S['data_end']}.
         </div>""", unsafe_allow_html=True)
     else:
         best = max(P, key=lambda k: P[k]["Return"] if pd.notna(P[k]["Return"]) else -9)

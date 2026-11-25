@@ -60,6 +60,10 @@ jobs:
           python cost_forward.py
           python auto_ledger.py dry-run
 
+      - name: Dashboard check (loads dashboard.py with the newest ledger + forward data)
+        if: steps.m.outputs.mode == 'check'
+        run: python cost_project/tests/dashboard_smoke.py
+
       - name: Write run (ledger + commit + push)
         if: steps.m.outputs.mode == 'run'
         working-directory: cost_project
@@ -71,3 +75,4 @@ jobs:
           git fetch -q origin
           test "$(git rev-list --count origin/main..HEAD)" = "0" || { echo "::error::commits not pushed"; exit 1; }
           tail -n 15 auto_ledger_log.txt
+          python tests/dashboard_smoke.py

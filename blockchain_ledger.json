@@ -1221,5 +1221,76 @@
     },
     "prev_hash": "419b8aabffa954c92ab73fe99d544bc4e18e4abed6e44cb2749ad77b20c7d3aa",
     "hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7"
+  },
+  {
+    "index": 39,
+    "data": {
+      "datetime": "2026-11-24",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "FILL",
+      "decision_block_hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7",
+      "fill_date": "2026-11-25",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1122.676702,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1218386.52,
+      "portfolio_after": 1212918.06,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.292711,
+          "HOLD": 0.475363,
+          "BUY": 0.231926
+        },
+        "trackB_p_up": 0.550216
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "35c4451e2107cb062a66a6756656fbfce3939388c63e6ae3dc1b4cd33e192427",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-26T04:16:11Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7",
+    "hash": "16c4036ac9cfada9c92dd9940cfefb9942b2b2bbe2d26bbc2c4e7dddf739f6d2"
+  },
+  {
+    "index": 40,
+    "data": {
+      "datetime": "2026-11-25",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1117.340963,
+      "quantity": 0.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1212918.06,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.222967,
+          "HOLD": 0.577595,
+          "BUY": 0.199438
+        },
+        "trackB_p_up": 0.612661
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "35c4451e2107cb062a66a6756656fbfce3939388c63e6ae3dc1b4cd33e192427",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-26T04:16:11Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "16c4036ac9cfada9c92dd9940cfefb9942b2b2bbe2d26bbc2c4e7dddf739f6d2",
+    "hash": "f734cfc461589ecc13e4efe47a7ae81bac601f8bf4ca9fd9d908f81bfba0bd9f"
   }
 ]

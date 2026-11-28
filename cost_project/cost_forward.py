@@ -101,10 +101,18 @@ def fetch_forward():
     vz = frames["SPX_1D.csv"].Volume
     rep["provisional_volume_warning"] = bool(vz.iloc[-1] < 0.6 * vz.iloc[-21:-1].median())
     rep["fetched_same_day_as_last_session"] = time.strftime("%Y-%m-%d") == end   # Yahoo still revises that bar
-    rep["provisional"] = rep["provisional_volume_warning"] or rep["fetched_same_day_as_last_session"]
+    # NYSE early closes (13:00 New York): volume is naturally low, so the low-volume test says nothing about completeness.
+    # On those days only the same-day test applies (a bar fetched the next day is final).
+    rep["half_day_session"] = end in NYSE_EARLY_CLOSES
+    rep["provisional"] = ((rep["provisional_volume_warning"] and not rep["half_day_session"])
+                          or rep["fetched_same_day_as_last_session"])
     with open(os.path.join(fdir, "data_report.json"), "w") as f:
         json.dump(rep, f, indent=1)
     return fdir, end, rep
+
+
+# Official NYSE early-close sessions (13:00 New York), from the NYSE holiday calendar.
+NYSE_EARLY_CLOSES = {"2026-11-27", "2026-12-24", "2027-11-26"}
 
 
 def review_all(df, d, pB, eqA, cfgA):

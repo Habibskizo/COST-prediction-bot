@@ -1,0 +1,431 @@
+{
+ "data_end": "2026-11-27",
+ "frozen_data_end": "2026-11-20",
+ "new_sessions": [
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-27"
+ ],
+ "data_dir": "data/forward/2026-11-27",
+ "data_report": {
+  "yfinance": "1.8.0",
+  "auto_adjust": true,
+  "start": "1986-01-01",
+  "end_exclusive": "2026-11-28",
+  "fetched_at": "2026-11-28T04:04:34",
+  "COST": {
+   "rows": 10176,
+   "start": "1986-07-09",
+   "end": "2026-11-27",
+   "max_gap_days": 7,
+   "gaps_over_5d": [
+    "2001-09-17"
+   ],
+   "abs_ret_over_15%": [
+    "1986-09-18",
+    "1992-04-02",
+    "1992-11-06",
+    "1993-06-16",
+    "2000-03-15",
+    "2000-05-24",
+    "2003-08-05"
+   ],
+   "new_sessions": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ],
+   "max_rel_diff_old_history": 1.1297200478432856e-06,
+   "dividend_rescale_factor": 0.9726753911951753,
+   "sha256": "3b28640c6783811526579af099f5ee4bf23cb84fd51417b8d20dcd9c55e81723"
+  },
+  "^GSPC": {
+   "rows": 10306,
+   "start": "1986-01-02",
+   "end": "2026-11-27",
+   "max_gap_days": 7,
+   "gaps_over_5d": [
+    "2001-09-17"
+   ],
+   "abs_ret_over_15%": [
+    "1987-10-19"
+   ],
+   "new_sessions": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27"
+   ],
+   "max_rel_diff_old_history": 0.0,
+   "dividend_rescale_factor": null,
+   "sha256": "781cd2a97710a6555be699a449a262ab68c7577f302e340ea50b4ce394fb9d7d"
+  },
+  "provisional_volume_warning": true,
+  "fetched_same_day_as_last_session": false,
+  "provisional": true
+ },
+ "reproduction": {
+  "trackA_max_abs_prob_diff_vs_locked": 1.3447875979455404e-07,
+  "trackB_max_abs_prob_diff_vs_locked": 0.0,
+  "same_training_rows": true
+ },
+ "pending_forward_signal": {
+  "decision_date": "2026-11-27",
+  "A_probs_SHB": [
+   0.21160000562667847,
+   0.546500027179718,
+   0.24199999868869781
+  ],
+  "A_judge": "HOLD",
+  "A_judge_reason": "Rules not met, or HOLD case strongest.",
+  "A_state": {
+   "cash": 1000000.0,
+   "units": 0.0
+  },
+  "B_p_up": 0.5157,
+  "B_target_weight": 1.0,
+  "momentum5_return": 0.03183312128625304,
+  "momentum5_signal": "LONG",
+  "v2_action": "HOLD",
+  "close": 1128.649977712313
+ },
+ "v2_mark_to_market": {
+  "units": 1085.5397771668931,
+  "value_at_data_end": 1225194.4453052434,
+  "return_since_start": 0.22519444530524346
+ },
+ "v2_new_decisions_not_in_ledger": [
+  {
+   "decision_date": "2026-11-20",
+   "fill_date": "2026-11-23",
+   "action": "HOLD",
+   "portfolio_after": 1191824.971651917
+  },
+  {
+   "decision_date": "2026-11-23",
+   "fill_date": "2026-11-24",
+   "action": "HOLD",
+   "portfolio_after": 1218386.5228365506
+  },
+  {
+   "decision_date": "2026-11-24",
+   "fill_date": "2026-11-25",
+   "action": "HOLD",
+   "portfolio_after": 1212918.060339686
+  },
+  {
+   "decision_date": "2026-11-25",
+   "fill_date": "2026-11-27",
+   "action": "HOLD",
+   "portfolio_after": 1225194.4453052434
+  }
+ ],
+ "trackA_value_at_data_end": 1000000.0,
+ "review_window_all_strategies": {
+  "v2 Buy & Hold (headline)": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1225194.4453052434,
+   "return_%": 22.519444530524346,
+   "cagr_%": 267.458652478222,
+   "max_dd_%": -3.4845497883775556,
+   "sharpe_ann252": 6.714061198527695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "Track B \u00b7 vol-targeted": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1174965.1516421605,
+   "return_%": 17.496515164216042,
+   "cagr_%": 181.00415364961435,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 5.501928632390014,
+   "trades": 9,
+   "costs_usd": 14414.349092419903,
+   "next_open_weight": 1.0
+  },
+  "Donchian 20/10": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1199592.4465793227,
+   "return_%": 19.959244657932263,
+   "cagr_%": 220.9517694848296,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 6.038579258111123,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "SMA50 vol-target": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1199592.4465793227,
+   "return_%": 19.959244657932263,
+   "cagr_%": 220.9517694848296,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 6.038579258111123,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "5-day momentum": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1138615.4444299992,
+   "return_%": 13.861544442999918,
+   "cagr_%": 129.75148787918175,
+   "max_dd_%": -3.513559553011525,
+   "sharpe_ann252": 4.491650853120839,
+   "trades": 7,
+   "costs_usd": 11068.873303822684,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 rsi_threshold": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 rsi_mean_reversion": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 bb_reversion": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 percent_b_reversion": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1018282.8113015904,
+   "return_%": 1.8282811301590485,
+   "cagr_%": 12.31039679657382,
+   "max_dd_%": -0.20727044664611283,
+   "sharpe_ann252": 3.232313346088586,
+   "trades": 2,
+   "costs_usd": 3027.459996191831,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 keltner_mean_reversion": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 bb_rsi_combo": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 linear_regression_slope": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1138874.495025806,
+   "return_%": 13.887449502580584,
+   "cagr_%": 130.08664496470504,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 4.66467025065667,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 atr_breakout": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1225194.4453052434,
+   "return_%": 22.519444530524346,
+   "cagr_%": 267.458652478222,
+   "max_dd_%": -3.4845497883775556,
+   "sharpe_ann252": 6.714061198527695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 price_sma_crossover": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1130761.7703662813,
+   "return_%": 13.076177036628135,
+   "cagr_%": 119.7842162539009,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 4.1562773463692695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 vwma_crossover": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1144649.7360693053,
+   "return_%": 14.464973606930531,
+   "cagr_%": 137.6664748678302,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 4.837248262930311,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 bb_bandwidth": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1199592.4465793227,
+   "return_%": 19.959244657932263,
+   "cagr_%": 220.9517694848296,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 6.038579258111123,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 pivot_bounce": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000750.1261964735,
+   "return_%": 0.07501261964735217,
+   "cagr_%": 0.48164899570171116,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 0.09610082557001944,
+   "trades": 5,
+   "costs_usd": 7421.307108348535,
+   "next_open_weight": 0.0
+  },
+  "rule \u00b7 volume_trend_combo": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1130761.7703662813,
+   "return_%": 13.076177036628135,
+   "cagr_%": 119.7842162539009,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 4.1562773463692695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 ema_crossover": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1130761.7703662813,
+   "return_%": 13.076177036628135,
+   "cagr_%": 119.7842162539009,
+   "max_dd_%": -3.4845497883775667,
+   "sharpe_ann252": 4.1562773463692695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 macd_zero_cross": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1168675.1577932073,
+   "return_%": 16.86751577932073,
+   "cagr_%": 171.5031199334591,
+   "max_dd_%": -3.484549788377578,
+   "sharpe_ann252": 5.11780288983461,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 ichimoku_cloud": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1127136.7524613999,
+   "return_%": 12.71367524614,
+   "cagr_%": 115.30824064306114,
+   "max_dd_%": -2.231486933689897,
+   "sharpe_ann252": 4.561384452713132,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "rule \u00b7 cci_strategy": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  },
+  "Track C \u00b7 LSTM + 4 agents": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1225194.4453052434,
+   "return_%": 22.519444530524346,
+   "cagr_%": 267.458652478222,
+   "max_dd_%": -3.4845497883775556,
+   "sharpe_ann252": 6.714061198527695,
+   "trades": 1,
+   "costs_usd": 1498.251873064467,
+   "next_open_weight": 1.0
+  },
+  "Track A \u00b7 agents + judge": {
+   "start": "2026-10-01",
+   "end": "2026-11-27",
+   "final_usd": 1000000.0,
+   "return_%": 0.0,
+   "cagr_%": 0.0,
+   "max_dd_%": 0.0,
+   "sharpe_ann252": NaN,
+   "trades": 0,
+   "costs_usd": 0.0,
+   "next_open_weight": 0.0
+  }
+ },
+ "review_window_checks": {
+  "trackC_max_forecast_diff_vs_locked": 4.682728797279247e-10,
+  "rules_equal_locked_on_common_dates": true,
+  "trackC_equal_locked_on_common_dates": true,
+  "headline_equal_locked_on_common_dates": true
+ },
+ "review_window": {
+  "start": "2026-10-01",
+  "end": "2026-11-30",
+  "complete": false,
+  "valued_at": "2026-11-27 close",
+  "note": "window still running"
+ },
+ "refit_source": "bundle",
+ "runtime_s": 7
+}

@@ -625,3 +625,80 @@ Buy-and-hold: USD 1M → **3.09M** (+208.8%, CAGR 21.2%, max DD −31.4%, Sharpe
   - `cost_forward.main()` sandbox with the window end set to 23 Nov: every curve ends 23 Nov, headline $1,191,824.97. Files were restored byte-for-byte.
   - A real `cost_forward.py` run today reproduced `forward_2026-11-24_*` exactly (final values diff 0.0, equity identical).
   - Dashboard smoke test: OK (39 blocks, to 2026-11-24, 0 exceptions).
+
+## 6x. Notebook re-run to the 25 Nov close + presentation refresh (user request, 2026-11-27)
+- Request: bring the notebook, dashboard and deck up to the latest session. 26 Nov 2026 = Thanksgiving (NYSE closed); 27 Nov session was still open at run time (14:07 UTC per GitHub Date header), so the latest complete close is **25 Nov**. `forward_2026-11-25_*` (written 26 Nov 04:16, not provisional) already existed; no new fetch, no parameter changed.
+- Backups: `AUDIT_BACKUP_20261121/COST_Research_Pipeline_before_rerun_20261127.ipynb` (sha 1fda8a8e…), `project_ledger_before_rerun_20261127.json`.
+- **Executed:** `nbconvert --execute` of `COST_Research_Pipeline.ipynb` top to bottom (fresh kernel) → 84/84 checks PASS, 0 cell errors; then the executed copy replaced the notebook.
+  - §11h / §13.3b now read data to 2026-11-25: headline v2 Buy & Hold $1,212,918.06 (+21.29%); Track C and ATR breakout tie; Track B $1,163,192 (+16.32%); Track A $1,000,000 (never bought).
+  - `blockchain_ledger.json` untouched (sha 80881d12… before and after; §13.4 "added 0, already present 36"). Cloud stays the only writer.
+  - `project_ledger.json` appended by §13.5 as designed (notebook + AUDIT_NOTES file log; snapshots in `ledger_snapshots/`).
+  - Known display quirk (not changed): §13.3b prints the 20/23/24 Nov headline decisions as "not yet in blockchain_ledger.json" although they are there as DECISION/FILL blocks (the cell matches only the legacy block format). §13.4 "41 decisions" counts blocks.
+- Dashboard: no code change. `tests/dashboard_smoke.py` → OK, ledger 41 blocks VALID, review window to 2026-11-25 (includes the 25 Nov DECISION).
+- Deck (Slides artifact): review/ledger screenshots re-taken from the re-run; review, summary and cover figures updated to the 25 Nov close.
+
+## 6y. Automatic refresh after each pulled cloud commit (user request, 2026-11-27)
+- `cost_project/auto_refresh.py`:
+  - Runs `git pull --ff-only`. It acts only if the newest forward run or the ledger tip changed; the last seen state is in `auto_refresh_state.json`.
+  - It then executes the notebook into `COST_Research_Pipeline.autorun.ipynb`. The copy replaces the notebook only with 0 cell errors, 0 FAIL lines and "N / N checks passed" complete; one rolling backup is kept in `AUDIT_BACKUP_20261121/`.
+  - Guard: blockchain_ledger.json must be byte-identical after the run, otherwise it is restored with `git checkout` and an alert is raised.
+  - Afterwards it rebuilds the deck, runs `tests/dashboard_smoke.py`, and shows a toast.
+  - It never commits or pushes.
+- `cost_project/presentation/build_deck.py`:
+  - It uses the 13 slides of the online deck as HTML templates with `{{FIELDS}}`, filled from the newest `forward_*_summary.json` and the ledger.
+  - It re-takes two screenshots: §11h.2 (review chart) and §13.4 (ledger). The four final-test images are fixed.
+  - It renders each slide with headless Chrome and writes `COST_Prediction_Bot.pptx` with speaker notes, using python-pptx 1.0.2, which was installed.
+- The online Slides artifact is not updated automatically: headless `claude -p` has no Artifact tool (tested).
+- **Executed:** full forced end-to-end run of the job via pythonw. Result:
+  - 84/84 checks, 8.2 min;
+  - deck rebuilt;
+  - DASHBOARD OK, 41 blocks;
+  - blockchain_ledger.json sha 80881d12… unchanged.
+- Triggers installed 2026-11-27 at the user's request: task "COST auto refresh" (hourly + logon, first run 16:05 local) and .git/hooks/post-merge.
+
+## 6z. Half-day false "provisional" flag fixed (user approval, 2026-11-28)
+- Symptom:
+  - The 27 Nov 2026 bar (NYSE early close) was flagged provisional by the S&P low-volume test, although it was fetched the next day (04:04 UTC).
+  - The notebook check "latest bar is final" failed, so auto-refresh kept the old notebook and deck (3 failed runs, alerts).
+- Fix, commit 772c017 (`cost_forward.py`):
+  - New `NYSE_EARLY_CLOSES` = {2026-11-27, 2026-12-24, 2027-11-26}.
+  - On those days the low-volume test is ignored; the same-day test still applies. The report gains `half_day_session`.
+- `auto_refresh.py`: the same failing data is retried at most once per UTC day.
+- **Executed:**
+  - `tests/test_auto_ledger.py` and `tests/test_review_end.py`: PASS (real ledger untouched).
+  - Cloud run 46157347647 (manual, mode=run):
+    - 27 Nov re-fetched as a final bar; the provisional copy was archived as `data/forward/2026-11-27_provisional_2026-11-28T040434/`;
+    - 0 blocks added (43); DASHBOARD OK.
+  - Local auto-refresh after the pull: 84/84 checks, deck rebuilt, review window to the 27 Nov close: $1,225,194 (+22.5%), Track B +17.5%, 43 blocks.
+- Unchanged by design: blocks #41 (FILL 25 Nov) and #42 (DECISION 27 Nov) keep `bar_status: provisional`, as written on 28 Nov 04:04 UTC (immutable hash chain).
+
+## 2026-11-29 · Portability test for the professor's machine (executed, on copies only)
+Copies of the working tree (all 503 tracked and untracked, non-ignored files) were made in a temporary folder whose path has spaces. The original files were not modified.
+- **Test A** (same Anaconda env: Python 3.14.6, TF 2.22.0rc0, different folder path): notebook executed end to end with nbconvert in 834 s. Integrity checks: 84 PASS, 0 FAIL, no errors. `dashboard_smoke.py` passed (3 windows, 0 exceptions, ledger 43 blocks VALID).
+- **Test B** (fresh uv venv, Python 3.12.13, `requirements-ledger.txt` + matplotlib, nbconvert, ipykernel): installed cleanly, then the notebook executed in 616 s. Integrity checks: 84 PASS, 0 FAIL, no errors. Dashboard smoke test passed. Neural re-run margins: 2021 refit max |Δp| 2.87e-08 (tolerance 1e-3), forward refit 1.3e-07 (tolerance 1e-5), Track C 4.9e-11 (tolerance 1e-6).
+- **Finding confirmed:** executing the notebook appends FILE blocks to `project_ledger.json`, 15 of them in Test A, each with the runner's absolute path (cell 67). `blockchain_ledger.json` and the notebook were unchanged. A professor who re-runs the notebook would therefore modify the submitted project ledger.
+- **Not tested:** a different CPU or OS for the notebook (the dashboard is tested daily on a Linux CI runner); TensorFlow versions other than 2.22.0rc0; Python 3.10 or older (the pinned numpy and pandas need Python 3.11 or newer).
+
+## 2026-11-29 · Dashboard shadow and interaction polish (display only)
+- Backup: `AUDIT_BACKUP_20261121/dashboard_before_shadows_20261129.py`.
+- Change: CSS only, in the `<style>` block of `dashboard.py`. Adds shadow-level tokens (`--e1`, `--e2`, `--e3`, inset `--e-in`) tinted from the warm ink colour, plus a focus ring, an ease-out curve and a 180 ms duration. They are applied to: header; KPI, card and tree nodes; flow boxes; status pills; buttons (hover lift, press-in, keyboard focus ring, disabled); strategy pills and the Value/Return switch (active state tinted blue); tabs; input fields (inset, with a ring on focus); slider handles; chart, table, expander and alert containers; the sidebar edge; text selection colour and scrollbars. When the operating system asks for reduced motion, the movement and transitions are switched off.
+- No data, logic, numbers or copy changed.
+- Tests: `cost_project/tests/dashboard_smoke.py` executed → DASHBOARD OK (3 windows, 0 exceptions). Design detector: 2 warnings, both in styling that predates this change and was left alone (4px coloured left edge on KPI and tree cards; Inter font).
+- Not verified: visual rendering in a browser (Chrome extension not connected).
+
+## 2026-11-29 · Portability fixes (executed)
+Backups in `AUDIT_BACKUP_20261121/*_before_portability_20261129.*` (notebook, build_notebook.py, auto_refresh.py, requirements.txt, README.md).
+Changes, made identically in `COST_Research_Pipeline.ipynb` and `cost_project/build_notebook.py`:
+1. **Read-only by default.** Cell 0 defines `LOG_PROJECT_LEDGER` (env `COST_LOG_PROJECT_LEDGER=1`) and `SYNC_DECISION_LEDGER` (env `COST_SYNC_DECISION_LEDGER=1`), both OFF by default.
+   - Part 13.4 (decision chain) writes `blockchain_ledger.json` only when switched on. Otherwise it reports how many review blocks are missing.
+   - Part 13.5 logs to `project_ledger.json` only when switched on. Otherwise it only verifies.
+   - No check was removed or loosened.
+2. **`auto_refresh.py`** passes `COST_LOG_PROJECT_LEDGER=1` to its notebook run, so this PC keeps logging file versions as before. The decision chain stays off (mirror mode, unchanged).
+3. **Ledger cell synced from the builder.** Cell 116 was already out of sync before this change: the notebook still had the older check "blockchain contains only review-window decisions (Oct–Nov 2026)". That check would FAIL, and stop the notebook, as soon as the cloud writer appends the first `forward_live_paper` block on 2026-12-01. The builder's version (review blocks in the window, forward blocks after it, review blocks a prefix of the chain) is now in the notebook. Checks: 84 → 86.
+4. `build_notebook.py` now writes next to the project folder instead of to a hard-coded `C:\Users\hp\...` path. One `json.load(open(BC))` now has an explicit `encoding="utf-8"`.
+5. `requirements.txt` is fully pinned (Python ≥ 3.11), adding matplotlib, plotly, notebook, nbconvert and ipykernel. `requirements-ledger.txt` (CI) is unchanged.
+6. `README.md` has a "How to run" section.
+
+**Test C** (fresh copy of the 509 working-tree files, new uv venv on Python 3.12.13 built only from the new `requirements.txt`; install took 26 s): the notebook executed with no ledger env vars in 515 s, **86/86 PASS, 0 FAIL**. The dashboard smoke test passed. A SHA-256 comparison of every file in the copy before and after the run: **no file changed**.
+Holdout: untouched. No result, config, threshold or model was changed. The notebook re-runs the frozen pipeline only.
+- **Real notebook refreshed** (executed, read-only mode, Anaconda Python 3.14.6, in the project folder) so the saved outputs match the new code: 531 s, **86/86 PASS**, no errors. `blockchain_ledger.json` and `project_ledger.json` are byte-identical before and after. Pre-refresh copy: `AUDIT_BACKUP_20261121/COST_Research_Pipeline_before_portability_20261129.ipynb`.

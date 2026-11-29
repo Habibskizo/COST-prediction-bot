@@ -1,0 +1,15 @@
+<section id="protocol" data-transition="fade">
+<p class="eyebrow">Time-split protocol</p>
+<h2 class="t">Forty years of data, each period with one job</h2>
+<div class="tl">
+<div class="seg slide" style="--i:0;width:350px"><div class="bar b-train"><p>Train</p></div><p class="yr">1986 → 2011</p><p class="pct">63.2%</p><p class="ses">6,428 sessions</p><p class="what">Models learn; no settings chosen</p></div>
+<div class="seg slide" style="--i:1;width:240px"><div class="bar b-val"><p>Validation</p></div><p class="yr">2012 → 2015</p><p class="pct">9.9%</p><p class="ses">1,006 sessions</p><p class="what">All settings chosen here</p></div>
+<div class="seg slide" style="--i:2;width:270px"><div class="bar b-conf"><p>Confirmation</p></div><p class="yr">2016 → 2020</p><p class="pct">12.4%</p><p class="ses">1,259 sessions</p><p class="what">Checked only, no retuning</p></div>
+<div class="seg slide" style="--i:3;width:300px"><div class="bar b-test"><p>Final test</p></div><p class="yr">2021 → Sep 2026</p><p class="pct">14.2%</p><p class="ses">1,442 sessions</p><p class="what">Run once, then locked</p></div>
+<div class="seg slide" style="--i:4;width:240px"><div class="bar b-rev"><p>Review</p></div><p class="yr">Oct → Nov 2026</p><p class="pct">0.4%</p><p class="ses">42 sessions</p><p class="what">Fresh $1M; the file sent to the professor</p></div>
+<div class="seg slide" style="--i:5;width:224px"><div class="bar b-fwd"><p>Forward</p></div><p class="yr">Dec 2026 →</p><p class="pct">—</p><p class="ses">ongoing</p><p class="what">Paper decisions, logged nightly</p></div>
+</div>
+<div class="callout rise" style="--i:6"><p>Walk-forward refits: year Y is predicted by a model trained only on labels whose outcome ends before 1 January of Y. The review model was refit once, on data before 1 October 2026.</p></div>
+<div class="foot"><p>COST Prediction Bot · Method · % = share of 10,177 trading sessions, 9 Jul 1986 → 30 Nov 2026</p><p class="pg"></p></div>
+<aside>Read the timeline left to right. The percentages show how much of the history each period holds: almost two thirds is used only for learning, and the final test is about one seventh. The review window is tiny, 42 sessions, which is why its accuracy numbers are noisy. Validation is the only place we were allowed to choose settings. Confirmation only checks them. The final test was run a single time and the script wrote a lock file so it cannot be re-run. The review window, October and November 2026, starts from a fresh one million dollars and is the ledger file the professor receives. After 30 November the same system keeps running as a forward paper test until this presentation.</aside>
+</section>

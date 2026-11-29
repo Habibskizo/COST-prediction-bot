@@ -1,0 +1,14 @@
+<section id="ledger" class="ev ev-side" data-transition="fade">
+<p class="eyebrow">Step 5 · Tamper-evident record · notebook §13.4</p>
+<h2 class="t">Each decision is committed before the open</h2>
+<div class="row">
+<div class="shot fade" style="--i:1"><img src="{{IMG_ledger}}" alt="Notebook output: blockchain ledger validity checks, last block hashes and the tamper test"></div>
+<div class="pts">
+<div class="pt rise" style="--i:2"><p class="pk">DECISION block</p><p class="pd">Written at the close of day t, before the next 14:30 UTC open.</p></div>
+<div class="pt rise" style="--i:3"><p class="pk">FILL block</p><p class="pd">After the session: fill price, value, and the hash of its DECISION.</p></div>
+<div class="pt rise" style="--i:4"><p class="pk">Tamper-proof</p><p class="pd">Each block stores the previous hash. Editing one old block is detected: PASS.</p></div>
+</div>
+</div>
+<div class="foot"><p>COST Prediction Bot · Ledger · notebook run {{RUN_SHORT}}: {{BLOCKS}} blocks, last decision {{LAST_DEC}} · the chain grows nightly</p><p class="pg"></p></div>
+<aside>The ledger is a hash chain: each block contains the hash of the one before, as you can see in the table, so editing anything in the past breaks every later link. The DECISION block is written before the next market open, so we cannot choose a decision after seeing the price. The last line is the notebook&#x27;s tamper test. On 30 November a REVIEW_END block records the investor&#x27;s final value; that is the file the professor receives.</aside>
+</section>

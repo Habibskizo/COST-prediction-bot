@@ -1,7 +1,19 @@
-numpy
-pandas
-scikit-learn
-tensorflow
-joblib
-streamlit
-yfinance
+# COST prediction bot: everything needed to run the notebook and the dashboard.
+# Python 3.11 or newer (numpy 2.4 and pandas 3.1 need >= 3.11).
+# Tested 2026-11-29 on Windows with Python 3.12.13 (fresh venv built from this list) and Python 3.14.6.
+#   python -m pip install -r requirements.txt
+# The exact pins matter: the notebook re-trains the frozen models and checks the results against the saved run.
+# tensorflow 2.22.0rc0 is a pre-release; pip installs it because it is pinned exactly.
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.0
+scipy==1.18.0
+tensorflow==2.22.0rc0
+joblib==1.5.3
+matplotlib==3.11.2
+yfinance==1.8.0
+streamlit==1.58.0
+plotly==6.7.0
+notebook==7.6.5
+nbconvert==7.17.2
+ipykernel==7.4.0

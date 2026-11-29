@@ -1,0 +1,24 @@
+<section id="architecture" class="alt" data-transition="fade">
+<p class="eyebrow">System design</p>
+<h2 class="t">From raw prices to a logged decision</h2>
+<div class="flow">
+<div class="node flex1 rise" style="--i:0"><p class="step">01</p><h3>Data</h3><p class="tx">COST and S&amp;P 500 daily bars, hashed snapshot</p></div>
+<div class="arrow fade" style="--i:1"><x-shape kind="arrow-right"></x-shape></div>
+<div class="node flex1 rise" style="--i:1"><p class="step">02</p><h3>Features</h3><p class="tx">47 + 19 causal indicators: trend, volatility, market</p></div>
+<div class="arrow fade" style="--i:2"><x-shape kind="arrow-right"></x-shape></div>
+<div class="stack flex1 rise" style="--i:2;flex:1.3">
+<div class="node bl"><h3>Track A</h3><p class="tx">MLP: sell / hold / buy</p></div>
+<div class="node bl"><h3>Track B</h3><p class="tx">Gradient boosting: P(up)</p></div>
+<div class="node bl"><h3>Track C</h3><p class="tx">LSTM: next-day return</p></div>
+</div>
+<div class="arrow fade" style="--i:3"><x-shape kind="arrow-right"></x-shape></div>
+<div class="node or flex1 rise" style="--i:3"><p class="step">04</p><h3>Four agents</h3><p class="tx">Signal, strategy, risk (2% per trade, ATR stop) and execution</p></div>
+<div class="arrow fade" style="--i:4"><x-shape kind="arrow-right"></x-shape></div>
+<div class="node flex1 rise" style="--i:4"><p class="step">05</p><h3>Simulator</h3><p class="tx">Next-open fills, fees and slippage</p></div>
+<div class="arrow fade" style="--i:5"><x-shape kind="arrow-right"></x-shape></div>
+<div class="node ink flex1 rise" style="--i:5"><p class="step">06</p><h3>Ledger</h3><p class="tx">SHA-256 hash chain, one block per step</p></div>
+</div>
+<div class="callout rise" style="--i:6"><p>Every arrow is causal: the decision for day t uses data up to its close, and the trade happens at the next open.</p></div>
+<div class="foot"><p>COST Prediction Bot · System design</p><p class="pg"></p></div>
+<aside>This is the whole pipeline. Three independent forecasting tracks feed the same four-agent layer: a signal agent reads the forecast, a strategy agent turns it into a target position, a risk agent caps the size at 2 percent risk with an ATR stop, and an execution agent fills at the next open. The simulator charges fees and slippage, and every decision ends up as a block in the ledger.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="acc-highlight" class="dark" data-transition="fade">
+<p class="eyebrow">★ Accuracy · the number that matters most · notebook §11d.4</p>
+<h2 class="t">Final-test accuracy: no model beat its baseline</h2>
+<div class="kpis sm">
+<div class="kpi rise" style="--i:0"><p class="big">52.4%</p><p class="lab">Track A · MLP</p><p class="vs">vs 61.2% majority class</p></div>
+<div class="kpi rise" style="--i:1"><p class="big">50.4%</p><p class="lab">Track B · boosting</p><p class="vs">vs 53.5% always up</p></div>
+<div class="kpi rise" style="--i:2"><p class="big">49.6%</p><p class="lab">Track C · LSTM</p><p class="vs">vs 53.5% always up</p></div>
+<div class="kpi rise" style="--i:3"><p class="big">52.3%</p><p class="lab">5-day momentum</p><p class="vs">vs 53.5% always up</p></div>
+</div>
+<div class="shot accshot fade" style="--i:4"><img src="{{IMG_accuracy}}" alt="Notebook chart: accuracy of momentum, Track A and Track B against the naive baseline on three windows"></div>
+<div class="foot"><p>COST Prediction Bot · Accuracy · final test 2021–26, about 1,477 decisions · chart: bars = accuracy, black tick = naive baseline</p><p class="pg"></p></div>
+<aside>The most important accuracy slide. The four numbers are the final-test accuracies, on the test that was run once and locked, each next to what a naive rule scores on the same days. All four are below their baseline. The notebook chart below shows the same thing on all three windows: a bar must pass its black tick to show skill. Only Track B passes it, in the short review window, on 35 decisions, which is too few to count.</aside>
+</section>

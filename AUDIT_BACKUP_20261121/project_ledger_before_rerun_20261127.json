@@ -1,0 +1,2880 @@
+[
+  {
+    "index": 0,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "GENESIS",
+    "data": {
+      "project": "QNT/USD trading bot - Deep Learning, AMD/ICT strategies, multi-agent decisions",
+      "author": "Elhabib EL OUAJRI",
+      "description": "GSTR S3 Deep Learning project, simulated trading with 1,000,000 USD virtual budget",
+      "python": "3.14.6",
+      "platform": "Windows-11-10.0.22621-SP0",
+      "local_time": "2026-11-11T18:36:47+01:00",
+      "timezone": "Morocco Standard Time"
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "78e12bdaee8241e54e60fd001ff2127c5aaa827d31bea07ead8b14328879748c"
+  },
+  {
+    "index": 1,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_USD_1D_clean.csv",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_USD_1D_clean.csv",
+      "status": "NEW",
+      "sha256": "0909d25bc03de6792b8db0d9d39072836517be2e36e96cc5bd1d557d5d6196c8",
+      "previous_sha256": null,
+      "size_bytes": 484136,
+      "snapshot": "ledger_snapshots\\0909d25bc03de679_QNT_USD_1D_clean.csv",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "78e12bdaee8241e54e60fd001ff2127c5aaa827d31bea07ead8b14328879748c",
+    "hash": "30b220088620f4b99f70929fa5c2076786f8212c94735c3e301aa6fe91402b7f"
+  },
+  {
+    "index": 2,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "NEW",
+      "sha256": "cc5737713d9f9410976c097ce4371eec69566a13682a67095f5c8bff5b3602b9",
+      "previous_sha256": null,
+      "size_bytes": 73513,
+      "snapshot": "ledger_snapshots\\cc5737713d9f9410_Sth is cooking.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "30b220088620f4b99f70929fa5c2076786f8212c94735c3e301aa6fe91402b7f",
+    "hash": "74adc3481f2bb0e2ca8b42e02dd5c96e2be3865582aabe0eea77d620a96aed62"
+  },
+  {
+    "index": 3,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Untitled.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Untitled.ipynb",
+      "status": "NEW",
+      "sha256": "0ad4bba91e251753eee6603b63462bad7242a7b17f5169feb3be8ba1d0d57b8e",
+      "previous_sha256": null,
+      "size_bytes": 283628,
+      "snapshot": "ledger_snapshots\\0ad4bba91e251753_Untitled.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "74adc3481f2bb0e2ca8b42e02dd5c96e2be3865582aabe0eea77d620a96aed62",
+    "hash": "0131eeb51d0df18d3bd8990411dcf9e8fa34d99ffff6cfd4ac90d2aa846011f9"
+  },
+  {
+    "index": 4,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "code.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\code.ipynb",
+      "status": "NEW",
+      "sha256": "30be24eb986ef3286abbd349d9860671d811fe5d0a957d9f9e0776d2c3c380db",
+      "previous_sha256": null,
+      "size_bytes": 10001,
+      "snapshot": "ledger_snapshots\\30be24eb986ef328_code.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "0131eeb51d0df18d3bd8990411dcf9e8fa34d99ffff6cfd4ac90d2aa846011f9",
+    "hash": "960737c976b3c0a3ac2625e62bd804b45f9b928698acd6d8d076c0ce60ed4a35"
+  },
+  {
+    "index": 5,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "ledger_setup.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\ledger_setup.ipynb",
+      "status": "NEW",
+      "sha256": "e8950cd710fb012df319de41a02ed36e97a00c69fe889f0c961744ab544ba6be",
+      "previous_sha256": null,
+      "size_bytes": 9916,
+      "snapshot": "ledger_snapshots\\e8950cd710fb012d_ledger_setup.ipynb",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "960737c976b3c0a3ac2625e62bd804b45f9b928698acd6d8d076c0ce60ed4a35",
+    "hash": "cfdc7c4d347a9213215fbcd3cfe533e59d13e6db07944cf23d9484f08be35909"
+  },
+  {
+    "index": 6,
+    "timestamp": "2026-11-11T17:36:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "project_ledger.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\project_ledger.py",
+      "status": "NEW",
+      "sha256": "53ac73829ed21b9a29d4a6f70a0f142e87c6a281db1cce32b8c12d402c2b8534",
+      "previous_sha256": null,
+      "size_bytes": 6945,
+      "snapshot": "ledger_snapshots\\53ac73829ed21b9a_project_ledger.py",
+      "note": "state of the project when the ledger was created"
+    },
+    "previous_hash": "cfdc7c4d347a9213215fbcd3cfe533e59d13e6db07944cf23d9484f08be35909",
+    "hash": "05c4397f1ba8fc380b460b8e59eab61cc8a65c5f05b6618228c25d1cb6d344ee"
+  },
+  {
+    "index": 7,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Dataset chosen: QNT/USD daily (QNT_USD_1D_clean.csv), 2,983 rows",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "05c4397f1ba8fc380b460b8e59eab61cc8a65c5f05b6618228c25d1cb6d344ee",
+    "hash": "358cd424fe2223081d11454fef59af048cf50f22ba39039c1ec52decb54161f3"
+  },
+  {
+    "index": 8,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Python 3.12 + TensorFlow 2.21 environment created",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "358cd424fe2223081d11454fef59af048cf50f22ba39039c1ec52decb54161f3",
+    "hash": "4c2c729906c3883aaa05dbde11a9b8379f206c72b6b46fbb6595b8fbb3abc72d"
+  },
+  {
+    "index": 9,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Data loaded, cleaned and quality-checked",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "4c2c729906c3883aaa05dbde11a9b8379f206c72b6b46fbb6595b8fbb3abc72d",
+    "hash": "ce1f5c9e524a629e1e2dff821fce14a76aeb12082332a39831137a72396e3d55"
+  },
+  {
+    "index": 10,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Features built: base indicators, AMD and ICT rules",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "ce1f5c9e524a629e1e2dff821fce14a76aeb12082332a39831137a72396e3d55",
+    "hash": "9887260bd7abf807f2b2306debec84e10de379a3bd408d122b722dab174c860d"
+  },
+  {
+    "index": 11,
+    "timestamp": "2026-11-11T17:37:48+00:00",
+    "event_type": "BACKFILL",
+    "data": {
+      "claimed_date": "2026-11-11",
+      "note": "Neural network and walk-forward evaluation implemented",
+      "warning": "Declared by the author. The block timestamp is the real time of this entry."
+    },
+    "previous_hash": "9887260bd7abf807f2b2306debec84e10de379a3bd408d122b722dab174c860d",
+    "hash": "338c78276884424d598e919289fa61edc9e46e9935b4b8dbed5c0a590f8eef80"
+  },
+  {
+    "index": 12,
+    "timestamp": "2026-11-11T18:51:22+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "338c78276884424d598e919289fa61edc9e46e9935b4b8dbed5c0a590f8eef80",
+    "hash": "d29a0bb76b7d745595db4da235c3819ef4f67ec9d4bdd643fbbad33853971a66"
+  },
+  {
+    "index": 13,
+    "timestamp": "2026-11-11T19:41:35+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "d29a0bb76b7d745595db4da235c3819ef4f67ec9d4bdd643fbbad33853971a66",
+    "hash": "caa8d724807229c3c45d653bb31b2d6a87ffe3e58b245efbcbcfd22a8d48ee77"
+  },
+  {
+    "index": 14,
+    "timestamp": "2026-11-11T20:39:14+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "caa8d724807229c3c45d653bb31b2d6a87ffe3e58b245efbcbcfd22a8d48ee77",
+    "hash": "ac7f0e24a429619ddeede33064883162f433e4d024648b26f4693f544103abb1"
+  },
+  {
+    "index": 15,
+    "timestamp": "2026-11-11T21:04:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "ac7f0e24a429619ddeede33064883162f433e4d024648b26f4693f544103abb1",
+    "hash": "47be03f2f15b96af5de90436cb5f13619f9c6a3ae1919cff682fe9db2ea03f92"
+  },
+  {
+    "index": 16,
+    "timestamp": "2026-11-11T21:05:53+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "47be03f2f15b96af5de90436cb5f13619f9c6a3ae1919cff682fe9db2ea03f92",
+    "hash": "0835855b4d0c48457cc052ab0fd0f6ef87fe3522a3ed60e8bd4fb570fac9d439"
+  },
+  {
+    "index": 17,
+    "timestamp": "2026-11-11T21:06:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "0835855b4d0c48457cc052ab0fd0f6ef87fe3522a3ed60e8bd4fb570fac9d439",
+    "hash": "e978157573ac10327a0a659106945f6c18b08601f665563fa3c5761d54bc1f56"
+  },
+  {
+    "index": 18,
+    "timestamp": "2026-11-11T21:06:27+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "e978157573ac10327a0a659106945f6c18b08601f665563fa3c5761d54bc1f56",
+    "hash": "4e36d80beaa562748ba7734a2cf3013ae533ffc57792b2cdecb37d953064c468"
+  },
+  {
+    "index": 19,
+    "timestamp": "2026-11-11T21:07:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "4e36d80beaa562748ba7734a2cf3013ae533ffc57792b2cdecb37d953064c468",
+    "hash": "ff55ae649c1bc27ad79643f82463b13cd0128a4e7460f76ef4b2a1e24eae144b"
+  },
+  {
+    "index": 20,
+    "timestamp": "2026-11-11T21:07:45+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "6b962d96608cb057204660097e093f22bc47ad68fb528f036aea77af9e2e6b1c",
+      "previous_sha256": "cc5737713d9f9410976c097ce4371eec69566a13682a67095f5c8bff5b3602b9",
+      "size_bytes": 207574,
+      "snapshot": "ledger_snapshots\\6b962d96608cb057_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "ff55ae649c1bc27ad79643f82463b13cd0128a4e7460f76ef4b2a1e24eae144b",
+    "hash": "b683baa0b9622c81ad911955f80f4307c86e836fe3409f92ba716fc57408209d"
+  },
+  {
+    "index": 21,
+    "timestamp": "2026-11-12T13:12:02+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "b683baa0b9622c81ad911955f80f4307c86e836fe3409f92ba716fc57408209d",
+    "hash": "8b590d959d7f82074b9250308f97a3ea5d9d0deed61d56a9f61a434b1efef589"
+  },
+  {
+    "index": 22,
+    "timestamp": "2026-11-12T13:38:10+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.4
+    },
+    "previous_hash": "8b590d959d7f82074b9250308f97a3ea5d9d0deed61d56a9f61a434b1efef589",
+    "hash": "86cbd6273444d61056ed4a48b73aed47023829ea25c0001416a223a32f5c5e9e"
+  },
+  {
+    "index": 23,
+    "timestamp": "2026-11-12T14:06:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "86cbd6273444d61056ed4a48b73aed47023829ea25c0001416a223a32f5c5e9e",
+    "hash": "26d2fc6cb92cb541f6e27582c4faed153b59d05094d4fb705fdcb9d807e154b2"
+  },
+  {
+    "index": 24,
+    "timestamp": "2026-11-12T14:18:07+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "26d2fc6cb92cb541f6e27582c4faed153b59d05094d4fb705fdcb9d807e154b2",
+    "hash": "f2c776e7894309544d9b918cb6ae72a769e9d2a10046811930eb02593741f66c"
+  },
+  {
+    "index": 25,
+    "timestamp": "2026-11-12T14:18:08+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "f2c776e7894309544d9b918cb6ae72a769e9d2a10046811930eb02593741f66c",
+    "hash": "6177e48b993d51b977e3353f531deb58ac73fcefa422eb3a049d08580b3dc799"
+  },
+  {
+    "index": 26,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "6177e48b993d51b977e3353f531deb58ac73fcefa422eb3a049d08580b3dc799",
+    "hash": "146b2e2aa39c77271f6a048983815b07cfa7d5ff2c9ce12d4d255d331b3d86f1"
+  },
+  {
+    "index": 27,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "146b2e2aa39c77271f6a048983815b07cfa7d5ff2c9ce12d4d255d331b3d86f1",
+    "hash": "3fa14be027ef31851b444f64c6777c93b667e4432b9ac53fd1f2675b21f8a1e9"
+  },
+  {
+    "index": 28,
+    "timestamp": "2026-11-12T14:27:44+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "9df4da955bfada1730fcbf9211cff7ed23fddf0042ac7386922134db22e0c082",
+      "previous_sha256": "6b962d96608cb057204660097e093f22bc47ad68fb528f036aea77af9e2e6b1c",
+      "size_bytes": 437982,
+      "snapshot": "ledger_snapshots\\9df4da955bfada17_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "3fa14be027ef31851b444f64c6777c93b667e4432b9ac53fd1f2675b21f8a1e9",
+    "hash": "d8cbe6737bc92cb0887e5a6d9f3479d623f59de122861343aece4ce9d034bb1b"
+  },
+  {
+    "index": 29,
+    "timestamp": "2026-11-12T16:48:08+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "d8cbe6737bc92cb0887e5a6d9f3479d623f59de122861343aece4ce9d034bb1b",
+    "hash": "f1bbbff50d6982ccae273b6a333cfb21f4a7de17fabfaeec3a5118b78d9967d3"
+  },
+  {
+    "index": 30,
+    "timestamp": "2026-11-12T17:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "f1bbbff50d6982ccae273b6a333cfb21f4a7de17fabfaeec3a5118b78d9967d3",
+    "hash": "5ad316b4c01d1c11dbb8798171da0569b3c9e6b7c863927e146c2bd6e01a883e"
+  },
+  {
+    "index": 31,
+    "timestamp": "2026-11-12T17:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.4
+    },
+    "previous_hash": "5ad316b4c01d1c11dbb8798171da0569b3c9e6b7c863927e146c2bd6e01a883e",
+    "hash": "51e56571a761a5b94e67c745f01230c49ab32744528852fc4b9483341371679e"
+  },
+  {
+    "index": 32,
+    "timestamp": "2026-11-12T19:25:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "51e56571a761a5b94e67c745f01230c49ab32744528852fc4b9483341371679e",
+    "hash": "62a0c872c8a11cdde9197e791feb390a6a8ecc7e8a27511f7ff6482ca03ea3db"
+  },
+  {
+    "index": 33,
+    "timestamp": "2026-11-12T19:48:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "62a0c872c8a11cdde9197e791feb390a6a8ecc7e8a27511f7ff6482ca03ea3db",
+    "hash": "1c63208bfe8fd9fcb8c6fe090be5aef1170d943a59e03d3c8b91a7667240d7cc"
+  },
+  {
+    "index": 34,
+    "timestamp": "2026-11-12T19:48:16+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "1c63208bfe8fd9fcb8c6fe090be5aef1170d943a59e03d3c8b91a7667240d7cc",
+    "hash": "b168ab1d937c8a16a5493ca1d5355e681a1d92f9cec6d9bc524a1628cac40209"
+  },
+  {
+    "index": 35,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "b168ab1d937c8a16a5493ca1d5355e681a1d92f9cec6d9bc524a1628cac40209",
+    "hash": "2d7be7c7f7d14e3f06f10df44db77c9efc2ed77841cb623024ae6a99230de66d"
+  },
+  {
+    "index": 36,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.415
+    },
+    "previous_hash": "2d7be7c7f7d14e3f06f10df44db77c9efc2ed77841cb623024ae6a99230de66d",
+    "hash": "bc9cd6896b137f34fc491f438024bf9c0b289af4e0f7f9b4e9d88b9491cb8421"
+  },
+  {
+    "index": 37,
+    "timestamp": "2026-11-12T20:00:34+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "38e36e3ba366842b00c4c49d0e45e2396d33ccb7a224c013512f87625886cf0d",
+      "previous_sha256": "9df4da955bfada1730fcbf9211cff7ed23fddf0042ac7386922134db22e0c082",
+      "size_bytes": 543819,
+      "snapshot": "ledger_snapshots\\38e36e3ba366842b_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "bc9cd6896b137f34fc491f438024bf9c0b289af4e0f7f9b4e9d88b9491cb8421",
+    "hash": "2b80a6086c2f028dbc879593b6de59a7a69b856fbf5766b785677c7b080c926f"
+  },
+  {
+    "index": 38,
+    "timestamp": "2026-11-14T15:58:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.3,
+      "l2": 0.01,
+      "lr": 0.0003
+    },
+    "previous_hash": "2b80a6086c2f028dbc879593b6de59a7a69b856fbf5766b785677c7b080c926f",
+    "hash": "2a406a27da7710d34416ee5b1824072f3bddf420af2062004171f63e66374b0e"
+  },
+  {
+    "index": 39,
+    "timestamp": "2026-11-14T16:56:10+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.411
+    },
+    "previous_hash": "2a406a27da7710d34416ee5b1824072f3bddf420af2062004171f63e66374b0e",
+    "hash": "616421715c7e03e644ca55f01c9275c96deabe183ce8439e05de0995230dc431"
+  },
+  {
+    "index": 40,
+    "timestamp": "2026-11-14T18:28:04+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "616421715c7e03e644ca55f01c9275c96deabe183ce8439e05de0995230dc431",
+    "hash": "646ceb3463cd36dad61c6e06a443d738850062b4d46597795adfc337c6949afa"
+  },
+  {
+    "index": 41,
+    "timestamp": "2026-11-14T20:18:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "646ceb3463cd36dad61c6e06a443d738850062b4d46597795adfc337c6949afa",
+    "hash": "d6d868c75968da6cf8448835490a016482f66f836907068805e4084fcc4b7061"
+  },
+  {
+    "index": 42,
+    "timestamp": "2026-11-14T20:18:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "d6d868c75968da6cf8448835490a016482f66f836907068805e4084fcc4b7061",
+    "hash": "612b25687426fc39f0c812e4ba52773cbf422a44352332390e38896990706827"
+  },
+  {
+    "index": 43,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "612b25687426fc39f0c812e4ba52773cbf422a44352332390e38896990706827",
+    "hash": "3f8038a045f97719dd681ac708a5e3b6a03c9016aac82c2943b996fa9d7b9c94"
+  },
+  {
+    "index": 44,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_MLP",
+      "best_balanced_acc": 0.4
+    },
+    "previous_hash": "3f8038a045f97719dd681ac708a5e3b6a03c9016aac82c2943b996fa9d7b9c94",
+    "hash": "f2cbb7eb57cf4a22554f13e761b946da97b6f48b78a42d1d01b3d238256255f8"
+  },
+  {
+    "index": 45,
+    "timestamp": "2026-11-14T20:46:25+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "Sth is cooking.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\Sth is cooking.ipynb",
+      "status": "CHANGED",
+      "sha256": "f895e496423a7e50581b268d0c42058a0b1241b664bcbe52e2f723d34dfab5e3",
+      "previous_sha256": "38e36e3ba366842b00c4c49d0e45e2396d33ccb7a224c013512f87625886cf0d",
+      "size_bytes": 608931,
+      "snapshot": "ledger_snapshots\\f895e496423a7e50_Sth is cooking.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "f2cbb7eb57cf4a22554f13e761b946da97b6f48b78a42d1d01b3d238256255f8",
+    "hash": "2cb333fddc640d493eeb0f3c01e2ea9e6136bf34d466f5ba85a336a0688a9926"
+  },
+  {
+    "index": 46,
+    "timestamp": "2026-11-14T22:45:22+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.2,
+      "l2": 0.0001,
+      "lr": 0.0003
+    },
+    "previous_hash": "2cb333fddc640d493eeb0f3c01e2ea9e6136bf34d466f5ba85a336a0688a9926",
+    "hash": "25a65ad58ec2da2dcadf97c3b51aee9bb7ce13024038e9529ee4f669b3cb1cde"
+  },
+  {
+    "index": 47,
+    "timestamp": "2026-11-14T23:09:59+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.401
+    },
+    "previous_hash": "25a65ad58ec2da2dcadf97c3b51aee9bb7ce13024038e9529ee4f669b3cb1cde",
+    "hash": "6069401afba511b96cae50279f868ceaaa90ebbac2b3562df6b4807222518f14"
+  },
+  {
+    "index": 48,
+    "timestamp": "2026-11-15T02:50:11+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "6069401afba511b96cae50279f868ceaaa90ebbac2b3562df6b4807222518f14",
+    "hash": "21808599481b248e496132d40837b37ecec0453f55ef573aa0d3dea687b62fab"
+  },
+  {
+    "index": 49,
+    "timestamp": "2026-11-15T03:36:37+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "21808599481b248e496132d40837b37ecec0453f55ef573aa0d3dea687b62fab",
+    "hash": "3a803c59b84f17c925a7c414d0c784c2f91e2e2b619786c868b3e0e9cb617e91"
+  },
+  {
+    "index": 50,
+    "timestamp": "2026-11-15T03:36:37+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "3a803c59b84f17c925a7c414d0c784c2f91e2e2b619786c868b3e0e9cb617e91",
+    "hash": "1257f19d9a4202ffd902a9c0e493fbc177eaf4a7c51bba2d36e4763b3bbadce3"
+  },
+  {
+    "index": 51,
+    "timestamp": "2026-11-15T03:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "1257f19d9a4202ffd902a9c0e493fbc177eaf4a7c51bba2d36e4763b3bbadce3",
+    "hash": "f45e3a37dfeb887fbc39a74374bea2f4f036c69116ccfaef1f9253b63ef74801"
+  },
+  {
+    "index": 52,
+    "timestamp": "2026-11-15T03:45:40+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "f45e3a37dfeb887fbc39a74374bea2f4f036c69116ccfaef1f9253b63ef74801",
+    "hash": "ecd4ff9aac8ad741758627955624e788f625d492af30542a643b813e210ad74f"
+  },
+  {
+    "index": 53,
+    "timestamp": "2026-11-15T20:14:35+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Fine-tuned configuration frozen on the 2022-2023 validation window",
+      "features": "all",
+      "lookback": 3,
+      "dropout": 0.2,
+      "l2": 0.0001,
+      "lr": 0.0003
+    },
+    "previous_hash": "ecd4ff9aac8ad741758627955624e788f625d492af30542a643b813e210ad74f",
+    "hash": "1ac80db033440e6c679dc311fd2481eeb9e86a3a7969ee95f4bd6dd9ce913271"
+  },
+  {
+    "index": 54,
+    "timestamp": "2026-11-15T20:28:42+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Walk-forward confirmation of the tuned model",
+      "balanced_acc": 0.401
+    },
+    "previous_hash": "1ac80db033440e6c679dc311fd2481eeb9e86a3a7969ee95f4bd6dd9ce913271",
+    "hash": "bf57c1bd3301498b81c6ba55663ff57a5813214fcc2a3e6953b8c42eae6ad95b"
+  },
+  {
+    "index": 55,
+    "timestamp": "2026-11-15T21:32:30+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "bf57c1bd3301498b81c6ba55663ff57a5813214fcc2a3e6953b8c42eae6ad95b",
+    "hash": "c21f515ee4aa5978b5bf4dcac787a750e7b3eecbfd3b4f98e60500aa7456c85b"
+  },
+  {
+    "index": 56,
+    "timestamp": "2026-11-15T22:10:00+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "c21f515ee4aa5978b5bf4dcac787a750e7b3eecbfd3b4f98e60500aa7456c85b",
+    "hash": "6383aa9abd6043f0cfab4f3fe7b6ce25f29c140498557ed5ed1e148d389bfd82"
+  },
+  {
+    "index": 57,
+    "timestamp": "2026-11-15T22:10:00+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "6383aa9abd6043f0cfab4f3fe7b6ce25f29c140498557ed5ed1e148d389bfd82",
+    "hash": "973161930ada39721f0ef2351c3bef605a9ea9ea04867c8ef420a3f12f46f8c4"
+  },
+  {
+    "index": 58,
+    "timestamp": "2026-11-15T22:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "973161930ada39721f0ef2351c3bef605a9ea9ea04867c8ef420a3f12f46f8c4",
+    "hash": "af880da4ba917da66fcc5345142c09c9498af7f2e8da55a22eaa51d699143843"
+  },
+  {
+    "index": 59,
+    "timestamp": "2026-11-15T22:18:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "af880da4ba917da66fcc5345142c09c9498af7f2e8da55a22eaa51d699143843",
+    "hash": "0b53cf575ae06aeac8c1ec2038c656f82198d333f426c56c83db9861559dea77"
+  },
+  {
+    "index": 60,
+    "timestamp": "2026-11-15T22:47:23+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Model comparison table produced",
+      "best": "Keras_GRU",
+      "best_balanced_acc": 0.405
+    },
+    "previous_hash": "0b53cf575ae06aeac8c1ec2038c656f82198d333f426c56c83db9861559dea77",
+    "hash": "458a9ca2b19f0aebe601dc0deee1675614a6e34a6f86a1c7b507c18b720d0bc6"
+  },
+  {
+    "index": 61,
+    "timestamp": "2026-11-15T22:47:23+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_improved_with_paper_engine.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_improved_with_paper_engine.ipynb",
+      "status": "NEW",
+      "sha256": "f22b56b4c4261cb04116e26a9781a2540178cb6df0cf9d33538039841af7fe07",
+      "previous_sha256": null,
+      "size_bytes": 644736,
+      "snapshot": "ledger_snapshots\\f22b56b4c4261cb0_QNT_improved_with_paper_engine.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "458a9ca2b19f0aebe601dc0deee1675614a6e34a6f86a1c7b507c18b720d0bc6",
+    "hash": "a7818981c365a5c3c334a8e51e2ed7b6ec3b6f0b9f07cbe0d2304afc684c7b8e"
+  },
+  {
+    "index": 62,
+    "timestamp": "2026-11-18T23:38:47+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "a7818981c365a5c3c334a8e51e2ed7b6ec3b6f0b9f07cbe0d2304afc684c7b8e",
+    "hash": "e5fb9f0a99c13c33e9f41573e435a5c7a4528830b3001541f8cab769c0ddfcf0"
+  },
+  {
+    "index": 63,
+    "timestamp": "2026-11-19T00:00:12+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "e5fb9f0a99c13c33e9f41573e435a5c7a4528830b3001541f8cab769c0ddfcf0",
+    "hash": "c50eb57a6c6f5f6f9e12ca423ec03868adb2825f99d5b84736a52c30eea3b3f2"
+  },
+  {
+    "index": 64,
+    "timestamp": "2026-11-19T00:06:13+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "c50eb57a6c6f5f6f9e12ca423ec03868adb2825f99d5b84736a52c30eea3b3f2",
+    "hash": "326acdd9bcec57e44c441f3eb99983502e38c2c75b6b6c59c06b48ce8cb6c043"
+  },
+  {
+    "index": 65,
+    "timestamp": "2026-11-19T04:50:04+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "326acdd9bcec57e44c441f3eb99983502e38c2c75b6b6c59c06b48ce8cb6c043",
+    "hash": "0931eaf3adc8ddc762976bdcfefaae4e12e5504dde315047ff3b71705a5e606e"
+  },
+  {
+    "index": 66,
+    "timestamp": "2026-11-19T05:05:54+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "0931eaf3adc8ddc762976bdcfefaae4e12e5504dde315047ff3b71705a5e606e",
+    "hash": "618e243434e4523ebc2939aa20728d377fe5f45a3872fb0337c9a4a72df5a4ad"
+  },
+  {
+    "index": 67,
+    "timestamp": "2026-11-19T05:22:28+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "618e243434e4523ebc2939aa20728d377fe5f45a3872fb0337c9a4a72df5a4ad",
+    "hash": "26fbbd0680b310d8c0c9914cc4be45b3f6918e3b70b49e1627dbb57dae7734d1"
+  },
+  {
+    "index": 68,
+    "timestamp": "2026-11-19T05:35:05+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "26fbbd0680b310d8c0c9914cc4be45b3f6918e3b70b49e1627dbb57dae7734d1",
+    "hash": "9339447a379d3fbd9cb47c776c2adc2435fcce1cdf19b1dcd6576446d9cf5666"
+  },
+  {
+    "index": 69,
+    "timestamp": "2026-11-19T14:38:11+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "QNT_improved_with_paper_engine.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_improved_with_paper_engine.ipynb",
+      "status": "CHANGED",
+      "sha256": "ec80286213dd1748e463db7b9438a1e28ba2af20805524ba1267083577851c05",
+      "previous_sha256": "f22b56b4c4261cb04116e26a9781a2540178cb6df0cf9d33538039841af7fe07",
+      "size_bytes": 2034451,
+      "snapshot": "ledger_snapshots\\ec80286213dd1748_QNT_improved_with_paper_engine.ipynb",
+      "note": "Notebook after tiers 0-2"
+    },
+    "previous_hash": "9339447a379d3fbd9cb47c776c2adc2435fcce1cdf19b1dcd6576446d9cf5666",
+    "hash": "74555ab51e3ca4851dfbf2d2900a4e5b309d4c66029151b8efc1cc1b66f324b7"
+  },
+  {
+    "index": 70,
+    "timestamp": "2026-11-20T17:59:07+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Removed LLM provider section; agents stay rule-based"
+    },
+    "previous_hash": "74555ab51e3ca4851dfbf2d2900a4e5b309d4c66029151b8efc1cc1b66f324b7",
+    "hash": "cf29e6b38bed84a7cf54acc247c03714ead046531f6aa6c977c422bd5dc0803c"
+  },
+  {
+    "index": 71,
+    "timestamp": "2026-11-20T18:18:57+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 1 classic ML walk-forward done",
+      "models": [
+        "LogReg",
+        "RandomForest",
+        "GradBoost",
+        "SVM",
+        "SK_MLP"
+      ]
+    },
+    "previous_hash": "cf29e6b38bed84a7cf54acc247c03714ead046531f6aa6c977c422bd5dc0803c",
+    "hash": "f20c26950a3a1b3395166f124322849fa40579ddf67533405f32dc8ab9195ad0"
+  },
+  {
+    "index": 72,
+    "timestamp": "2026-11-20T18:18:57+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 0 baselines done",
+      "baselines": [
+        "AlwaysHOLD",
+        "MajorityClass",
+        "YesterdayDir",
+        "RSI_rule",
+        "SMA_trend"
+      ]
+    },
+    "previous_hash": "f20c26950a3a1b3395166f124322849fa40579ddf67533405f32dc8ab9195ad0",
+    "hash": "db99d37f699b8bab4b05a25a8dd87e4a0ba3b78491639e07b79a4771f5f2b05d"
+  },
+  {
+    "index": 73,
+    "timestamp": "2026-11-20T19:07:14+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "db99d37f699b8bab4b05a25a8dd87e4a0ba3b78491639e07b79a4771f5f2b05d",
+    "hash": "1356f6ef05113bbab5c796501f98ec99dcc6de6c2f3732a7caa0203dfd027d13"
+  },
+  {
+    "index": 74,
+    "timestamp": "2026-11-20T19:22:42+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "1356f6ef05113bbab5c796501f98ec99dcc6de6c2f3732a7caa0203dfd027d13",
+    "hash": "7f86d8bf0ffc005e2e326cf5406a070ed99bba8e0f67400accb65b8e6312924f"
+  },
+  {
+    "index": 75,
+    "timestamp": "2026-11-20T19:40:33+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "7f86d8bf0ffc005e2e326cf5406a070ed99bba8e0f67400accb65b8e6312924f",
+    "hash": "50ed4711416cb8fa0e5cae80d238dcdde97d1ab5e116fe4852b20304e48009a2"
+  },
+  {
+    "index": 76,
+    "timestamp": "2026-11-20T19:54:29+00:00",
+    "event_type": "STEP",
+    "data": {
+      "text": "Tier 2 deep learning walk-forward done",
+      "models": [
+        "MLP",
+        "GRU",
+        "LSTM",
+        "CNN"
+      ]
+    },
+    "previous_hash": "50ed4711416cb8fa0e5cae80d238dcdde97d1ab5e116fe4852b20304e48009a2",
+    "hash": "e9ad6763458257990993ff4ea3ed2571bda1055529bba7dae3d5f5631544d24f"
+  },
+  {
+    "index": 77,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_1D.csv",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\data\\COST_1D.csv",
+      "status": "NEW",
+      "sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "previous_sha256": null,
+      "size_bytes": 944968,
+      "snapshot": "ledger_snapshots\\83493619230f6571_COST_1D.csv",
+      "note": "COST project"
+    },
+    "previous_hash": "e9ad6763458257990993ff4ea3ed2571bda1055529bba7dae3d5f5631544d24f",
+    "hash": "7b2b6bffced8046f599ace417d7f83d961141e6ce1376b090aeb8147dc08f475"
+  },
+  {
+    "index": 78,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "SPX_1D.csv",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\data\\SPX_1D.csv",
+      "status": "NEW",
+      "sha256": "320eef66112a08e68ad9af18e362af21b139858d3d924bcf11369afb5d025376",
+      "previous_sha256": null,
+      "size_bytes": 945812,
+      "snapshot": "ledger_snapshots\\320eef66112a08e6_SPX_1D.csv",
+      "note": "COST project"
+    },
+    "previous_hash": "7b2b6bffced8046f599ace417d7f83d961141e6ce1376b090aeb8147dc08f475",
+    "hash": "961a22e607bf8ca76577b5d03b910591089635528ee417110f53c4a526a8aa87"
+  },
+  {
+    "index": 79,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "data_report.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\data\\data_report.json",
+      "status": "NEW",
+      "sha256": "3f436a95072d870cc98a1acc716590ed6d36c6da17d28fb72a80d10920ceb2e4",
+      "previous_sha256": null,
+      "size_bytes": 1038,
+      "snapshot": "ledger_snapshots\\3f436a95072d870c_data_report.json",
+      "note": "COST project"
+    },
+    "previous_hash": "961a22e607bf8ca76577b5d03b910591089635528ee417110f53c4a526a8aa87",
+    "hash": "1669d90b66fde4662f84359320ac2c47eec0cae6732054b2c081617afb965aff"
+  },
+  {
+    "index": 80,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "fetch_cost_data.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\fetch_cost_data.py",
+      "status": "NEW",
+      "sha256": "650efdbe9e8c4bf712b714e281c02a4f2f78c6e4f0c50ad36e6926048db4749b",
+      "previous_sha256": null,
+      "size_bytes": 3783,
+      "snapshot": "ledger_snapshots\\650efdbe9e8c4bf7_fetch_cost_data.py",
+      "note": "COST project"
+    },
+    "previous_hash": "1669d90b66fde4662f84359320ac2c47eec0cae6732054b2c081617afb965aff",
+    "hash": "ca2856c94a4f81258e4baf12aea10e335c5498164dd139b1606b9d60a14df22b"
+  },
+  {
+    "index": 81,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_pipeline.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_pipeline.py",
+      "status": "NEW",
+      "sha256": "922e56a8284023a527783540a3f3daa0df4246bd3e702982c7e710e927124d1d",
+      "previous_sha256": null,
+      "size_bytes": 22439,
+      "snapshot": "ledger_snapshots\\922e56a8284023a5_cost_pipeline.py",
+      "note": "COST project"
+    },
+    "previous_hash": "ca2856c94a4f81258e4baf12aea10e335c5498164dd139b1606b9d60a14df22b",
+    "hash": "d611469de8e6ab3cad00879a7ef567a4564493b5bf609264d924cfaaa30b8df6"
+  },
+  {
+    "index": 82,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_v2.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_v2.py",
+      "status": "NEW",
+      "sha256": "051017217ef46c1d7218f6b85764ba7ff47de7c4df93dfb06e2eb972c9dd9b7f",
+      "previous_sha256": null,
+      "size_bytes": 6482,
+      "snapshot": "ledger_snapshots\\051017217ef46c1d_cost_v2.py",
+      "note": "COST project"
+    },
+    "previous_hash": "d611469de8e6ab3cad00879a7ef567a4564493b5bf609264d924cfaaa30b8df6",
+    "hash": "595f296b672f91b439b98d11ab92de3030c22d11866d5c9a9113ae84f32aa936"
+  },
+  {
+    "index": 83,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "config_A.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\config_A.json",
+      "status": "NEW",
+      "sha256": "2d9bb0af8790c086ea9d68666605b26e829c1f96094237afc47f9c6aa27eb1ba",
+      "previous_sha256": null,
+      "size_bytes": 545,
+      "snapshot": "ledger_snapshots\\2d9bb0af8790c086_config_A.json",
+      "note": "COST project"
+    },
+    "previous_hash": "595f296b672f91b439b98d11ab92de3030c22d11866d5c9a9113ae84f32aa936",
+    "hash": "04833e546bf6c6b4e01e65b35b9dbcd31ef233a89db1154aaa9d7d1da1b44fe5"
+  },
+  {
+    "index": 84,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "config_B.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\config_B.json",
+      "status": "NEW",
+      "sha256": "3274fde25483bff330223da43d4c553e62dd39315d5bf5cf4c0c608586e1e4ca",
+      "previous_sha256": null,
+      "size_bytes": 536,
+      "snapshot": "ledger_snapshots\\3274fde25483bff3_config_B.json",
+      "note": "COST project"
+    },
+    "previous_hash": "04833e546bf6c6b4e01e65b35b9dbcd31ef233a89db1154aaa9d7d1da1b44fe5",
+    "hash": "8ab9c4cc1270a51c18c6d799276faac2c34472cb94a071b3cf83ca258caed83a"
+  },
+  {
+    "index": 85,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "config_v2.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\config_v2.json",
+      "status": "NEW",
+      "sha256": "36bed088a8a16e70b4da7194b68a78db6de5ae2d4f6f9b1172495faa837f1567",
+      "previous_sha256": null,
+      "size_bytes": 955,
+      "snapshot": "ledger_snapshots\\36bed088a8a16e70_config_v2.json",
+      "note": "COST project"
+    },
+    "previous_hash": "8ab9c4cc1270a51c18c6d799276faac2c34472cb94a071b3cf83ca258caed83a",
+    "hash": "43c3f5a511d70afbace3f88584e78cc94fb8cbe302192c58f8d174704577bcd0"
+  },
+  {
+    "index": 86,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "HOLDOUT_LOCK.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\HOLDOUT_LOCK.json",
+      "status": "NEW",
+      "sha256": "68338cc9d92a9ed600de61de5fea7ca08d9a4d2efed39a8816f053a9b7995003",
+      "previous_sha256": null,
+      "size_bytes": 1280,
+      "snapshot": "ledger_snapshots\\68338cc9d92a9ed6_HOLDOUT_LOCK.json",
+      "note": "COST project"
+    },
+    "previous_hash": "43c3f5a511d70afbace3f88584e78cc94fb8cbe302192c58f8d174704577bcd0",
+    "hash": "80e2b103ea9fa2f9fa84eeea7d44a3bf5dbfd35b3a229cc65df3dfee1d1039b8"
+  },
+  {
+    "index": 87,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "summary_confirm.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\summary_confirm.json",
+      "status": "NEW",
+      "sha256": "2cd0095a96b44f2f26fa27fbbd44f590310018c8beb6082b3f6f74a711f6ec97",
+      "previous_sha256": null,
+      "size_bytes": 10354,
+      "snapshot": "ledger_snapshots\\2cd0095a96b44f2f_summary_confirm.json",
+      "note": "COST project"
+    },
+    "previous_hash": "80e2b103ea9fa2f9fa84eeea7d44a3bf5dbfd35b3a229cc65df3dfee1d1039b8",
+    "hash": "5885983217978c775ebc9d96baa16aa0d997143a1a7e16988e762a4af24f07f5"
+  },
+  {
+    "index": 88,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "summary_holdout.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\summary_holdout.json",
+      "status": "NEW",
+      "sha256": "bfb12d111ea98f66cba1d50a8ad158f2f0a7f3f29d5e457e7cbb16ce2d4a56cc",
+      "previous_sha256": null,
+      "size_bytes": 10869,
+      "snapshot": "ledger_snapshots\\bfb12d111ea98f66_summary_holdout.json",
+      "note": "COST project"
+    },
+    "previous_hash": "5885983217978c775ebc9d96baa16aa0d997143a1a7e16988e762a4af24f07f5",
+    "hash": "89b768d0fe53b516ce5188e16743f06737b4f75f71dc1932fbc7946eac91158d"
+  },
+  {
+    "index": 89,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "summary_holdout_v2.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\summary_holdout_v2.json",
+      "status": "NEW",
+      "sha256": "9cc8273a56dcf964c2d9ed836edc7cf2f3c8ca0f288731c0749da9fa9c91b900",
+      "previous_sha256": null,
+      "size_bytes": 3349,
+      "snapshot": "ledger_snapshots\\9cc8273a56dcf964_summary_holdout_v2.json",
+      "note": "COST project"
+    },
+    "previous_hash": "89b768d0fe53b516ce5188e16743f06737b4f75f71dc1932fbc7946eac91158d",
+    "hash": "5309199bebd473382ffc74c7e6d9f2c0d790b0c692174f1c43ffe1a72ba9d926"
+  },
+  {
+    "index": 90,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "NEW",
+      "sha256": "df7dfd11a50735a9175caee8a64e7b209a8746f1bfe177c26b72cc8488268619",
+      "previous_sha256": null,
+      "size_bytes": 20229,
+      "snapshot": "ledger_snapshots\\df7dfd11a50735a9_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "5309199bebd473382ffc74c7e6d9f2c0d790b0c692174f1c43ffe1a72ba9d926",
+    "hash": "5c2a87c35ffb73fcaa4bde9d14ec74e05ea6cb1a7317c251518a231fac09daa3"
+  },
+  {
+    "index": 91,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "NEW",
+      "sha256": "5599cb23fed6713c4646afb3c616502b751ebbb309ae6f4de797733444aa7740",
+      "previous_sha256": null,
+      "size_bytes": 42192,
+      "snapshot": "ledger_snapshots\\5599cb23fed6713c_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "5c2a87c35ffb73fcaa4bde9d14ec74e05ea6cb1a7317c251518a231fac09daa3",
+    "hash": "63a1e771841f5f5d460ab6dfd1917d7c96cb8f0d3a10d45dd91ef6ce7e89613c"
+  },
+  {
+    "index": 92,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_asset_switch",
+      "text": "Asset changed from QNT/USD to Costco (COST), approved by the professor"
+    },
+    "previous_hash": "63a1e771841f5f5d460ab6dfd1917d7c96cb8f0d3a10d45dd91ef6ce7e89613c",
+    "hash": "08e14ad5f19e0483c08f84b9a3ebefb42ce42cb7b2099df599f753b4a67de0c7"
+  },
+  {
+    "index": 93,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_protocol",
+      "text": "COST protocol pre-registered (AUDIT_NOTES 6a/6d) before any result",
+      "windows": "train<2012, val 2012-15, confirm 2016-20, holdout 2021-"
+    },
+    "previous_hash": "08e14ad5f19e0483c08f84b9a3ebefb42ce42cb7b2099df599f753b4a67de0c7",
+    "hash": "1acd850c798260e5a6e639867b14ae1b3114e633635374ab67b624485a96cb3f"
+  },
+  {
+    "index": 94,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_selection",
+      "text": "COST configs frozen on validation 2012-2015",
+      "trackA": {
+        "lookback": 20,
+        "dropout": 0.5,
+        "l2": 0.01,
+        "lr": 0.0003,
+        "val_balanced_acc": 0.3518409788305214
+      },
+      "trackB": {
+        "H": 1,
+        "model": "HGB",
+        "param": 2,
+        "val_balanced_acc": 0.5429344797388742
+      },
+      "v2_selected": "Buy&Hold"
+    },
+    "previous_hash": "1acd850c798260e5a6e639867b14ae1b3114e633635374ab67b624485a96cb3f",
+    "hash": "ca3c3ee788e3d02f8ddca6cbeda762c472f0672c69aa8ae0a340a1e450e836e0"
+  },
+  {
+    "index": 95,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_confirmation",
+      "text": "COST confirmation 2016-2020 done (report only)",
+      "A_FULL_return_%": 10.64,
+      "B_return_%": 12.97,
+      "BuyHold_return_%": 166.48
+    },
+    "previous_hash": "ca3c3ee788e3d02f8ddca6cbeda762c472f0672c69aa8ae0a340a1e450e836e0",
+    "hash": "5794d106a81336363fae505e1490ebd97d9fffd0b02bed7c49475c613e3cfe45"
+  },
+  {
+    "index": 96,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_holdout",
+      "text": "COST holdout 2021-2026-11-20 run ONCE (locked)",
+      "A_FULL": {
+        "final_usd": 1823161.767,
+        "return_%": 82.316,
+        "cagr_%": 10.762,
+        "max_dd_%": -12.356,
+        "sharpe_ann252": 1.068
+      },
+      "B": {
+        "final_usd": 797950.712,
+        "return_%": -20.205,
+        "cagr_%": -3.769,
+        "max_dd_%": -39.542,
+        "sharpe_ann252": -0.128
+      },
+      "BuyHold": {
+        "final_usd": 3088113.732,
+        "return_%": 208.811,
+        "cagr_%": 21.156,
+        "max_dd_%": -31.402,
+        "sharpe_ann252": 0.977
+      }
+    },
+    "previous_hash": "5794d106a81336363fae505e1490ebd97d9fffd0b02bed7c49475c613e3cfe45",
+    "hash": "a64aaacabed29f4a74bea62c6286bb12557b8b0e514558c94064dd82dc3d6d03"
+  },
+  {
+    "index": 97,
+    "timestamp": "2026-11-21T17:37:38+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_blockchain_sync",
+      "text": "COST Track-A decisions written to the original blockchain_ledger.json",
+      "blocks_total": 2786,
+      "cost_blocks": 2737
+    },
+    "previous_hash": "a64aaacabed29f4a74bea62c6286bb12557b8b0e514558c94064dd82dc3d6d03",
+    "hash": "7ae6ddb48996440da373e68210880cfde50da469784d0e9e859b9b545e07f676"
+  },
+  {
+    "index": 98,
+    "timestamp": "2026-11-21T17:38:17+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "b58ab73ca6f1dfb8822d06e01d0b11fac3aa60e60f263246075e2e7dc10fb463",
+      "previous_sha256": "df7dfd11a50735a9175caee8a64e7b209a8746f1bfe177c26b72cc8488268619",
+      "size_bytes": 169523,
+      "snapshot": "ledger_snapshots\\b58ab73ca6f1dfb8_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "7ae6ddb48996440da373e68210880cfde50da469784d0e9e859b9b545e07f676",
+    "hash": "2aeca8c1573dc7f273d3713a28172c3af6c39ddb78f303102e2249dc9077ee32"
+  },
+  {
+    "index": 99,
+    "timestamp": "2026-11-21T17:39:43+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "blockchain_ledger.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\blockchain_ledger.json",
+      "status": "NEW",
+      "sha256": "2683eaa6409022160d646d902553d9e9522cb26b3e446200529567c2ae5c3157",
+      "previous_sha256": null,
+      "size_bytes": 2524850,
+      "snapshot": "ledger_snapshots\\2683eaa640902216_blockchain_ledger.json",
+      "note": "blockchain BEFORE cleanup: 49 QNT + 1259 COST confirmation + 1478 COST holdout blocks (snapshot kept)"
+    },
+    "previous_hash": "2aeca8c1573dc7f273d3713a28172c3af6c39ddb78f303102e2249dc9077ee32",
+    "hash": "e317f2aad39da0851fa0534998782b3cb064d3209743baf4cd4e2a6f486d027d"
+  },
+  {
+    "index": 100,
+    "timestamp": "2026-11-21T17:39:44+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_blockchain_test_only",
+      "text": "blockchain_ledger.json limited to TEST decisions only, at the user's request: removed 1259 COST confirmation (2016-2020) backtest blocks; kept the 49 original QNT blocks unchanged and the 1478 COST holdout-test decisions (re-chained)",
+      "blocks_before": 2786,
+      "blocks_after": 1527,
+      "removed_phase": "confirmation_backtest_2016_2020"
+    },
+    "previous_hash": "e317f2aad39da0851fa0534998782b3cb064d3209743baf4cd4e2a6f486d027d",
+    "hash": "def9c03aaef41b1fa9c17369f44afec84fa5cdafcecbea67eb70f90ff0a8785f"
+  },
+  {
+    "index": 101,
+    "timestamp": "2026-11-21T17:39:44+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "blockchain_ledger.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\blockchain_ledger.json",
+      "status": "CHANGED",
+      "sha256": "506bfbf927af0441c63727cfca9df4158d42ceb530668b59bf6a2272508730a1",
+      "previous_sha256": "2683eaa6409022160d646d902553d9e9522cb26b3e446200529567c2ae5c3157",
+      "size_bytes": 1374343,
+      "snapshot": "ledger_snapshots\\506bfbf927af0441_blockchain_ledger.json",
+      "note": "blockchain AFTER cleanup: 49 QNT + 1478 COST holdout-test decisions"
+    },
+    "previous_hash": "def9c03aaef41b1fa9c17369f44afec84fa5cdafcecbea67eb70f90ff0a8785f",
+    "hash": "d39e6fb736a813526f8d18d04b868fca8f5eaaf4de8c1bbaf517452621107d42"
+  },
+  {
+    "index": 102,
+    "timestamp": "2026-11-21T17:40:37+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "00bc856fdd73240c1bbb6ef3b71a9674c959f9f46da11c16d8a5c1fa431b0a10",
+      "previous_sha256": "b58ab73ca6f1dfb8822d06e01d0b11fac3aa60e60f263246075e2e7dc10fb463",
+      "size_bytes": 20229,
+      "snapshot": "ledger_snapshots\\00bc856fdd73240c_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "d39e6fb736a813526f8d18d04b868fca8f5eaaf4de8c1bbaf517452621107d42",
+    "hash": "ace8eccf0858339f978211f003108c7fa693d9f89f7c0fa78c286f7f02a68273"
+  },
+  {
+    "index": 103,
+    "timestamp": "2026-11-21T17:40:37+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "e348f61882f4933b5f52e58c9291a32892c8e862b6bd613ffbf13b5e90ef7dd7",
+      "previous_sha256": "5599cb23fed6713c4646afb3c616502b751ebbb309ae6f4de797733444aa7740",
+      "size_bytes": 43730,
+      "snapshot": "ledger_snapshots\\e348f61882f4933b_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "ace8eccf0858339f978211f003108c7fa693d9f89f7c0fa78c286f7f02a68273",
+    "hash": "44fe350a535b8d9b607f1abd3628ef4ba3ced6d126be63204185588cc94aacc5"
+  },
+  {
+    "index": 104,
+    "timestamp": "2026-11-21T17:41:09+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_blockchain_fix_readded",
+      "text": "Notebook re-run before its fix re-appended 1259 COST confirmation blocks; truncated them (tail only, earlier hashes unchanged). blockchain_ledger.json = 49 QNT + 1478 COST test decisions",
+      "blocks_before": 2786,
+      "blocks_after": 1527
+    },
+    "previous_hash": "44fe350a535b8d9b607f1abd3628ef4ba3ced6d126be63204185588cc94aacc5",
+    "hash": "7fd59011e9dbd2864cc43f8a49f3778fbb756e3100eacfbc2922c1a610355344"
+  },
+  {
+    "index": 105,
+    "timestamp": "2026-11-21T17:41:36+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "f2d7f3f71f4ee88343d614b60c69826bb68b8cd13237d665c2cf9395b1107460",
+      "previous_sha256": "00bc856fdd73240c1bbb6ef3b71a9674c959f9f46da11c16d8a5c1fa431b0a10",
+      "size_bytes": 20688,
+      "snapshot": "ledger_snapshots\\f2d7f3f71f4ee883_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "7fd59011e9dbd2864cc43f8a49f3778fbb756e3100eacfbc2922c1a610355344",
+    "hash": "ad47222a6be9f42a3ac69902d5ca63e2d078f597b372fa99e27fb7e5e263cbbb"
+  },
+  {
+    "index": 106,
+    "timestamp": "2026-11-21T17:42:47+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_blockchain_cost_only",
+      "text": "User decision: blockchain_ledger.json restarted as a COST-only chain holding the 1478 holdout-test decisions. The 49 old QNT decision blocks are archived unchanged in AUDIT_BACKUP_20261121/blockchain_ledger.json and in ledger_snapshots/",
+      "qnt_archive_sha256": "0a810520b1f29e7a5fd9d8a47339d8c4dfd6d6f5df79c58e4757b21b84f7ce47",
+      "blocks_before": 1527,
+      "blocks_after": 1478
+    },
+    "previous_hash": "ad47222a6be9f42a3ac69902d5ca63e2d078f597b372fa99e27fb7e5e263cbbb",
+    "hash": "54ed58706a0a664b1c4e3176c7e405685c2aa3941a37e735789bccc5fb61790f"
+  },
+  {
+    "index": 107,
+    "timestamp": "2026-11-21T17:42:47+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "blockchain_ledger.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\blockchain_ledger.json",
+      "status": "CHANGED",
+      "sha256": "7bb97add622f5205b85ee1c65bd4ad57b910c8a8d8c7de48693ea53fdbb3359a",
+      "previous_sha256": "506bfbf927af0441c63727cfca9df4158d42ceb530668b59bf6a2272508730a1",
+      "size_bytes": 1343570,
+      "snapshot": "ledger_snapshots\\7bb97add622f5205_blockchain_ledger.json",
+      "note": "blockchain AFTER restart: COST test decisions only"
+    },
+    "previous_hash": "54ed58706a0a664b1c4e3176c7e405685c2aa3941a37e735789bccc5fb61790f",
+    "hash": "5c7c32f9d477483b60ee12880b2625d7e4918a57ddd8daeb48832752771555d8"
+  },
+  {
+    "index": 108,
+    "timestamp": "2026-11-21T17:43:35+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "49e7f8a7d0205f4f27d4e12cd67667e50c8777607ee6946547ea8ca2c276653f",
+      "previous_sha256": "f2d7f3f71f4ee88343d614b60c69826bb68b8cd13237d665c2cf9395b1107460",
+      "size_bytes": 20797,
+      "snapshot": "ledger_snapshots\\49e7f8a7d0205f4f_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "5c7c32f9d477483b60ee12880b2625d7e4918a57ddd8daeb48832752771555d8",
+    "hash": "012a60407093280c8c73573ff5715c44e37dde62426b29133cb282dbb89040a4"
+  },
+  {
+    "index": 109,
+    "timestamp": "2026-11-21T18:08:50+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "6586a61e8fca76383ef214df96afdda1b502a86ad76b46c206165754136487bb",
+      "previous_sha256": "49e7f8a7d0205f4f27d4e12cd67667e50c8777607ee6946547ea8ca2c276653f",
+      "size_bytes": 142338,
+      "snapshot": "ledger_snapshots\\6586a61e8fca7638_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "012a60407093280c8c73573ff5715c44e37dde62426b29133cb282dbb89040a4",
+    "hash": "bc0903809ef9262b2e5ca015a8fefb707273331ff2183c1ca78440a56a0e61a4"
+  },
+  {
+    "index": 110,
+    "timestamp": "2026-11-21T18:08:50+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "a4dec6318b51556c2ca9238b2c83b50598dcac40aeeda13229509c7f40d28c63",
+      "previous_sha256": "e348f61882f4933b5f52e58c9291a32892c8e862b6bd613ffbf13b5e90ef7dd7",
+      "size_bytes": 44768,
+      "snapshot": "ledger_snapshots\\a4dec6318b51556c_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "bc0903809ef9262b2e5ca015a8fefb707273331ff2183c1ca78440a56a0e61a4",
+    "hash": "9cf29c44eb766a05577e8cc4c322ea13dd3ce402215bc5453bcfcffcd32a1c02"
+  },
+  {
+    "index": 111,
+    "timestamp": "2026-11-21T18:08:50+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_notebook_v2",
+      "text": "COST final-project notebook rewritten: full documented pipeline with live reproduction checks",
+      "cells": "see notebook"
+    },
+    "previous_hash": "9cf29c44eb766a05577e8cc4c322ea13dd3ce402215bc5453bcfcffcd32a1c02",
+    "hash": "8d244a44b41b8b8215ce7baa4f63935ed43db63f735d97df1349da05003e4b5c"
+  },
+  {
+    "index": 112,
+    "timestamp": "2026-11-21T18:34:01+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "b86365b2b687515cc564a0f4cebe324c2cbc0ae600451516d5974ffa9b3c01fa",
+      "previous_sha256": "6586a61e8fca76383ef214df96afdda1b502a86ad76b46c206165754136487bb",
+      "size_bytes": 143363,
+      "snapshot": "ledger_snapshots\\b86365b2b687515c_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "8d244a44b41b8b8215ce7baa4f63935ed43db63f735d97df1349da05003e4b5c",
+    "hash": "fcf35726dd574b3a1bb9451f25fe56da14f5fc1568a11fc7dbf4faecadc5a78d"
+  },
+  {
+    "index": 113,
+    "timestamp": "2026-11-21T18:58:18+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "2e17124c84c7ca057b8d2429c27f2ca8d4756782341d4455cc4bb59fb1856a5d",
+      "previous_sha256": "b86365b2b687515cc564a0f4cebe324c2cbc0ae600451516d5974ffa9b3c01fa",
+      "size_bytes": 143449,
+      "snapshot": "ledger_snapshots\\2e17124c84c7ca05_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "fcf35726dd574b3a1bb9451f25fe56da14f5fc1568a11fc7dbf4faecadc5a78d",
+    "hash": "85552f11718e4cb8c515ed1e3b244689fe1a0ad6219d375405472db04d5d724b"
+  },
+  {
+    "index": 114,
+    "timestamp": "2026-11-21T18:58:18+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "797d0529fa7071959c14ab3a3179a807ded41a5432ac7b2285708ef1eab2cbd5",
+      "previous_sha256": "a4dec6318b51556c2ca9238b2c83b50598dcac40aeeda13229509c7f40d28c63",
+      "size_bytes": 46611,
+      "snapshot": "ledger_snapshots\\797d0529fa707195_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "85552f11718e4cb8c515ed1e3b244689fe1a0ad6219d375405472db04d5d724b",
+    "hash": "d26db3e8efdb5c9ed669faace3883732f8469f178bf14f5a6155b7622bb5c80e"
+  },
+  {
+    "index": 115,
+    "timestamp": "2026-11-21T20:11:00+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_dashboard",
+      "text": "dashboard.py switched from QNT to COST (read-only Streamlit dashboard); QNT original archived in AUDIT_BACKUP_20261121/dashboard_QNT_original.py"
+    },
+    "previous_hash": "d26db3e8efdb5c9ed669faace3883732f8469f178bf14f5a6155b7622bb5c80e",
+    "hash": "fb1cceec1463fc20221e2ff82a69a61241e1c122e1728b9a3fd240a017486e3f"
+  },
+  {
+    "index": 116,
+    "timestamp": "2026-11-21T20:11:00+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "NEW",
+      "sha256": "36d9925b4ae1475672841fcc25a0cc46cafe3b580ced714915286fc09297af91",
+      "previous_sha256": null,
+      "size_bytes": 34274,
+      "snapshot": "ledger_snapshots\\36d9925b4ae14756_dashboard.py",
+      "note": "COST dashboard"
+    },
+    "previous_hash": "fb1cceec1463fc20221e2ff82a69a61241e1c122e1728b9a3fd240a017486e3f",
+    "hash": "bfb2118f71ea0bfb27d196eee558ea5578178e84be977a047af10a27ba14d19d"
+  },
+  {
+    "index": 117,
+    "timestamp": "2026-11-21T20:11:00+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "743a83eb220985ee7c7736d449ccc7b465f67cd97b7fdd6e511af5bee1fb6c35",
+      "previous_sha256": "797d0529fa7071959c14ab3a3179a807ded41a5432ac7b2285708ef1eab2cbd5",
+      "size_bytes": 47527,
+      "snapshot": "ledger_snapshots\\743a83eb220985ee_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "bfb2118f71ea0bfb27d196eee558ea5578178e84be977a047af10a27ba14d19d",
+    "hash": "f87caf571496a71fa422e90af4833b3c6b40acaf38a4ec4c6884f60ea3b98067"
+  },
+  {
+    "index": 118,
+    "timestamp": "2026-11-21T20:15:03+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "eee9e41ffc6965c765efb14e5f0ffd875dfd753bb6127e97677374816b919bfd",
+      "previous_sha256": "2e17124c84c7ca057b8d2429c27f2ca8d4756782341d4455cc4bb59fb1856a5d",
+      "size_bytes": 145065,
+      "snapshot": "ledger_snapshots\\eee9e41ffc6965c7_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "f87caf571496a71fa422e90af4833b3c6b40acaf38a4ec4c6884f60ea3b98067",
+    "hash": "871ec67c9f8d2100f08c8ee1e7551a4f1cecd80c69744b282d174ccb45b3e837"
+  },
+  {
+    "index": 119,
+    "timestamp": "2026-11-21T20:24:35+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_blockchain_review_window",
+      "text": "blockchain_ledger.json restricted to review window 2026-10-01..2026-11-30 at user request: 36 decisions (2026-10-01..2026-11-19), re-indexed and re-hashed; full 1478-block chain archived in AUDIT_BACKUP_20261121/blockchain_ledger_COST_full_test_2021_2026.json"
+    },
+    "previous_hash": "871ec67c9f8d2100f08c8ee1e7551a4f1cecd80c69744b282d174ccb45b3e837",
+    "hash": "f502a67fc691f7c12390d9accc03a1d8212a355a02e254bd8551eb4eb47aae81"
+  },
+  {
+    "index": 120,
+    "timestamp": "2026-11-21T20:24:35+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "blockchain_ledger.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\blockchain_ledger.json",
+      "status": "CHANGED",
+      "sha256": "4e1faea2503f4a8f745c704500180094be217961ce4f21b897f9b1216ccd3292",
+      "previous_sha256": "7bb97add622f5205b85ee1c65bd4ad57b910c8a8d8c7de48693ea53fdbb3359a",
+      "size_bytes": 32668,
+      "snapshot": "ledger_snapshots\\4e1faea2503f4a8f_blockchain_ledger.json",
+      "note": "COST project"
+    },
+    "previous_hash": "f502a67fc691f7c12390d9accc03a1d8212a355a02e254bd8551eb4eb47aae81",
+    "hash": "ee3c50b23872e68aaad746709abaf286bd8a43f8cc45478232a05a4fd9c5baa3"
+  },
+  {
+    "index": 121,
+    "timestamp": "2026-11-21T20:24:35+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "0fa7dd09f54223d398f321081d4c7ecf2e06b38c0fc16e2118d0d04fc1be6a02",
+      "previous_sha256": "36d9925b4ae1475672841fcc25a0cc46cafe3b580ced714915286fc09297af91",
+      "size_bytes": 35176,
+      "snapshot": "ledger_snapshots\\0fa7dd09f54223d3_dashboard.py",
+      "note": "COST project"
+    },
+    "previous_hash": "ee3c50b23872e68aaad746709abaf286bd8a43f8cc45478232a05a4fd9c5baa3",
+    "hash": "0675ccfb8c8bc53f8bb1d09de00870af6ec7ee8d6b56ccd0c9c99c533c3c026b"
+  },
+  {
+    "index": 122,
+    "timestamp": "2026-11-21T20:24:35+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "e06e4fd5b45ee99edb641868808bd5f4268255c7e6ac19826b168309c3c0a4d2",
+      "previous_sha256": "743a83eb220985ee7c7736d449ccc7b465f67cd97b7fdd6e511af5bee1fb6c35",
+      "size_bytes": 48599,
+      "snapshot": "ledger_snapshots\\e06e4fd5b45ee99e_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "0675ccfb8c8bc53f8bb1d09de00870af6ec7ee8d6b56ccd0c9c99c533c3c026b",
+    "hash": "b46a67efbe9a432c5113221e5c60f59d1157b9201cd05da69f67fb7bcc8f313f"
+  },
+  {
+    "index": 123,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_review_test_octnov",
+      "text": "Review test USD 1M cash 2026-10-01..2026-11-30: one refit at 2026-10-01 with frozen configs (cost_octnov.py run, OCTNOV_LOCK.json). Track A 1,000,000 (never bought), Track B 1,147,378, Buy&Hold 1,196,428."
+    },
+    "previous_hash": "b46a67efbe9a432c5113221e5c60f59d1157b9201cd05da69f67fb7bcc8f313f",
+    "hash": "b3f67de47d99da3b71131642dda006142911e87dc84c28be363e930a21818ad5"
+  },
+  {
+    "index": 124,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_review_headline_v2",
+      "text": "User chose headline = pre-registered v2 selection (Buy&Hold). blockchain_ledger.json rebuilt: 36 v2 decisions (BUY 2026-10-01 then HOLD), 1,000,000 -> 1,196,427.69; previous versions archived in AUDIT_BACKUP_20261121/."
+    },
+    "previous_hash": "b3f67de47d99da3b71131642dda006142911e87dc84c28be363e930a21818ad5",
+    "hash": "281c52479df6f1d3ce698bdcc038283ee9e07db6f540e0addc979bbccd3f08ca"
+  },
+  {
+    "index": 125,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_octnov.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_octnov.py",
+      "status": "NEW",
+      "sha256": "38c0c6f6081b1f3e6436046a64518c7d872ec3001d92c0600ec3d8ccd3ec63d0",
+      "previous_sha256": null,
+      "size_bytes": 10092,
+      "snapshot": "ledger_snapshots\\38c0c6f6081b1f3e_cost_octnov.py",
+      "note": "COST review test"
+    },
+    "previous_hash": "281c52479df6f1d3ce698bdcc038283ee9e07db6f540e0addc979bbccd3f08ca",
+    "hash": "04a2507acec79bdc3474c62b0337724f3ea6fe42022daa23248ceea82208df87"
+  },
+  {
+    "index": 126,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "OCTNOV_LOCK.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\OCTNOV_LOCK.json",
+      "status": "NEW",
+      "sha256": "0afafa9494a72f535c315ad78ece7b027e5e01310bafb2d26ac4763b7fdea231",
+      "previous_sha256": null,
+      "size_bytes": 404,
+      "snapshot": "ledger_snapshots\\0afafa9494a72f53_OCTNOV_LOCK.json",
+      "note": "COST review test"
+    },
+    "previous_hash": "04a2507acec79bdc3474c62b0337724f3ea6fe42022daa23248ceea82208df87",
+    "hash": "fab4e17bd8ad172465fe211b1d177b3ba2ff4541bd296777647c0649456b18b9"
+  },
+  {
+    "index": 127,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "octnov_summary.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\octnov_summary.json",
+      "status": "NEW",
+      "sha256": "0a1af18b875db8057ac7f97e583cdafbcea304d70ea52a6c880beacd5b2464d1",
+      "previous_sha256": null,
+      "size_bytes": 5659,
+      "snapshot": "ledger_snapshots\\0a1af18b875db805_octnov_summary.json",
+      "note": "COST review test"
+    },
+    "previous_hash": "fab4e17bd8ad172465fe211b1d177b3ba2ff4541bd296777647c0649456b18b9",
+    "hash": "8da849424f3e22fbc761682d897f906c9426f458c93c0a90199020dfb704b683"
+  },
+  {
+    "index": 128,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "octnov_v2_summary.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\octnov_v2_summary.json",
+      "status": "NEW",
+      "sha256": "594a1596b6a4eb57085be18317f4d11030bccf1d5093dc447e46e6b120decbe5",
+      "previous_sha256": null,
+      "size_bytes": 630,
+      "snapshot": "ledger_snapshots\\594a1596b6a4eb57_octnov_v2_summary.json",
+      "note": "COST review test"
+    },
+    "previous_hash": "8da849424f3e22fbc761682d897f906c9426f458c93c0a90199020dfb704b683",
+    "hash": "bed836e975ebd2caf175eb4b6955b1e59fda684517be4ac1044b80f726bd8e5f"
+  },
+  {
+    "index": 129,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "blockchain_ledger.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\blockchain_ledger.json",
+      "status": "CHANGED",
+      "sha256": "c8faa660f956d517c804f27d5e08f96e829877a357500b3585ea09601b85555a",
+      "previous_sha256": "4e1faea2503f4a8f745c704500180094be217961ce4f21b897f9b1216ccd3292",
+      "size_bytes": 42274,
+      "snapshot": "ledger_snapshots\\c8faa660f956d517_blockchain_ledger.json",
+      "note": "COST review test"
+    },
+    "previous_hash": "bed836e975ebd2caf175eb4b6955b1e59fda684517be4ac1044b80f726bd8e5f",
+    "hash": "b0095a6a6a8904280315d8d7e4a85bedc80a00ab34024506ac2b609b5852d812"
+  },
+  {
+    "index": 130,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "2d4c7b00fb7e1b7cd9b9214733f51478e23edd11a8bbd8e911d91abca8b4dd18",
+      "previous_sha256": "0fa7dd09f54223d398f321081d4c7ecf2e06b38c0fc16e2118d0d04fc1be6a02",
+      "size_bytes": 40548,
+      "snapshot": "ledger_snapshots\\2d4c7b00fb7e1b7c_dashboard.py",
+      "note": "COST review test"
+    },
+    "previous_hash": "b0095a6a6a8904280315d8d7e4a85bedc80a00ab34024506ac2b609b5852d812",
+    "hash": "f35ea7dc1f8ec1df2b9e78fe408d03c1b8caff12598fd86da89f55d4c79e79a5"
+  },
+  {
+    "index": 131,
+    "timestamp": "2026-11-21T20:50:06+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "0002736bcdd05614ae9482f4d80d38a265e7a8bc32047b6458b3b81e89300651",
+      "previous_sha256": "e06e4fd5b45ee99edb641868808bd5f4268255c7e6ac19826b168309c3c0a4d2",
+      "size_bytes": 52078,
+      "snapshot": "ledger_snapshots\\0002736bcdd05614_AUDIT_NOTES.md",
+      "note": "COST review test"
+    },
+    "previous_hash": "f35ea7dc1f8ec1df2b9e78fe408d03c1b8caff12598fd86da89f55d4c79e79a5",
+    "hash": "8e376e150ccb99a89d5eb5978cc773231efd70a2097cbee6640b729806e2fe23"
+  },
+  {
+    "index": 132,
+    "timestamp": "2026-11-21T21:21:55+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_momentum_baselines",
+      "text": "5-day and 1-day momentum added as naive comparison (not pre-registered): notebook Part 11c + dashboard, leakage audit all PASS; headline unchanged (v2 Buy&Hold)."
+    },
+    "previous_hash": "8e376e150ccb99a89d5eb5978cc773231efd70a2097cbee6640b729806e2fe23",
+    "hash": "621d0205b4defd6678b81ca94613375f7d0a3ad7d0a2bdc00a17b2443bd4b387"
+  },
+  {
+    "index": 133,
+    "timestamp": "2026-11-21T21:21:55+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "4d03ac77af15c8c1da812cf21cf54338fe84a30bcbdd8e751e4057ce8dbbe62e",
+      "previous_sha256": "2d4c7b00fb7e1b7cd9b9214733f51478e23edd11a8bbd8e911d91abca8b4dd18",
+      "size_bytes": 46448,
+      "snapshot": "ledger_snapshots\\4d03ac77af15c8c1_dashboard.py",
+      "note": "COST momentum baseline"
+    },
+    "previous_hash": "621d0205b4defd6678b81ca94613375f7d0a3ad7d0a2bdc00a17b2443bd4b387",
+    "hash": "faf344ed8ec525c147af7ae74786972230a0228a331cb16bb4eb702da673d3a7"
+  },
+  {
+    "index": 134,
+    "timestamp": "2026-11-21T21:21:55+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "f79afddd2f11cd5a99f0a2c1420ec4a49475c67a9d2c512154a3d6c44c19ab99",
+      "previous_sha256": "0002736bcdd05614ae9482f4d80d38a265e7a8bc32047b6458b3b81e89300651",
+      "size_bytes": 53000,
+      "snapshot": "ledger_snapshots\\f79afddd2f11cd5a_AUDIT_NOTES.md",
+      "note": "COST momentum baseline"
+    },
+    "previous_hash": "faf344ed8ec525c147af7ae74786972230a0228a331cb16bb4eb702da673d3a7",
+    "hash": "89d83b6250b06d300467c4bfd5324ee71ea63bd746fc5c64a370991c316b1d6c"
+  },
+  {
+    "index": 135,
+    "timestamp": "2026-11-21T21:41:34+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "bdce50d9c714177b955c91187dea2dde6afbc6c584cbeb8821b5e141a963d108",
+      "previous_sha256": "eee9e41ffc6965c765efb14e5f0ffd875dfd753bb6127e97677374816b919bfd",
+      "size_bytes": 164043,
+      "snapshot": "ledger_snapshots\\bdce50d9c714177b_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "89d83b6250b06d300467c4bfd5324ee71ea63bd746fc5c64a370991c316b1d6c",
+    "hash": "61e60bbd713862cdde6fa119a8c490d1fbf078afe2ad2ad40c46e8f24f514ba8"
+  },
+  {
+    "index": 136,
+    "timestamp": "2026-11-21T21:50:45+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_chart_direct_labels",
+      "text": "Direct end-of-line labels on dashboard and notebook line charts; momentum dashed (secondary encoding). Presentation only."
+    },
+    "previous_hash": "61e60bbd713862cdde6fa119a8c490d1fbf078afe2ad2ad40c46e8f24f514ba8",
+    "hash": "b5fcc29c1bc6de3bb4b57828ded30a9a040d379dac4c37ebf2955cb7672d15e7"
+  },
+  {
+    "index": 137,
+    "timestamp": "2026-11-21T21:50:45+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "0c63594bd5930288302c5e0ba20cddb96893ca075c607e928384376410d5d50e",
+      "previous_sha256": "4d03ac77af15c8c1da812cf21cf54338fe84a30bcbdd8e751e4057ce8dbbe62e",
+      "size_bytes": 49086,
+      "snapshot": "ledger_snapshots\\0c63594bd5930288_dashboard.py",
+      "note": "COST charts"
+    },
+    "previous_hash": "b5fcc29c1bc6de3bb4b57828ded30a9a040d379dac4c37ebf2955cb7672d15e7",
+    "hash": "bf882eedc3eaea90f61b4d4994ee2ab2ab35317780031ef5f7811d228c77a8f5"
+  },
+  {
+    "index": 138,
+    "timestamp": "2026-11-21T21:50:45+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "7a2ce8430070c12d8777d1ca4f0ca83cb01a70a935afb644ee76d6c9ad99a870",
+      "previous_sha256": "f79afddd2f11cd5a99f0a2c1420ec4a49475c67a9d2c512154a3d6c44c19ab99",
+      "size_bytes": 53521,
+      "snapshot": "ledger_snapshots\\7a2ce8430070c12d_AUDIT_NOTES.md",
+      "note": "COST charts"
+    },
+    "previous_hash": "bf882eedc3eaea90f61b4d4994ee2ab2ab35317780031ef5f7811d228c77a8f5",
+    "hash": "86d4877090c55a221293a98895a14887624472983b0839432d124660e7bb5e3a"
+  },
+  {
+    "index": 139,
+    "timestamp": "2026-11-21T22:03:04+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "8b206a905c1b6cad6b56ccbcb56155b9627aa79e8db0519493135eb14c8e2379",
+      "previous_sha256": "bdce50d9c714177b955c91187dea2dde6afbc6c584cbeb8821b5e141a963d108",
+      "size_bytes": 167253,
+      "snapshot": "ledger_snapshots\\8b206a905c1b6cad_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "86d4877090c55a221293a98895a14887624472983b0839432d124660e7bb5e3a",
+    "hash": "a2d745251b4c841f0b6a820d8283b4ccb3baf1cacbdb125ad8a033d2048839aa"
+  },
+  {
+    "index": 140,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "qnt_folder_consolidation",
+      "text": "All QNT project files moved (not modified) into QNT_project/; qnt_core.py copied byte-identical to cost_project/ and COST import repointed; COST results re-verified after the move."
+    },
+    "previous_hash": "a2d745251b4c841f0b6a820d8283b4ccb3baf1cacbdb125ad8a033d2048839aa",
+    "hash": "6353b398cc1fe384936cdd900ff89ce405b253a82eda5944530a30c9ff7664ab"
+  },
+  {
+    "index": 141,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "qnt_core.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\qnt_core.py",
+      "status": "NEW",
+      "sha256": "ae368d7e38cf75f2bb6ba31368853886867b75ced5fbdaab7dcbe324cf17e34e",
+      "previous_sha256": null,
+      "size_bytes": 20095,
+      "snapshot": "ledger_snapshots\\ae368d7e38cf75f2_qnt_core.py",
+      "note": "QNT folder consolidation"
+    },
+    "previous_hash": "6353b398cc1fe384936cdd900ff89ce405b253a82eda5944530a30c9ff7664ab",
+    "hash": "d50fc1905d03dbd196cece5865f7d8d0666b4d149b90bdc21279c6be6840a8ec"
+  },
+  {
+    "index": 142,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_pipeline.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_pipeline.py",
+      "status": "CHANGED",
+      "sha256": "cc5367a59380f79275d7d4c114d7ec529e2912a667033a3cdd53b9ccab756d02",
+      "previous_sha256": "922e56a8284023a527783540a3f3daa0df4246bd3e702982c7e710e927124d1d",
+      "size_bytes": 22521,
+      "snapshot": "ledger_snapshots\\cc5367a59380f792_cost_pipeline.py",
+      "note": "QNT folder consolidation"
+    },
+    "previous_hash": "d50fc1905d03dbd196cece5865f7d8d0666b4d149b90bdc21279c6be6840a8ec",
+    "hash": "a07486100af4abf224f0e9252b8f0d52cd40c610c8c72aebc58590c683816aae"
+  },
+  {
+    "index": 143,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "ba6bf89c67be56e08c4969c9bb74dcc43a0adcbdec9c756bd33d1ace54e52668",
+      "previous_sha256": "8b206a905c1b6cad6b56ccbcb56155b9627aa79e8db0519493135eb14c8e2379",
+      "size_bytes": 2109751,
+      "snapshot": "ledger_snapshots\\ba6bf89c67be56e0_COST_Research_Pipeline.ipynb",
+      "note": "QNT folder consolidation"
+    },
+    "previous_hash": "a07486100af4abf224f0e9252b8f0d52cd40c610c8c72aebc58590c683816aae",
+    "hash": "d96246e12a2e7ad07c67dea29b7a9f799a9e61d6797a6fcd1ede7e49d1a6f5d5"
+  },
+  {
+    "index": 144,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "README_QNT_FOLDER.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\QNT_project\\README_QNT_FOLDER.md",
+      "status": "NEW",
+      "sha256": "6d00c07ad2291f6e53a7d9e7251b2eca2a7f2da38eda9d484fdf4235cb189cca",
+      "previous_sha256": null,
+      "size_bytes": 2269,
+      "snapshot": "ledger_snapshots\\6d00c07ad2291f6e_README_QNT_FOLDER.md",
+      "note": "QNT folder consolidation"
+    },
+    "previous_hash": "d96246e12a2e7ad07c67dea29b7a9f799a9e61d6797a6fcd1ede7e49d1a6f5d5",
+    "hash": "dcd74e59e253963185c8da466a849f1b90533551f6a427893d65bd8ab9f94c4e"
+  },
+  {
+    "index": 145,
+    "timestamp": "2026-11-21T22:05:05+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "cc375a070970920d34e8504bf203b1e1955befa0492e9ad03ea7699d39690a3a",
+      "previous_sha256": "7a2ce8430070c12d8777d1ca4f0ca83cb01a70a935afb644ee76d6c9ad99a870",
+      "size_bytes": 54612,
+      "snapshot": "ledger_snapshots\\cc375a070970920d_AUDIT_NOTES.md",
+      "note": "QNT folder consolidation"
+    },
+    "previous_hash": "dcd74e59e253963185c8da466a849f1b90533551f6a427893d65bd8ab9f94c4e",
+    "hash": "433795d46e276afd4b035c53f8e82310a0671d2a0dcb9b042c5998ada5262bb0"
+  },
+  {
+    "index": 146,
+    "timestamp": "2026-11-21T22:06:20+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "new_asset_kit",
+      "text": "NEW_ASSET_KIT/ created: PLAYBOOK.md (full COST method, step by step) + generic CLAUDE.md, for reuse on another asset (e.g. ALGO/USD)."
+    },
+    "previous_hash": "433795d46e276afd4b035c53f8e82310a0671d2a0dcb9b042c5998ada5262bb0",
+    "hash": "ceea9e1cba4dc9b89375f255ff444860f09323809952c1a322c29ae3c8ba5d2b"
+  },
+  {
+    "index": 147,
+    "timestamp": "2026-11-21T22:06:20+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "PLAYBOOK.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\NEW_ASSET_KIT\\PLAYBOOK.md",
+      "status": "NEW",
+      "sha256": "89772cfcf6a0be90d01f7f0e1ec1bc195ec0bdfb2fd9e75185dbf40f5b2e4841",
+      "previous_sha256": null,
+      "size_bytes": 10650,
+      "snapshot": "ledger_snapshots\\89772cfcf6a0be90_PLAYBOOK.md",
+      "note": "reusable kit"
+    },
+    "previous_hash": "ceea9e1cba4dc9b89375f255ff444860f09323809952c1a322c29ae3c8ba5d2b",
+    "hash": "6ffedc66f1340fa5249fb42f2a0fa686969b5ed0b191ba1c59cfd2b9e3549a6e"
+  },
+  {
+    "index": 148,
+    "timestamp": "2026-11-21T22:06:20+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "CLAUDE.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\NEW_ASSET_KIT\\CLAUDE.md",
+      "status": "NEW",
+      "sha256": "3fd66cdef39b541258829d1760faadf1871c888de2a66130e95ffe061ece53fc",
+      "previous_sha256": null,
+      "size_bytes": 2206,
+      "snapshot": "ledger_snapshots\\3fd66cdef39b5412_CLAUDE.md",
+      "note": "reusable kit"
+    },
+    "previous_hash": "6ffedc66f1340fa5249fb42f2a0fa686969b5ed0b191ba1c59cfd2b9e3549a6e",
+    "hash": "c1a139e1031ab0d929496b37a2be383b644dbe51de3d4a929f060f23afc8c1fe"
+  },
+  {
+    "index": 149,
+    "timestamp": "2026-11-21T22:06:36+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "build_notebook.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\build_notebook.py",
+      "status": "NEW",
+      "sha256": "df7b1d7d41010f6f6e3aa2f57a29de8be04ec94bbbe464a85c1220d90aa34f67",
+      "previous_sha256": null,
+      "size_bytes": 138797,
+      "snapshot": "ledger_snapshots\\df7b1d7d41010f6f_build_notebook.py",
+      "note": "notebook generator (was in session scratchpad)"
+    },
+    "previous_hash": "c1a139e1031ab0d929496b37a2be383b644dbe51de3d4a929f060f23afc8c1fe",
+    "hash": "bc8f692d9ee74c6362d3a14a07a6a37a8cec0066dbfb91173c628e3bcf7ee1ac"
+  },
+  {
+    "index": 150,
+    "timestamp": "2026-11-23T15:54:39+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_dashboard_v2",
+      "text": "Dashboard v2: interactive controls, Model map tree, Strategy guide, Decision inspector, ledger verification UI; PLAYBOOK feature count fixed (47). AUDIT_NOTES 6p."
+    },
+    "previous_hash": "bc8f692d9ee74c6362d3a14a07a6a37a8cec0066dbfb91173c628e3bcf7ee1ac",
+    "hash": "fffa8c335aae399e00c47ccd62f4b9e855036644f11fc3072fd135b6c41c629c"
+  },
+  {
+    "index": 151,
+    "timestamp": "2026-11-23T15:54:39+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "4a72bf4188f15df14f688fb9efe01854cd1e830e9b082da7bc81c4ef160466a3",
+      "previous_sha256": "0c63594bd5930288302c5e0ba20cddb96893ca075c607e928384376410d5d50e",
+      "size_bytes": 103250,
+      "snapshot": "ledger_snapshots\\4a72bf4188f15df1_dashboard.py",
+      "note": "dashboard v2"
+    },
+    "previous_hash": "fffa8c335aae399e00c47ccd62f4b9e855036644f11fc3072fd135b6c41c629c",
+    "hash": "f2abf02d1510b30605fabd76bde9ddcf7253bef4fed7be2a39bce37539a75908"
+  },
+  {
+    "index": 152,
+    "timestamp": "2026-11-23T15:54:39+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "PLAYBOOK.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\NEW_ASSET_KIT\\PLAYBOOK.md",
+      "status": "CHANGED",
+      "sha256": "fb1568faa3ad24d987a3335d9cdff1f604b7607c18e565a9e93122a739eb23ef",
+      "previous_sha256": "89772cfcf6a0be90d01f7f0e1ec1bc195ec0bdfb2fd9e75185dbf40f5b2e4841",
+      "size_bytes": 10676,
+      "snapshot": "ledger_snapshots\\fb1568faa3ad24d9_PLAYBOOK.md",
+      "note": "feature count fix"
+    },
+    "previous_hash": "f2abf02d1510b30605fabd76bde9ddcf7253bef4fed7be2a39bce37539a75908",
+    "hash": "eba5eef2b109290a5c0a7fb317308c78667ff0c1e1004e962af820a29e1f9934"
+  },
+  {
+    "index": 153,
+    "timestamp": "2026-11-23T17:35:16+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "dc64b48e0a687fd0db366c5d33606f372b8ceaa287ca1d32367d417b3fb4cad9",
+      "previous_sha256": "ba6bf89c67be56e08c4969c9bb74dcc43a0adcbdec9c756bd33d1ace54e52668",
+      "size_bytes": 183385,
+      "snapshot": "ledger_snapshots\\dc64b48e0a687fd0_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "eba5eef2b109290a5c0a7fb317308c78667ff0c1e1004e962af820a29e1f9934",
+    "hash": "c5a2fb30016c424fb9c6c69fa60b715d634f2d6a08ab6f4fe0c181acdaa9cf99"
+  },
+  {
+    "index": 154,
+    "timestamp": "2026-11-23T17:35:16+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "83dec339b0c0681e74e3581992ddd8f03bd082055ff0abb80855ce217c3b7b24",
+      "previous_sha256": "cc375a070970920d34e8504bf203b1e1955befa0492e9ad03ea7699d39690a3a",
+      "size_bytes": 56483,
+      "snapshot": "ledger_snapshots\\83dec339b0c0681e_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "c5a2fb30016c424fb9c6c69fa60b715d634f2d6a08ab6f4fe0c181acdaa9cf99",
+    "hash": "1e1b146fcf947296c84b8a420c6d6aa2e1a8c9f9b6804f9589e3fa4598a09ed2"
+  },
+  {
+    "index": 155,
+    "timestamp": "2026-11-23T20:38:56+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "65f7b29a89c65534b9c5edd517c58f1d2159425a93eaade5c9148a479029ed05",
+      "previous_sha256": "dc64b48e0a687fd0db366c5d33606f372b8ceaa287ca1d32367d417b3fb4cad9",
+      "size_bytes": 188403,
+      "snapshot": "ledger_snapshots\\65f7b29a89c65534_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "1e1b146fcf947296c84b8a420c6d6aa2e1a8c9f9b6804f9589e3fa4598a09ed2",
+    "hash": "af830ac40835990d2b7a0d520be7679b6d34674f2007c7b9d287e3a773c22daa"
+  },
+  {
+    "index": 156,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step_key": "cost_notebook_11d_forward",
+      "text": "Notebook Part 11d model map + 13.3b forward update; cost_forward.py run to 2026-11-23 (provisional bar); 63/63 checks; ledger untouched. AUDIT_NOTES 6q."
+    },
+    "previous_hash": "af830ac40835990d2b7a0d520be7679b6d34674f2007c7b9d287e3a773c22daa",
+    "hash": "6b7204eb67f4ff3584fb16b98dc8cad62815638aa32edc36e8e040b38fa892b9"
+  },
+  {
+    "index": 157,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "ecdfc1f1a343495caabb47635c8f9f2d854218e611c752b00de7b53a8f5cd304",
+      "previous_sha256": "65f7b29a89c65534b9c5edd517c58f1d2159425a93eaade5c9148a479029ed05",
+      "size_bytes": 2481246,
+      "snapshot": "ledger_snapshots\\ecdfc1f1a343495c_COST_Research_Pipeline.ipynb",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "6b7204eb67f4ff3584fb16b98dc8cad62815638aa32edc36e8e040b38fa892b9",
+    "hash": "3b1cc3d70babf1456dd42fb1193bcbb52584346352d351aebfe965590c156e04"
+  },
+  {
+    "index": 158,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "build_notebook.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\build_notebook.py",
+      "status": "CHANGED",
+      "sha256": "4e45c994052bcb750e52fb1e54f4a4769ae8537fe98503212abf6328ef761119",
+      "previous_sha256": "df7b1d7d41010f6f6e3aa2f57a29de8be04ec94bbbe464a85c1220d90aa34f67",
+      "size_bytes": 158783,
+      "snapshot": "ledger_snapshots\\4e45c994052bcb75_build_notebook.py",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "3b1cc3d70babf1456dd42fb1193bcbb52584346352d351aebfe965590c156e04",
+    "hash": "b5af029212362d4b03c6d6e7acbcd4a79821ae94741b9e5150f16fdc250a8e41"
+  },
+  {
+    "index": 159,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_forward.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_forward.py",
+      "status": "NEW",
+      "sha256": "9f4c37093ec2b6a9e52d340fe6f9173e5a53a17b66fec07a8a79417829ed334d",
+      "previous_sha256": null,
+      "size_bytes": 10113,
+      "snapshot": "ledger_snapshots\\9f4c37093ec2b6a9_cost_forward.py",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "b5af029212362d4b03c6d6e7acbcd4a79821ae94741b9e5150f16fdc250a8e41",
+    "hash": "e9aca4a29d3179eb6a54d5e2b0962ede256c79f688afa53bb66f378b0a48b448"
+  },
+  {
+    "index": 160,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "forward_2026-11-23_summary.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\forward_2026-11-23_summary.json",
+      "status": "NEW",
+      "sha256": "1c5542128d5b26469f58a00891c71a52ea0d683f5dfd4aeceb6f881ced64750c",
+      "previous_sha256": null,
+      "size_bytes": 2367,
+      "snapshot": "ledger_snapshots\\1c5542128d5b2646_forward_2026-11-23_summary.json",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "e9aca4a29d3179eb6a54d5e2b0962ede256c79f688afa53bb66f378b0a48b448",
+    "hash": "3f69f4a59103fefd1efc8b6c4d8162b528d74e6b0fd173ab5f0a61d43af2ee26"
+  },
+  {
+    "index": 161,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "forward_2026-11-23_signals.csv",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\results\\forward_2026-11-23_signals.csv",
+      "status": "NEW",
+      "sha256": "7017609fc7d589eb21832bab331827cd00726b3b764cdda9790c04a3ddbaefb0",
+      "previous_sha256": null,
+      "size_bytes": 4479,
+      "snapshot": "ledger_snapshots\\7017609fc7d589eb_forward_2026-11-23_signals.csv",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "3f69f4a59103fefd1efc8b6c4d8162b528d74e6b0fd173ab5f0a61d43af2ee26",
+    "hash": "47cca3e8c452455896bd6df2454da94017c9a75899b122b473e0c3cd252777f5"
+  },
+  {
+    "index": 162,
+    "timestamp": "2026-11-23T20:39:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "7a00b601672984c1c2f0f9a465d0fa945079b9cc7cf46592aabd423501e17019",
+      "previous_sha256": "4a72bf4188f15df14f688fb9efe01854cd1e830e9b082da7bc81c4ef160466a3",
+      "size_bytes": 107167,
+      "snapshot": "ledger_snapshots\\7a00b601672984c1_dashboard.py",
+      "note": "11d + forward update"
+    },
+    "previous_hash": "47cca3e8c452455896bd6df2454da94017c9a75899b122b473e0c3cd252777f5",
+    "hash": "a02288e87d92a9d8386b641b4ceac5179b79becdc782d0bd97bb8811ea82597e"
+  },
+  {
+    "index": 163,
+    "timestamp": "2026-11-24T12:53:25+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "b577cd7da9ff4cd9f83125114b1cd99b5e4a15e8e73d91578b6a10207d998b35",
+      "previous_sha256": "ecdfc1f1a343495caabb47635c8f9f2d854218e611c752b00de7b53a8f5cd304",
+      "size_bytes": 222650,
+      "snapshot": "ledger_snapshots\\b577cd7da9ff4cd9_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "a02288e87d92a9d8386b641b4ceac5179b79becdc782d0bd97bb8811ea82597e",
+    "hash": "1a28af3445479e62fc630b141472982093742297e8925fc8a9972c5d355c15c8"
+  },
+  {
+    "index": 164,
+    "timestamp": "2026-11-24T12:53:25+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "7b03e277f5b7222fc729d92ebe17e2b14cef423045f108e60744ad78cb65cf0e",
+      "previous_sha256": "83dec339b0c0681e74e3581992ddd8f03bd082055ff0abb80855ce217c3b7b24",
+      "size_bytes": 61860,
+      "snapshot": "ledger_snapshots\\7b03e277f5b7222f_AUDIT_NOTES.md",
+      "note": "COST project"
+    },
+    "previous_hash": "1a28af3445479e62fc630b141472982093742297e8925fc8a9972c5d355c15c8",
+    "hash": "e74abf28ec17610f7cd15eb52e20bb331677aa3f7825f8f4c0c2aacd86e18424"
+  },
+  {
+    "index": 165,
+    "timestamp": "2026-11-24T13:12:58+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "b87eb043cef78e160d92ea2112baa251b9a5730383ca6820ceb5cf82e1d64ed7",
+      "previous_sha256": "b577cd7da9ff4cd9f83125114b1cd99b5e4a15e8e73d91578b6a10207d998b35",
+      "size_bytes": 222735,
+      "snapshot": "ledger_snapshots\\b87eb043cef78e16_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "e74abf28ec17610f7cd15eb52e20bb331677aa3f7825f8f4c0c2aacd86e18424",
+    "hash": "2eb7acdd6772d1cf6be078dbe7f24859d6d5bd9952fe995fb5491275259aa0b5"
+  },
+  {
+    "index": 166,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step": "cost_course_methodology_trackC_rules",
+      "track_C": "LSTM 32 lb20 tau 0.05%, final test +90.2% (B&H +208.8%), RMSE 1.3948 vs zero 1.3956",
+      "rules": "17 strategies, none qualified on 2016-20, none beat B&H on final test",
+      "notebook": "117 cells, 0 errors, 80/80 checks",
+      "samsung_kit": "C:/Users/hp/S7/SAMSUNG_005930 created",
+      "audit_notes": "6r"
+    },
+    "previous_hash": "2eb7acdd6772d1cf6be078dbe7f24859d6d5bd9952fe995fb5491275259aa0b5",
+    "hash": "31f4c28757c5656541dea2d358d24c2d6157c2884f2ef312ae7073a3a85bdd3a"
+  },
+  {
+    "index": 167,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_trackc.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_trackc.py",
+      "status": "NEW",
+      "sha256": "d4b43ddd48cb8e300b2e38f8dc6da54570536cded249ad1e3f163ac7d1f7041d",
+      "previous_sha256": null,
+      "size_bytes": 18003,
+      "snapshot": "ledger_snapshots\\d4b43ddd48cb8e30_cost_trackc.py",
+      "note": ""
+    },
+    "previous_hash": "31f4c28757c5656541dea2d358d24c2d6157c2884f2ef312ae7073a3a85bdd3a",
+    "hash": "e773a9af1728e499aa5bba131f2266a8ffa84e6b6b1013b96c727488ef236a30"
+  },
+  {
+    "index": 168,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_rules.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_rules.py",
+      "status": "NEW",
+      "sha256": "fae0afd41819c440a74cf3cac88e51875d849506a63bcb9d30cd9b91d58156a9",
+      "previous_sha256": null,
+      "size_bytes": 12029,
+      "snapshot": "ledger_snapshots\\fae0afd41819c440_cost_rules.py",
+      "note": ""
+    },
+    "previous_hash": "e773a9af1728e499aa5bba131f2266a8ffa84e6b6b1013b96c727488ef236a30",
+    "hash": "22baec8f72e1a15ce621f58f3205f0247792c645765c8738df855135ce14cc79"
+  },
+  {
+    "index": 169,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "build_notebook.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\build_notebook.py",
+      "status": "CHANGED",
+      "sha256": "5d0c25262af8949cc397a894472da35e0e9ed0d5b811301ba91ce4cba14f5eb8",
+      "previous_sha256": "4e45c994052bcb750e52fb1e54f4a4769ae8537fe98503212abf6328ef761119",
+      "size_bytes": 188768,
+      "snapshot": "ledger_snapshots\\5d0c25262af8949c_build_notebook.py",
+      "note": ""
+    },
+    "previous_hash": "22baec8f72e1a15ce621f58f3205f0247792c645765c8738df855135ce14cc79",
+    "hash": "aa2b2d9d4f4c988e8f2b14a2466e67608e411e024f20d66d51f21008c98332ad"
+  },
+  {
+    "index": 170,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "2b514ed58a047b0aea90aac297981f1e6edf9dd2b132302cbbe5a04c513140c4",
+      "previous_sha256": "b87eb043cef78e160d92ea2112baa251b9a5730383ca6820ceb5cf82e1d64ed7",
+      "size_bytes": 2928678,
+      "snapshot": "ledger_snapshots\\2b514ed58a047b0a_COST_Research_Pipeline.ipynb",
+      "note": ""
+    },
+    "previous_hash": "aa2b2d9d4f4c988e8f2b14a2466e67608e411e024f20d66d51f21008c98332ad",
+    "hash": "2aac301ca110e3d044a4be52ec6a39c9f9303e9207815768d05116c5b9702635"
+  },
+  {
+    "index": 171,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "config_C.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\config_C.json",
+      "status": "NEW",
+      "sha256": "e4c7f5a26fc6c60af77f2c440e81cc0a4cfd7d80104707ee04060b6c1fa1d806",
+      "previous_sha256": null,
+      "size_bytes": 1245,
+      "snapshot": "ledger_snapshots\\e4c7f5a26fc6c60a_config_C.json",
+      "note": ""
+    },
+    "previous_hash": "2aac301ca110e3d044a4be52ec6a39c9f9303e9207815768d05116c5b9702635",
+    "hash": "b42f7aa7ec28dbfb9d4f4c987274ac7d071b35159e3e462045120bc1dfe9128d"
+  },
+  {
+    "index": 172,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "TRACKC_LOCK.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\TRACKC_LOCK.json",
+      "status": "NEW",
+      "sha256": "f90f365373758dc6b9644d6381025fe340828bfd9f8084472d877b9e151cb9ce",
+      "previous_sha256": null,
+      "size_bytes": 356,
+      "snapshot": "ledger_snapshots\\f90f365373758dc6_TRACKC_LOCK.json",
+      "note": ""
+    },
+    "previous_hash": "b42f7aa7ec28dbfb9d4f4c987274ac7d071b35159e3e462045120bc1dfe9128d",
+    "hash": "da9643df81d0aac849d93fff12b06ca2c71a814417363d21eb023532214c58f6"
+  },
+  {
+    "index": 173,
+    "timestamp": "2026-11-24T13:14:42+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "config_rules.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\config_rules.json",
+      "status": "NEW",
+      "sha256": "b034350f89dbb89966890d24985dfeb88953c4e8091928a5434443aee111e2ca",
+      "previous_sha256": null,
+      "size_bytes": 16994,
+      "snapshot": "ledger_snapshots\\b034350f89dbb899_config_rules.json",
+      "note": ""
+    },
+    "previous_hash": "da9643df81d0aac849d93fff12b06ca2c71a814417363d21eb023532214c58f6",
+    "hash": "a1a63eff28ece902c16c4347bb33dcb386b1c4dfe275e980b3c1deecd65689e4"
+  },
+  {
+    "index": 174,
+    "timestamp": "2026-11-24T13:14:43+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "RULES_LOCK.json",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\frozen\\RULES_LOCK.json",
+      "status": "NEW",
+      "sha256": "4858d29419f7c5e0e2710bf352e4123968336c6ebee8547d9ad05e2b3e50bcec",
+      "previous_sha256": null,
+      "size_bytes": 1038,
+      "snapshot": "ledger_snapshots\\4858d29419f7c5e0_RULES_LOCK.json",
+      "note": ""
+    },
+    "previous_hash": "a1a63eff28ece902c16c4347bb33dcb386b1c4dfe275e980b3c1deecd65689e4",
+    "hash": "1733128f885aed3e77542679e32d3a1d5a064f1663831b7f8a9c62c5128fb972"
+  },
+  {
+    "index": 175,
+    "timestamp": "2026-11-24T13:56:29+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "acccfc0a626f05fe27ecdeffefef78617b5a7277710c71f1e1fd2a050b17011a",
+      "previous_sha256": "2b514ed58a047b0aea90aac297981f1e6edf9dd2b132302cbbe5a04c513140c4",
+      "size_bytes": 232383,
+      "snapshot": "ledger_snapshots\\acccfc0a626f05fe_COST_Research_Pipeline.ipynb",
+      "note": "COST project"
+    },
+    "previous_hash": "1733128f885aed3e77542679e32d3a1d5a064f1663831b7f8a9c62c5128fb972",
+    "hash": "cd91c3825de3fca55f8c091256a34350bc1a7639d584323e174f206c9977bb18"
+  },
+  {
+    "index": 176,
+    "timestamp": "2026-11-24T13:56:54+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step": "review_window_all_strategies",
+      "data_end": "2026-11-23",
+      "best": "headline v2 B&H +19.18% (tied: Track C, ATR breakout)",
+      "notebook": "122 cells, 0 errors, 84/84 checks",
+      "audit_notes": "6s"
+    },
+    "previous_hash": "cd91c3825de3fca55f8c091256a34350bc1a7639d584323e174f206c9977bb18",
+    "hash": "9513716bb56d074fcf4ad16ed3b51167b8bf9dd7bcf84f3b8cb3214d7f241b8c"
+  },
+  {
+    "index": 177,
+    "timestamp": "2026-11-24T13:56:54+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_forward.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_forward.py",
+      "status": "CHANGED",
+      "sha256": "b88d7db3e211fa258b459a0bd1d44d36ca51833be2a0dab056a640f1c59a503f",
+      "previous_sha256": "9f4c37093ec2b6a9e52d340fe6f9173e5a53a17b66fec07a8a79417829ed334d",
+      "size_bytes": 14955,
+      "snapshot": "ledger_snapshots\\b88d7db3e211fa25_cost_forward.py",
+      "note": ""
+    },
+    "previous_hash": "9513716bb56d074fcf4ad16ed3b51167b8bf9dd7bcf84f3b8cb3214d7f241b8c",
+    "hash": "429f144ab5428963a886112cc26cfeeaaca623c82b1f59f90c15df187df4e224"
+  },
+  {
+    "index": 178,
+    "timestamp": "2026-11-24T13:56:54+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "build_notebook.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\build_notebook.py",
+      "status": "CHANGED",
+      "sha256": "fbf62d53f2bf63320ddbb9b7f0e3a7d2cf080b7209b04c43e3666f0e905911a2",
+      "previous_sha256": "5d0c25262af8949cc397a894472da35e0e9ed0d5b811301ba91ce4cba14f5eb8",
+      "size_bytes": 196997,
+      "snapshot": "ledger_snapshots\\fbf62d53f2bf6332_build_notebook.py",
+      "note": ""
+    },
+    "previous_hash": "429f144ab5428963a886112cc26cfeeaaca623c82b1f59f90c15df187df4e224",
+    "hash": "139d823ca6b1b22f74792d3df973048fbbd0ac23798363107bfb1849abd647c5"
+  },
+  {
+    "index": 179,
+    "timestamp": "2026-11-24T13:56:54+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "COST_Research_Pipeline.ipynb",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\COST_Research_Pipeline.ipynb",
+      "status": "CHANGED",
+      "sha256": "8d5ff88745fff43eef4ec8af870f6b58d241afb5339d408fe56183480d70b151",
+      "previous_sha256": "acccfc0a626f05fe27ecdeffefef78617b5a7277710c71f1e1fd2a050b17011a",
+      "size_bytes": 3203858,
+      "snapshot": "ledger_snapshots\\8d5ff88745fff43e_COST_Research_Pipeline.ipynb",
+      "note": ""
+    },
+    "previous_hash": "139d823ca6b1b22f74792d3df973048fbbd0ac23798363107bfb1849abd647c5",
+    "hash": "684f76c1178af26041c10d470ed4d724ef5e4abc460159469ff11c9508e2ad5e"
+  },
+  {
+    "index": 180,
+    "timestamp": "2026-11-24T13:56:54+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "b63b090b038c28d0bf7c309eb90e663fcbf6495d1efd341b52ec755cee4c5e4e",
+      "previous_sha256": "7b03e277f5b7222fc729d92ebe17e2b14cef423045f108e60744ad78cb65cf0e",
+      "size_bytes": 63642,
+      "snapshot": "ledger_snapshots\\b63b090b038c28d0_AUDIT_NOTES.md",
+      "note": ""
+    },
+    "previous_hash": "684f76c1178af26041c10d470ed4d724ef5e4abc460159469ff11c9508e2ad5e",
+    "hash": "6255051c5187cc0c28919c379a601bce26c37d8c874c302de36a25b550fd6b40"
+  },
+  {
+    "index": 181,
+    "timestamp": "2026-11-24T14:11:39+00:00",
+    "event_type": "STEP",
+    "data": {
+      "step": "dashboard_strategy_arena",
+      "tab": "Strategy arena (Oct-Nov): 24 strategies on the review window",
+      "tests": "AppTest 0 exceptions",
+      "audit_notes": "6t"
+    },
+    "previous_hash": "6255051c5187cc0c28919c379a601bce26c37d8c874c302de36a25b550fd6b40",
+    "hash": "d2cc8588b8d69994a56e80637b733d370a3b5501a73b64a319b5e5915a1c8e78"
+  },
+  {
+    "index": 182,
+    "timestamp": "2026-11-24T14:11:39+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "dashboard.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\dashboard.py",
+      "status": "CHANGED",
+      "sha256": "1625298208847e8b5880d75af779578b4726871ba5b6c84510482d05ba606a8f",
+      "previous_sha256": "7a00b601672984c1c2f0f9a465d0fa945079b9cc7cf46592aabd423501e17019",
+      "size_bytes": 121742,
+      "snapshot": "ledger_snapshots\\1625298208847e8b_dashboard.py",
+      "note": ""
+    },
+    "previous_hash": "d2cc8588b8d69994a56e80637b733d370a3b5501a73b64a319b5e5915a1c8e78",
+    "hash": "e0536edccea89cf2524007d5cbccb987dfca1efaf75f99bdd26868995c3bd5de"
+  },
+  {
+    "index": 183,
+    "timestamp": "2026-11-24T14:11:39+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "cost_forward.py",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\cost_project\\cost_forward.py",
+      "status": "CHANGED",
+      "sha256": "526fd5b84f92ec633aeb5be4369e33130a3406f8282fee899a9d79a50e1941e6",
+      "previous_sha256": "b88d7db3e211fa258b459a0bd1d44d36ca51833be2a0dab056a640f1c59a503f",
+      "size_bytes": 15269,
+      "snapshot": "ledger_snapshots\\526fd5b84f92ec63_cost_forward.py",
+      "note": ""
+    },
+    "previous_hash": "e0536edccea89cf2524007d5cbccb987dfca1efaf75f99bdd26868995c3bd5de",
+    "hash": "dd3efd17a611ddb93fcaf8229a61a8685b7753f29cea1cfe5a7cf69302d748fb"
+  },
+  {
+    "index": 184,
+    "timestamp": "2026-11-24T14:11:39+00:00",
+    "event_type": "FILE",
+    "data": {
+      "file": "AUDIT_NOTES.md",
+      "abspath": "C:\\Users\\hp\\S7\\Prediction BOT\\AUDIT_NOTES.md",
+      "status": "CHANGED",
+      "sha256": "5c0725c730023d56b0560949e0585ec4d63d39c04a11f86af17e1e74a8b20b48",
+      "previous_sha256": "b63b090b038c28d0bf7c309eb90e663fcbf6495d1efd341b52ec755cee4c5e4e",
+      "size_bytes": 64751,
+      "snapshot": "ledger_snapshots\\5c0725c730023d56_AUDIT_NOTES.md",
+      "note": ""
+    },
+    "previous_hash": "dd3efd17a611ddb93fcaf8229a61a8685b7753f29cea1cfe5a7cf69302d748fb",
+    "hash": "eea590ea41d373ae0628f97785584c6b6f409e4838dfd5dd7f04ba14e3e9dc17"
+  }
+]

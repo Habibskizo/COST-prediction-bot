@@ -8,3 +8,9 @@ cost_project/auto_ledger.lock
 cost_project/auto_ledger_local_log.txt
 cost_project/health_status_local.json
 cost_project/auto_ledger_stdout.txt
+COST_Research_Pipeline.autorun.ipynb
+cost_project/auto_refresh.lock
+cost_project/auto_refresh_log.txt
+cost_project/auto_refresh_state.json
+cost_project/presentation/rendered/
+cost_project/presentation/*.tmp.pptx

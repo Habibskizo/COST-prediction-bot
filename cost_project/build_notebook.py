@@ -1,4 +1,6 @@
 """Builds COST_Research_Pipeline.ipynb - the final-project notebook (production-level, fully documented)."""
+import os
+
 import nbformat as nbf
 
 C = []
@@ -127,6 +129,12 @@ warnings.filterwarnings("ignore")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
 ROOT = os.getcwd()
+# Ledger write switches. OFF by default, so running this notebook on any machine changes no file.
+# The author's scheduled refresh (cost_project/auto_refresh.py) sets COST_LOG_PROJECT_LEDGER=1.
+LOG_PROJECT_LEDGER = os.environ.get("COST_LOG_PROJECT_LEDGER") == "1"     # Part 13.5: append FILE/STEP events
+SYNC_DECISION_LEDGER = os.environ.get("COST_SYNC_DECISION_LEDGER") == "1"  # Part 13.4: append missing review blocks
+print(f"ledger writes: project ledger {'ON' if LOG_PROJECT_LEDGER else 'OFF (read-only)'} | "
+      f"decision ledger {'ON' if SYNC_DECISION_LEDGER else 'OFF (read-only)'}")
 REQUIRED_FILES = ["project_ledger.json", "blockchain_ledger.json", "project_ledger.py",
                   "cost_project/data/COST_1D.csv", "cost_project/data/SPX_1D.csv", "cost_project/data/data_report.json",
                   "cost_project/frozen/config_A.json", "cost_project/frozen/config_B.json",
@@ -2454,7 +2462,7 @@ def chain_valid(ch):
         if b["hash"] != bhash(b): return False, f"block {i} content modified"
         if b["prev_hash"] != (ch[i - 1]["hash"] if i else "0" * 64): return False, f"block {i} link broken"
     return True, "chain valid"
-chain = json.load(open(BC)); ok, msg = chain_valid(chain)
+chain = json.load(open(BC, encoding="utf-8")); ok, msg = chain_valid(chain)
 check("blockchain_ledger.json valid before writing", ok, f"{len(chain)} blocks")
 stray = [b for b in chain if not b["data"].get("phase", "").startswith(("review_test", "forward"))]
 check("blockchain contains test decisions only", not stray, f"{len(stray)} non-test blocks")
@@ -2494,9 +2502,12 @@ for dd_ in new:
         skipped += 1; continue
     b = {"index": len(chain), "data": dd_, "prev_hash": chain[-1]["hash"] if chain else "0" * 64}; b["hash"] = bhash(b)
     chain.append(b); existing[k] = dd_; added += 1
-if added:
+if added and SYNC_DECISION_LEDGER:
     with open(BC + ".tmp", "w") as f: json.dump(chain, f, indent=2, default=str)
     os.replace(BC + ".tmp", BC)
+elif added:
+    print(f"read-only mode: {added} review decisions are not in the file and were NOT written")
+    added = 0
 chain = json.load(open(BC)); ok, msg = chain_valid(chain)
 check("blockchain_ledger.json valid after sync", ok, f"{len(chain)} blocks | added {added}, already present {skipped}")
 bl = pd.DataFrame([b["data"] for b in chain])
@@ -2522,12 +2533,15 @@ files = ["cost_project/data/COST_1D.csv", "cost_project/data/SPX_1D.csv", "cost_
          "cost_project/frozen/HOLDOUT_LOCK.json", "cost_project/results/summary_confirm.json",
          "cost_project/results/summary_holdout.json", "cost_project/results/summary_holdout_v2.json",
          "COST_Research_Pipeline.ipynb", "AUDIT_NOTES.md"]
-logged = [f for f in files if os.path.exists(f) and PL.log_file(f, note="COST project")]
-print("files logged (new or changed):", logged or "none - all unchanged since the last log")
-done = {b.data.get("step_key") for b in PL.chain if b.event_type == "STEP"}
-steps = [("cost_notebook_v2", "COST final-project notebook rewritten: full documented pipeline with live reproduction checks", {"cells": "see notebook"})]
-for k_, text, extra in steps:
-    if k_ not in done: PL.add_event("STEP", {"step_key": k_, "text": text, **extra}); print("STEP added:", k_)
+if LOG_PROJECT_LEDGER:
+    logged = [f for f in files if os.path.exists(f) and PL.log_file(f, note="COST project")]
+    print("files logged (new or changed):", logged or "none - all unchanged since the last log")
+    done = {b.data.get("step_key") for b in PL.chain if b.event_type == "STEP"}
+    steps = [("cost_notebook_v2", "COST final-project notebook rewritten: full documented pipeline with live reproduction checks", {"cells": "see notebook"})]
+    for k_, text, extra in steps:
+        if k_ not in done: PL.add_event("STEP", {"step_key": k_, "text": text, **extra}); print("STEP added:", k_)
+else:
+    print("read-only mode: project_ledger.json verified, nothing logged (set COST_LOG_PROJECT_LEDGER=1 to log)")
 PL = pl.Blockchain(os.path.join(ROOT, "project_ledger.json")); ok, msg = PL.is_valid()
 check("project ledger valid after logging", ok, f"{len(PL.chain)} blocks")
 ev = pd.DataFrame([{"index": b.index, "time (UTC)": b.timestamp, "type": b.event_type,
@@ -2580,5 +2594,5 @@ md(r'''
 
 nb = nbf.v4.new_notebook(); nb["cells"] = C
 nb["metadata"]["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
-nbf.write(nb, r"C:\Users\hp\S7\Prediction BOT\COST_Research_Pipeline.ipynb")
+nbf.write(nb, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "COST_Research_Pipeline.ipynb"))
 print("cells:", len(C), "| markdown:", sum(c.cell_type == "markdown" for c in C), "| code:", sum(c.cell_type == "code" for c in C))

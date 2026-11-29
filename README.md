@@ -2,6 +2,25 @@
 
 University project (S7). It began as a QNT/USD study and switched to **Costco (COST)**; the professor approved the change on 2026-11-21. Every result here is a **hypothetical paper backtest or paper forward test**. Nothing in this repository is live trading, and none of it shows that a strategy is profitable.
 
+## How to run (on any computer)
+**No run needed just to read the work.** `COST_Research_Pipeline.ipynb` is saved with every output, table and chart, so it can be read straight away in Jupyter or VS Code.
+
+To re-run it and check it yourself:
+1. Install Python **3.11 or newer**. It was tested on 3.12 and 3.14.
+2. Open a terminal **in this folder** (the one that contains this README) and install the packages, ideally in a fresh virtual environment:
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate            # Windows   (macOS/Linux: source .venv/bin/activate)
+   python -m pip install -r requirements.txt
+   ```
+3. **Notebook:** run `jupyter notebook COST_Research_Pipeline.ipynb` from this folder, then *Kernel → Restart & Run All*.
+   - A full run takes about **10–15 minutes**: it re-trains the frozen models and checks them against the saved run.
+   - Every integrity check prints `PASS` (86 at present), and the summary in Part 14 lists them all. Any failure stops the notebook with a message naming the check.
+   - Jupyter must be started from this folder, or the first cell stops and lists the files it cannot find.
+4. **Dashboard:** run `streamlit run dashboard.py` from this folder. It opens in the browser at `http://localhost:8501`.
+
+Running the notebook or the dashboard **does not change any file**. The ledgers are verified, not written. Nothing is downloaded: the data is in `cost_project/data/` and its SHA-256 is checked on load.
+
 ## What is where
 | Path | Content |
 |---|---|

@@ -62,8 +62,9 @@ st.markdown(f"""
   .pill.info {{color:#1d5fae; border-color:#c9dcf3; background:#f2f7fd;}}
   .pill.warn {{color:#8a5a00; border-color:#f0dcaa; background:#fdf8ec;}}
   .kpi {{background:{PANEL}; border:1px solid {GRID}; border-radius:12px; padding:.8rem 1rem; height:100%;
-         position:relative; overflow:hidden; transition:box-shadow .15s ease, transform .15s ease;}}
-  .kpi:hover {{box-shadow:0 4px 14px rgba(0,0,0,.06); transform:translateY(-1px);}}
+         position:relative; overflow:hidden; box-shadow:var(--e1);
+         transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease);}}
+  .kpi:hover {{box-shadow:var(--e3); transform:translateY(-2px);}}
   .kpi::before {{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--acc,{GRID});}}
   .kpi .l {{color:{INK2}; font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; font-weight:600;}}
   .kpi .v {{color:{INK}; font-size:1.5rem; font-weight:750; margin-top:.15rem; font-variant-numeric:tabular-nums;}}
@@ -94,8 +95,9 @@ st.markdown(f"""
            text-align:center; font-size:.95rem;}}
   .tkids {{border-left:2px solid {GRID}; margin:0 0 0 .9rem; padding:.5rem 0 0 .9rem;}}
   .tnode {{position:relative; background:{PANEL}; border:1px solid {GRID}; border-left:4px solid var(--acc); border-radius:10px;
-           padding:.5rem .65rem; margin-bottom:.55rem; transition:box-shadow .15s ease;}}
-  .tnode:hover {{box-shadow:0 4px 14px rgba(0,0,0,.07);}}
+           padding:.5rem .65rem; margin-bottom:.55rem; box-shadow:var(--e1);
+           transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease);}}
+  .tnode:hover {{box-shadow:var(--e2); transform:translateX(2px);}}
   .tnode::before {{content:""; position:absolute; left:calc(-.9rem - 6px); top:1.1rem; width:calc(.9rem + 2px); height:2px; background:{GRID};}}
   .tt {{font-weight:700; color:{INK}; font-size:.88rem;}}
   .ts {{color:{INK2}; font-size:.76rem; line-height:1.4; margin-top:.1rem; font-weight:400;}}
@@ -104,6 +106,99 @@ st.markdown(f"""
           color:{INK2}; margin:.12rem .2rem 0 0; font-variant-numeric:tabular-nums;}}
   .chip.up {{background:#e8f6ef; color:#0f7a52;}} .chip.down {{background:#fbeceb; color:#a5281b;}}
   section[data-testid="stSidebar"] {{background:{PANEL}; border-right:1px solid {GRID};}}
+
+  /* ---- elevation & interaction system --------------------------------------------------------
+     Shadows are tinted from the warm ink (not pure black) so they sit naturally on the off-white surface.
+     e1 = resting, e2 = raised / hover, e3 = lifted (hover on large cards), e-in = pressed / inset field. */
+  :root {{
+    --sh: 34, 30, 22;
+    --e1: 0 1px 2px rgba(var(--sh), .06), 0 1px 3px -1px rgba(var(--sh), .05);
+    --e2: 0 2px 4px rgba(var(--sh), .05), 0 6px 16px -4px rgba(var(--sh), .10);
+    --e3: 0 4px 8px rgba(var(--sh), .05), 0 16px 32px -10px rgba(var(--sh), .16);
+    --e-in: inset 0 1px 2px rgba(var(--sh), .08);
+    --ring: 0 0 0 3px rgba(42, 120, 214, .28);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --t: 180ms;
+  }}
+  .hdr {{box-shadow:var(--e2);}}
+  .card {{box-shadow:var(--e1);}}
+  .troot {{box-shadow:var(--e2);}}
+  .thead {{box-shadow:var(--e1);}}
+  .pill {{box-shadow:0 1px 1px rgba(var(--sh), .05);}}
+  .flow .box {{box-shadow:var(--e1); transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease);}}
+  .flow .box:hover {{box-shadow:var(--e2); transform:translateY(-1px);}}
+
+  /* buttons: st.button, st.download_button, First/Previous/Next, Re-verify */
+  .stButton button, .stDownloadButton button, [data-testid="stDownloadButton"] button {{
+    background:{PANEL}; border:1px solid {GRID}; border-radius:10px; color:{INK}; font-weight:600;
+    box-shadow:var(--e1);
+    transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease), border-color var(--t) var(--ease),
+               background-color var(--t) var(--ease);}}
+  .stButton button:hover:not(:disabled), [data-testid="stDownloadButton"] button:hover:not(:disabled) {{
+    border-color:#cfcdc6; color:{INK}; box-shadow:var(--e2); transform:translateY(-1px);}}
+  .stButton button:active:not(:disabled), [data-testid="stDownloadButton"] button:active:not(:disabled) {{
+    transform:translateY(0) scale(.98); box-shadow:var(--e-in); background:#fbfbfa; transition-duration:60ms;}}
+  .stButton button:focus-visible, [data-testid="stDownloadButton"] button:focus-visible {{
+    outline:none; box-shadow:var(--e1), var(--ring);}}
+  .stButton button:disabled {{box-shadow:none; opacity:.5;}}
+
+  /* pills (strategy picker) and segmented control (chart units) */
+  [data-testid^="stBaseButton-pills"], [data-testid^="stBaseButton-segmented_control"] {{
+    box-shadow:var(--e1);
+    transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease), background-color var(--t) var(--ease);}}
+  [data-testid^="stBaseButton-pills"]:hover, [data-testid^="stBaseButton-segmented_control"]:hover {{
+    box-shadow:var(--e2); transform:translateY(-1px);}}
+  [data-testid^="stBaseButton-pills"]:active, [data-testid^="stBaseButton-segmented_control"]:active {{
+    transform:scale(.97); box-shadow:var(--e-in); transition-duration:60ms;}}
+  [data-testid="stBaseButton-pillsActive"], [data-testid="stBaseButton-segmented_controlActive"] {{
+    background:#f2f7fd; border-color:#c9dcf3; color:#1d5fae;
+    box-shadow:inset 0 1px 2px rgba(29, 95, 174, .10), 0 1px 2px rgba(29, 95, 174, .08);}}
+  [data-testid^="stBaseButton-pills"]:focus-visible, [data-testid^="stBaseButton-segmented_control"]:focus-visible {{
+    outline:none; box-shadow:var(--e1), var(--ring);}}
+
+  /* tabs */
+  div[data-testid="stTabs"] [role="tablist"] {{gap:.15rem;}}
+  div[data-testid="stTabs"] button[role="tab"] {{border-radius:8px 8px 0 0; padding:0 .7rem;
+    transition:background-color var(--t) var(--ease), box-shadow var(--t) var(--ease);}}
+  div[data-testid="stTabs"] button[role="tab"]:hover {{background:{PANEL}; box-shadow:0 -1px 0 {GRID} inset, var(--e1);}}
+  div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{background:{PANEL}; box-shadow:var(--e1);}}
+  div[data-testid="stTabs"] button[role="tab"]:focus-visible {{outline:none; box-shadow:var(--ring);}}
+
+  /* input fields: number / text / select / multiselect sit slightly inset, lift a ring on focus */
+  [data-baseweb="input"], [data-baseweb="select"] > div, [data-baseweb="textarea"] {{
+    box-shadow:var(--e-in); border-radius:10px; transition:box-shadow var(--t) var(--ease);}}
+  [data-baseweb="input"]:focus-within, [data-baseweb="select"] > div:focus-within {{box-shadow:var(--e-in), var(--ring);}}
+  [data-testid="stNumberInput"] button {{transition:background-color var(--t) var(--ease);}}
+
+  /* slider thumbs (period, decision date, tamper block) */
+  [data-testid="stSlider"] [role="slider"] {{box-shadow:0 1px 3px rgba(var(--sh), .25), 0 0 0 4px rgba(42, 120, 214, .10);
+    transition:box-shadow var(--t) var(--ease), transform var(--t) var(--ease);}}
+  [data-testid="stSlider"] [role="slider"]:hover {{transform:scale(1.12);
+    box-shadow:0 2px 6px rgba(var(--sh), .28), 0 0 0 6px rgba(42, 120, 214, .14);}}
+  [data-testid="stSlider"] [role="slider"]:active, [data-testid="stSlider"] [role="slider"]:focus-visible {{
+    outline:none; box-shadow:0 2px 6px rgba(var(--sh), .28), var(--ring);}}
+
+  /* containers: charts, tables, expanders, alerts */
+  [data-testid="stPlotlyChart"] {{background:{PANEL}; border:1px solid {GRID}; border-radius:12px; padding:.35rem;
+    box-shadow:var(--e1); transition:box-shadow var(--t) var(--ease);}}
+  [data-testid="stPlotlyChart"]:hover {{box-shadow:var(--e2);}}
+  [data-testid="stDataFrame"] {{border-radius:12px; box-shadow:var(--e1);}}
+  [data-testid="stExpander"] details {{background:{PANEL}; border-radius:12px; box-shadow:var(--e1);
+    transition:box-shadow var(--t) var(--ease);}}
+  [data-testid="stExpander"] details:hover {{box-shadow:var(--e2);}}
+  [data-testid="stExpander"] summary:focus-visible {{outline:none; box-shadow:var(--ring); border-radius:12px;}}
+  [data-testid="stAlertContainer"] {{border-radius:12px; box-shadow:var(--e1);}}
+  section[data-testid="stSidebar"] {{box-shadow:1px 0 0 {GRID}, 8px 0 24px -16px rgba(var(--sh), .18);}}
+
+  /* browser surfaces */
+  ::selection {{background:rgba(42, 120, 214, .18); color:{INK};}}
+  * {{scrollbar-width:thin; scrollbar-color:#cfcdc6 transparent;}}
+
+  @media (prefers-reduced-motion: reduce) {{
+    *, *::before, *::after {{transition-duration:0ms !important; animation-duration:0ms !important;}}
+    .kpi:hover, .tnode:hover, .flow .box:hover, .stButton button:hover, [data-testid="stSlider"] [role="slider"]:hover,
+    [data-testid^="stBaseButton-pills"]:hover, [data-testid^="stBaseButton-segmented_control"]:hover {{transform:none;}}
+  }}
 </style>""", unsafe_allow_html=True)
 
 

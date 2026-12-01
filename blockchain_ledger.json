@@ -1363,5 +1363,109 @@
     },
     "prev_hash": "c67182a41b30c4cef44b21c63bb5046f56d488253be090fb1b4d8ae64997eefe",
     "hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f"
+  },
+  {
+    "index": 43,
+    "data": {
+      "datetime": "2026-11-27",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "FILL",
+      "decision_block_hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f",
+      "fill_date": "2026-11-30",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1126.429263,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1225194.45,
+      "portfolio_after": 1205016.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.211557,
+          "HOLD": 0.546459,
+          "BUY": 0.241985
+        },
+        "trackB_p_up": 0.515693
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3904e91d8d3f3294480c976e5b6b4c58720710d366c24d518f02a82f7b9f8040",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-12-01T11:04:14Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f",
+    "hash": "c7df55a406ad1daaff341cb30306227b88d186d88a8c4689ce1ec5ce0da73b76"
+  },
+  {
+    "index": 44,
+    "data": {
+      "datetime": "2026-11-30",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "REVIEW_END",
+      "action": "NONE (window closed; position kept)",
+      "valuation": "mark-to-market at the 2026-11-30 close; position NOT sold - buy & hold held without interruption",
+      "close": 1110.06199,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "start_capital_usd": 1000000.0,
+      "start_date": "2026-10-01",
+      "first_fill": "2026-10-02",
+      "final_value_usd": 1205016.45,
+      "net_profit_usd": 205016.45,
+      "return_pct": 20.5016,
+      "costs_paid_usd": 1498.25,
+      "dividends": "included through dividend-adjusted (total-return) prices, e.g. the $30 special dividend of 2026-11-24",
+      "info_exit_costs_if_sold_usd": 1807.52,
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3904e91d8d3f3294480c976e5b6b4c58720710d366c24d518f02a82f7b9f8040",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-12-01T11:04:14Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "c7df55a406ad1daaff341cb30306227b88d186d88a8c4689ce1ec5ce0da73b76",
+    "hash": "bb9e83392e0d5ae00ae57f4be7e636613458d3b7f16dcd0ae7e1ede75c140e45"
+  },
+  {
+    "index": 45,
+    "data": {
+      "datetime": "2026-11-30",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "forward_live_paper_2026-12-01_onward",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1110.06199,
+      "quantity": 0.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1205016.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.272056,
+          "HOLD": 0.415408,
+          "BUY": 0.312536
+        },
+        "trackB_p_up": 0.553794
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3904e91d8d3f3294480c976e5b6b4c58720710d366c24d518f02a82f7b9f8040",
+      "note": "hypothetical paper decision: forward continuation of the USD 1M paper test after the review window, logged automatically; not live trading, no broker order",
+      "logged_at_utc": "2026-12-01T11:04:14Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "bb9e83392e0d5ae00ae57f4be7e636613458d3b7f16dcd0ae7e1ede75c140e45",
+    "hash": "f0f41c8dadfd9e2555c16a9fa9565589c337f86c6cadb41ff18c3f3e5b327d25"
   }
 ]

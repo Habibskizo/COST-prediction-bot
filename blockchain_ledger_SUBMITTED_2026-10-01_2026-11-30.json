@@ -1,0 +1,1436 @@
+[
+  {
+    "index": 0,
+    "data": {
+      "datetime": "2026-10-01",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-02",
+      "action": "BUY",
+      "quantity": 1085.539777,
+      "price": 920.280417,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1000000.0,
+      "portfolio_after": 997927.3,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.164234,
+          "HOLD": 0.535284,
+          "BUY": 0.300482
+        },
+        "trackB_p_up": 0.473765
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "b5579981e3517006a23151cc30720b7e8128ef57e457087f92887095a21d36bb"
+  },
+  {
+    "index": 1,
+    "data": {
+      "datetime": "2026-10-02",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-05",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 918.64228,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 997222.74,
+      "portfolio_after": 1001038.22,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.188575,
+          "HOLD": 0.519594,
+          "BUY": 0.291831
+        },
+        "trackB_p_up": 0.5119
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "b5579981e3517006a23151cc30720b7e8128ef57e457087f92887095a21d36bb",
+    "hash": "532ca434cbba910e6d53d7757548dff74b9bd1821d228b049a099bf1bba11c5a"
+  },
+  {
+    "index": 2,
+    "data": {
+      "datetime": "2026-10-05",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-06",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 919.96034,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 998653.54,
+      "portfolio_after": 1014218.87,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.13934,
+          "HOLD": 0.635965,
+          "BUY": 0.224696
+        },
+        "trackB_p_up": 0.498725
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "532ca434cbba910e6d53d7757548dff74b9bd1821d228b049a099bf1bba11c5a",
+    "hash": "53160d622b33967ee45149461ba8f0c523dfad62be25a9ef2dbd50a2c4ee17b8"
+  },
+  {
+    "index": 3,
+    "data": {
+      "datetime": "2026-10-06",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-07",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 939.451544,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1019812.02,
+      "portfolio_after": 1021340.34,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.143226,
+          "HOLD": 0.586872,
+          "BUY": 0.269901
+        },
+        "trackB_p_up": 0.513426
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "53160d622b33967ee45149461ba8f0c523dfad62be25a9ef2dbd50a2c4ee17b8",
+    "hash": "6d61d9f8f9741f7649076d433dd35d76ff248f73900c692c46241ea798a3a55d"
+  },
+  {
+    "index": 4,
+    "data": {
+      "datetime": "2026-10-07",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-08",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 951.513678,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1032905.95,
+      "portfolio_after": 1027486.26,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.153451,
+          "HOLD": 0.651286,
+          "BUY": 0.195263
+        },
+        "trackB_p_up": 0.493673
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "6d61d9f8f9741f7649076d433dd35d76ff248f73900c692c46241ea798a3a55d",
+    "hash": "3476bfd106fd5a05f3e831a44697b9ee17929105ce7133ca52fa570e9277f663"
+  },
+  {
+    "index": 5,
+    "data": {
+      "datetime": "2026-10-08",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-09",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 943.605373,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1024321.17,
+      "portfolio_after": 1026402.31,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.136333,
+          "HOLD": 0.594618,
+          "BUY": 0.269049
+        },
+        "trackB_p_up": 0.514306
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "3476bfd106fd5a05f3e831a44697b9ee17929105ce7133ca52fa570e9277f663",
+    "hash": "93d2fa8c7575148d7fe1b5e43d6a2586eaae762b330054912e7a21932b0f1927"
+  },
+  {
+    "index": 6,
+    "data": {
+      "datetime": "2026-10-09",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-12",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 948.058796,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1029155.53,
+      "portfolio_after": 1039973.21,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.086998,
+          "HOLD": 0.694921,
+          "BUY": 0.218081
+        },
+        "trackB_p_up": 0.528175
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "93d2fa8c7575148d7fe1b5e43d6a2586eaae762b330054912e7a21932b0f1927",
+    "hash": "16f0c26e461ec8b6469b85691e33a55c871b54f9bad532298f9adfc27da35a70"
+  },
+  {
+    "index": 7,
+    "data": {
+      "datetime": "2026-10-12",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-13",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 964.304724,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1046791.14,
+      "portfolio_after": 1034759.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.088616,
+          "HOLD": 0.719808,
+          "BUY": 0.191577
+        },
+        "trackB_p_up": 0.537046
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "16f0c26e461ec8b6469b85691e33a55c871b54f9bad532298f9adfc27da35a70",
+    "hash": "6106ed27806d1739dd37937e0def3f0e353404680725f5fb26134621ba6dfc00"
+  },
+  {
+    "index": 8,
+    "data": {
+      "datetime": "2026-10-13",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-14",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 959.931232,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1042043.54,
+      "portfolio_after": 1064426.88,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.134453,
+          "HOLD": 0.719185,
+          "BUY": 0.146362
+        },
+        "trackB_p_up": 0.521147
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "6106ed27806d1739dd37937e0def3f0e353404680725f5fb26134621ba6dfc00",
+    "hash": "662b4e568e5c4395ca9bc1be978c5c332cad61c880648b1904744aff92ac744d"
+  },
+  {
+    "index": 9,
+    "data": {
+      "datetime": "2026-10-14",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-15",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 996.636962,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1081889.07,
+      "portfolio_after": 1060101.94,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.239533,
+          "HOLD": 0.501988,
+          "BUY": 0.258478
+        },
+        "trackB_p_up": 0.529715
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "662b4e568e5c4395ca9bc1be978c5c332cad61c880648b1904744aff92ac744d",
+    "hash": "db9e7349cd46abe99d598d64f0c484489749ae120a9def93ed3e47633b7fa99c"
+  },
+  {
+    "index": 10,
+    "data": {
+      "datetime": "2026-10-15",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-16",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 981.040043,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1064957.99,
+      "portfolio_after": 1072133.65,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.169519,
+          "HOLD": 0.670041,
+          "BUY": 0.160441
+        },
+        "trackB_p_up": 0.534062
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "db9e7349cd46abe99d598d64f0c484489749ae120a9def93ed3e47633b7fa99c",
+    "hash": "aea9e8c05e0d61e94ebc02160f8885439baca6b25cf05f8d0a5871f0dd5d30bd"
+  },
+  {
+    "index": 11,
+    "data": {
+      "datetime": "2026-10-16",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-19",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 984.544826,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1068762.57,
+      "portfolio_after": 1079092.53,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.137276,
+          "HOLD": 0.653203,
+          "BUY": 0.209521
+        },
+        "trackB_p_up": 0.560541
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "aea9e8c05e0d61e94ebc02160f8885439baca6b25cf05f8d0a5871f0dd5d30bd",
+    "hash": "3881083e53c2b15f534696b0fccdca75c2049bb106c98aee53267beae6a2fadc"
+  },
+  {
+    "index": 12,
+    "data": {
+      "datetime": "2026-10-19",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-20",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 998.524211,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1083937.75,
+      "portfolio_after": 1078095.31,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.105464,
+          "HOLD": 0.709354,
+          "BUY": 0.185183
+        },
+        "trackB_p_up": 0.572299
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "3881083e53c2b15f534696b0fccdca75c2049bb106c98aee53267beae6a2fadc",
+    "hash": "476b3c141d05f65a54a2b9f6732b66e47348d901d2c884b087cc46c055214728"
+  },
+  {
+    "index": 13,
+    "data": {
+      "datetime": "2026-10-20",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-21",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 989.537461,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1074182.27,
+      "portfolio_after": 1082105.86,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.146593,
+          "HOLD": 0.668141,
+          "BUY": 0.185267
+        },
+        "trackB_p_up": 0.541079
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "476b3c141d05f65a54a2b9f6732b66e47348d901d2c884b087cc46c055214728",
+    "hash": "2368e8881184f5e3f704cffe41baeb70ea905e5ab9f0396e8ce8fe101f14fdc7"
+  },
+  {
+    "index": 14,
+    "data": {
+      "datetime": "2026-10-21",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-22",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1005.823398,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1091861.31,
+      "portfolio_after": 1103676.26,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.175449,
+          "HOLD": 0.608379,
+          "BUY": 0.216172
+        },
+        "trackB_p_up": 0.546369
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "2368e8881184f5e3f704cffe41baeb70ea905e5ab9f0396e8ce8fe101f14fdc7",
+    "hash": "fa2bcc3b5a1ce44407d104e20cc4f8c7101aed05c082659c14133444ebef59da"
+  },
+  {
+    "index": 15,
+    "data": {
+      "datetime": "2026-10-22",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-23",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1014.500574,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1101280.73,
+      "portfolio_after": 1087536.4,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.189171,
+          "HOLD": 0.577296,
+          "BUY": 0.233533
+        },
+        "trackB_p_up": 0.562413
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "fa2bcc3b5a1ce44407d104e20cc4f8c7101aed05c082659c14133444ebef59da",
+    "hash": "6864ca447bf305cd9546e369ab7eebb676c185d81237ae509ed2d880c74568dc"
+  },
+  {
+    "index": 16,
+    "data": {
+      "datetime": "2026-10-23",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-26",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 999.842276,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1085368.56,
+      "portfolio_after": 1089530.85,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.148895,
+          "HOLD": 0.69556,
+          "BUY": 0.155545
+        },
+        "trackB_p_up": 0.545813
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "6864ca447bf305cd9546e369ab7eebb676c185d81237ae509ed2d880c74568dc",
+    "hash": "0efc0b63f03c8a2e0a7dc643d7131a57920934cd7217aa10ca867d198d2f52bf"
+  },
+  {
+    "index": 17,
+    "data": {
+      "datetime": "2026-10-26",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-27",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1000.62109,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1086213.99,
+      "portfolio_after": 1075407.17,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.251516,
+          "HOLD": 0.494357,
+          "BUY": 0.254127
+        },
+        "trackB_p_up": 0.555086
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "0efc0b63f03c8a2e0a7dc643d7131a57920934cd7217aa10ca867d198d2f52bf",
+    "hash": "d927f7dc8151cecc16a3a9a2703af5aefb553461b052e12b5d2e6b53967b8007"
+  },
+  {
+    "index": 18,
+    "data": {
+      "datetime": "2026-10-27",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-28",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 982.457914,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1066497.15,
+      "portfolio_after": 1065218.11,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.237637,
+          "HOLD": 0.567954,
+          "BUY": 0.194409
+        },
+        "trackB_p_up": 0.540487
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "d927f7dc8151cecc16a3a9a2703af5aefb553461b052e12b5d2e6b53967b8007",
+    "hash": "f68e2747a1ae41ff3ce88bafdb2b686d0ff6dadee9418f965728a738da00d6be"
+  },
+  {
+    "index": 19,
+    "data": {
+      "datetime": "2026-10-28",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-29",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 991.514524,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1076328.46,
+      "portfolio_after": 1079688.7,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.25068,
+          "HOLD": 0.512729,
+          "BUY": 0.236592
+        },
+        "trackB_p_up": 0.533914
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "f68e2747a1ae41ff3ce88bafdb2b686d0ff6dadee9418f965728a738da00d6be",
+    "hash": "b2ec61e17f2e37d96ca24be2ce8232cb4c5611467293a03e61a74bb2479330b2"
+  },
+  {
+    "index": 20,
+    "data": {
+      "datetime": "2026-10-29",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-10-30",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1012.049988,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1098620.52,
+      "portfolio_after": 1098870.24,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.156799,
+          "HOLD": 0.630963,
+          "BUY": 0.212238
+        },
+        "trackB_p_up": 0.534633
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "b2ec61e17f2e37d96ca24be2ce8232cb4c5611467293a03e61a74bb2479330b2",
+    "hash": "5e557ed459e8d709170055fa0aaa79b9fa75c7f79d583d864ca13c0fca3e64f6"
+  },
+  {
+    "index": 21,
+    "data": {
+      "datetime": "2026-10-30",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-02",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1015.869995,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1102767.29,
+      "portfolio_after": 1129558.47,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.186378,
+          "HOLD": 0.608949,
+          "BUY": 0.204673
+        },
+        "trackB_p_up": 0.52645
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "5e557ed459e8d709170055fa0aaa79b9fa75c7f79d583d864ca13c0fca3e64f6",
+    "hash": "a364ae95470104293af4dcee7aaf3bec77b291521922f4f897ef6bccc9565a66"
+  },
+  {
+    "index": 22,
+    "data": {
+      "datetime": "2026-11-02",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-03",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1031.180054,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1119386.97,
+      "portfolio_after": 1106447.28,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.16706,
+          "HOLD": 0.620633,
+          "BUY": 0.212307
+        },
+        "trackB_p_up": 0.606461
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "a364ae95470104293af4dcee7aaf3bec77b291521922f4f897ef6bccc9565a66",
+    "hash": "5b5c91cbf5d1044aad7cfbcd5f9ad52c4bb4247243e0340c1d8473d358c33542"
+  },
+  {
+    "index": 23,
+    "data": {
+      "datetime": "2026-11-03",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-04",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1036.829956,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1125520.16,
+      "portfolio_after": 1135984.78,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.227597,
+          "HOLD": 0.586009,
+          "BUY": 0.186394
+        },
+        "trackB_p_up": 0.589219
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "5b5c91cbf5d1044aad7cfbcd5f9ad52c4bb4247243e0340c1d8473d358c33542",
+    "hash": "c53bb88b7d1e04c1d0d25af1024c99c134e04bd376501d30021447916be1e80d"
+  },
+  {
+    "index": 24,
+    "data": {
+      "datetime": "2026-11-04",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-05",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1070.98999,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1162602.24,
+      "portfolio_after": 1156740.29,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.263991,
+          "HOLD": 0.515155,
+          "BUY": 0.220855
+        },
+        "trackB_p_up": 0.466712
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "c53bb88b7d1e04c1d0d25af1024c99c134e04bd376501d30021447916be1e80d",
+    "hash": "c4db7edd22e2694bd0993c3b05319e6c9f80c1eeb6d9f07b955e2aad4e26aad3"
+  },
+  {
+    "index": 25,
+    "data": {
+      "datetime": "2026-11-05",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-06",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1045.25,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1134660.45,
+      "portfolio_after": 1143681.35,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.292366,
+          "HOLD": 0.496633,
+          "BUY": 0.211001
+        },
+        "trackB_p_up": 0.642208
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "c4db7edd22e2694bd0993c3b05319e6c9f80c1eeb6d9f07b955e2aad4e26aad3",
+    "hash": "c80761212fad010f07cf49f816c6ea61e9edd4870eb2a1d2921664233ff00eb0"
+  },
+  {
+    "index": 26,
+    "data": {
+      "datetime": "2026-11-06",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-09",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1046.560059,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1136082.57,
+      "portfolio_after": 1157380.86,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.300203,
+          "HOLD": 0.476934,
+          "BUY": 0.222863
+        },
+        "trackB_p_up": 0.572189
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "c80761212fad010f07cf49f816c6ea61e9edd4870eb2a1d2921664233ff00eb0",
+    "hash": "326c2c7b702fd618595ba92f4da5291e34d78ba93e61905009e64eddf9ac5efe"
+  },
+  {
+    "index": 27,
+    "data": {
+      "datetime": "2026-11-09",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-10",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1063.910034,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1154916.66,
+      "portfolio_after": 1157337.39,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.255228,
+          "HOLD": 0.475007,
+          "BUY": 0.269766
+        },
+        "trackB_p_up": 0.471974
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "326c2c7b702fd618595ba92f4da5291e34d78ba93e61905009e64eddf9ac5efe",
+    "hash": "ab8372129c3c7bafb7d91755a038e90a101bc6b5c6dc8fb0074b32a45dcc2250"
+  },
+  {
+    "index": 28,
+    "data": {
+      "datetime": "2026-11-10",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-11",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1080.51001,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1172936.6,
+      "portfolio_after": 1180643.9,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.153208,
+          "HOLD": 0.68327,
+          "BUY": 0.163522
+        },
+        "trackB_p_up": 0.468884
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "ab8372129c3c7bafb7d91755a038e90a101bc6b5c6dc8fb0074b32a45dcc2250",
+    "hash": "43461c7455e4f65b07a0930c237c592bcde23a971465ba9b45e942f765f2dfd0"
+  },
+  {
+    "index": 29,
+    "data": {
+      "datetime": "2026-11-11",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-12",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1096.27002,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1190044.71,
+      "portfolio_after": 1185637.36,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.203633,
+          "HOLD": 0.538133,
+          "BUY": 0.258234
+        },
+        "trackB_p_up": 0.465939
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "43461c7455e4f65b07a0930c237c592bcde23a971465ba9b45e942f765f2dfd0",
+    "hash": "20009ed6a1a4624ccf63784f4537381c55f9523832e8ba82525fafec1f9ee0f5"
+  },
+  {
+    "index": 30,
+    "data": {
+      "datetime": "2026-11-12",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-13",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1094.589966,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1188220.95,
+      "portfolio_after": 1200834.91,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.187323,
+          "HOLD": 0.651165,
+          "BUY": 0.161512
+        },
+        "trackB_p_up": 0.477765
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "20009ed6a1a4624ccf63784f4537381c55f9523832e8ba82525fafec1f9ee0f5",
+    "hash": "cb9a6bda2740835cb92f4c0eb42711ba373f25edcdd98b022809eb9122a9f99a"
+  },
+  {
+    "index": 31,
+    "data": {
+      "datetime": "2026-11-13",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-16",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1111.180054,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1206230.15,
+      "portfolio_after": 1209009.06,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.2327,
+          "HOLD": 0.561254,
+          "BUY": 0.206046
+        },
+        "trackB_p_up": 0.468968
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "cb9a6bda2740835cb92f4c0eb42711ba373f25edcdd98b022809eb9122a9f99a",
+    "hash": "dee4fad6a4d0290c7cbdb7788e10109ea2b14fc6649af6bb4a0808d62cbbce44"
+  },
+  {
+    "index": 32,
+    "data": {
+      "datetime": "2026-11-16",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-17",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1110.48999,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1205481.06,
+      "portfolio_after": 1205035.95,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.222403,
+          "HOLD": 0.572794,
+          "BUY": 0.204803
+        },
+        "trackB_p_up": 0.507039
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "dee4fad6a4d0290c7cbdb7788e10109ea2b14fc6649af6bb4a0808d62cbbce44",
+    "hash": "4f04e2ca45df63496f1d6c1cbbc36d73378fb8e8328e77d63f42288c6c96c334"
+  },
+  {
+    "index": 33,
+    "data": {
+      "datetime": "2026-11-17",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-18",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1104.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1198435.91,
+      "portfolio_after": 1190424.63,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.18242,
+          "HOLD": 0.67606,
+          "BUY": 0.14152
+        },
+        "trackB_p_up": 0.502286
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "4f04e2ca45df63496f1d6c1cbbc36d73378fb8e8328e77d63f42288c6c96c334",
+    "hash": "397012ea9b29eae4f2fad02d0ddcee223ba36d76da4e1449dae382f2e64d899b"
+  },
+  {
+    "index": 34,
+    "data": {
+      "datetime": "2026-11-18",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-19",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1089.5,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1182695.59,
+      "portfolio_after": 1187395.93,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.282854,
+          "HOLD": 0.473603,
+          "BUY": 0.243544
+        },
+        "trackB_p_up": 0.585719
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "397012ea9b29eae4f2fad02d0ddcee223ba36d76da4e1449dae382f2e64d899b",
+    "hash": "636458e8bd9c4a8ad43c5df3924740c5e38fe8b3ae5390c38f6722eaa24191b8"
+  },
+  {
+    "index": 35,
+    "data": {
+      "datetime": "2026-11-19",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "fill_date": "2026-11-20",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1102.040039,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1196308.3,
+      "portfolio_after": 1196427.69,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.231013,
+          "HOLD": 0.576017,
+          "BUY": 0.19297
+        },
+        "trackB_p_up": 0.616718
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "83493619230f6571c741a6fe5267d81e0bee48926f345585dd7697c2d5eafc23",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
+    },
+    "prev_hash": "636458e8bd9c4a8ad43c5df3924740c5e38fe8b3ae5390c38f6722eaa24191b8",
+    "hash": "f785f340db3cbd0d3971150cc055a84cb24feef7f2d10b110ceca3f60c1bbb56"
+  },
+  {
+    "index": 36,
+    "data": {
+      "datetime": "2026-11-20",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION+FILL",
+      "late_entry": true,
+      "fill_date": "2026-11-23",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1090.140015,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1196427.69,
+      "portfolio_after": 1191825.01,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.298548,
+          "HOLD": 0.479397,
+          "BUY": 0.222055
+        },
+        "trackB_p_up": 0.611721
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "01fe39c5744bc3c99f0854e85b269feb95541220dfc641764b10e971fd62cbcd",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-25T13:21:07Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "f785f340db3cbd0d3971150cc055a84cb24feef7f2d10b110ceca3f60c1bbb56",
+    "hash": "81138a9e3d22efa203ff49fbb49bb0767279d8ebc474d95b53150d0e4ac352d8"
+  },
+  {
+    "index": 37,
+    "data": {
+      "datetime": "2026-11-23",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION+FILL",
+      "late_entry": true,
+      "fill_date": "2026-11-24",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1101.477448,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1191824.97,
+      "portfolio_after": 1218386.53,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.245499,
+          "HOLD": 0.50647,
+          "BUY": 0.248031
+        },
+        "trackB_p_up": 0.54756
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "ed09c3628152670d550b2574709f7b0307c35143bc1e9583419ec48d460a894a",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-25T13:28:35Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "81138a9e3d22efa203ff49fbb49bb0767279d8ebc474d95b53150d0e4ac352d8",
+    "hash": "419b8aabffa954c92ab73fe99d544bc4e18e4abed6e44cb2749ad77b20c7d3aa"
+  },
+  {
+    "index": 38,
+    "data": {
+      "datetime": "2026-11-24",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1122.378517,
+      "quantity": 0.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1218386.53,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.292711,
+          "HOLD": 0.475363,
+          "BUY": 0.231926
+        },
+        "trackB_p_up": 0.550216
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "ed09c3628152670d550b2574709f7b0307c35143bc1e9583419ec48d460a894a",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-25T13:28:35Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "419b8aabffa954c92ab73fe99d544bc4e18e4abed6e44cb2749ad77b20c7d3aa",
+    "hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7"
+  },
+  {
+    "index": 39,
+    "data": {
+      "datetime": "2026-11-24",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "FILL",
+      "decision_block_hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7",
+      "fill_date": "2026-11-25",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1122.676702,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1218386.52,
+      "portfolio_after": 1212918.06,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.292711,
+          "HOLD": 0.475363,
+          "BUY": 0.231926
+        },
+        "trackB_p_up": 0.550216
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "35c4451e2107cb062a66a6756656fbfce3939388c63e6ae3dc1b4cd33e192427",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-26T04:16:11Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "b4f05a3a6de4a3fece1d6446a6c9cd300593a415792835c7d82a55c1569cc2a7",
+    "hash": "16c4036ac9cfada9c92dd9940cfefb9942b2b2bbe2d26bbc2c4e7dddf739f6d2"
+  },
+  {
+    "index": 40,
+    "data": {
+      "datetime": "2026-11-25",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1117.340963,
+      "quantity": 0.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1212918.06,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.222967,
+          "HOLD": 0.577595,
+          "BUY": 0.199438
+        },
+        "trackB_p_up": 0.612661
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "35c4451e2107cb062a66a6756656fbfce3939388c63e6ae3dc1b4cd33e192427",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-26T04:16:11Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "16c4036ac9cfada9c92dd9940cfefb9942b2b2bbe2d26bbc2c4e7dddf739f6d2",
+    "hash": "f734cfc461589ecc13e4efe47a7ae81bac601f8bf4ca9fd9d908f81bfba0bd9f"
+  },
+  {
+    "index": 41,
+    "data": {
+      "datetime": "2026-11-25",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "FILL",
+      "decision_block_hash": "f734cfc461589ecc13e4efe47a7ae81bac601f8bf4ca9fd9d908f81bfba0bd9f",
+      "fill_date": "2026-11-27",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1116.549312,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1212918.06,
+      "portfolio_after": 1225194.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.222967,
+          "HOLD": 0.577595,
+          "BUY": 0.199438
+        },
+        "trackB_p_up": 0.612661
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3b28640c6783811526579af099f5ee4bf23cb84fd51417b8d20dcd9c55e81723",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-28T04:04:40Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "provisional"
+    },
+    "prev_hash": "f734cfc461589ecc13e4efe47a7ae81bac601f8bf4ca9fd9d908f81bfba0bd9f",
+    "hash": "c67182a41b30c4cef44b21c63bb5046f56d488253be090fb1b4d8ae64997eefe"
+  },
+  {
+    "index": 42,
+    "data": {
+      "datetime": "2026-11-27",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1128.649978,
+      "quantity": 0.0,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1225194.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.211557,
+          "HOLD": 0.546459,
+          "BUY": 0.241985
+        },
+        "trackB_p_up": 0.515693
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3b28640c6783811526579af099f5ee4bf23cb84fd51417b8d20dcd9c55e81723",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-11-28T04:04:40Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "provisional"
+    },
+    "prev_hash": "c67182a41b30c4cef44b21c63bb5046f56d488253be090fb1b4d8ae64997eefe",
+    "hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f"
+  },
+  {
+    "index": 43,
+    "data": {
+      "datetime": "2026-11-27",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "FILL",
+      "decision_block_hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f",
+      "fill_date": "2026-11-30",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1126.429263,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1225194.45,
+      "portfolio_after": 1205016.45,
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.211557,
+          "HOLD": 0.546459,
+          "BUY": 0.241985
+        },
+        "trackB_p_up": 0.515693
+      },
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3904e91d8d3f3294480c976e5b6b4c58720710d366c24d518f02a82f7b9f8040",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-12-01T11:04:14Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "6e7266192536852dc388cf3cd8ae1d995c4e7c362c2318987e4a96c323fa076f",
+    "hash": "c7df55a406ad1daaff341cb30306227b88d186d88a8c4689ce1ec5ce0da73b76"
+  },
+  {
+    "index": 44,
+    "data": {
+      "datetime": "2026-11-30",
+      "agent_id": "COST-V2-SELECTED",
+      "asset": "COST",
+      "phase": "review_test_2026-10-01_2026-11-30",
+      "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+      "block_type": "REVIEW_END",
+      "action": "NONE (window closed; position kept)",
+      "valuation": "mark-to-market at the 2026-11-30 close; position NOT sold - buy & hold held without interruption",
+      "close": 1110.06199,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "start_capital_usd": 1000000.0,
+      "start_date": "2026-10-01",
+      "first_fill": "2026-10-02",
+      "final_value_usd": 1205016.45,
+      "net_profit_usd": 205016.45,
+      "return_pct": 20.5016,
+      "costs_paid_usd": 1498.25,
+      "dividends": "included through dividend-adjusted (total-return) prices, e.g. the $30 special dividend of 2026-11-24",
+      "info_exit_costs_if_sold_usd": 1807.52,
+      "model_version": "cost-v2-buyhold | trackA mlp-lb20-dr0.5-l20.01-lr0.0003 + trackB HGB-d2, refit 2026-10-01",
+      "data_sha256": "3904e91d8d3f3294480c976e5b6b4c58720710d366c24d518f02a82f7b9f8040",
+      "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live",
+      "logged_at_utc": "2026-12-01T11:04:14Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "c7df55a406ad1daaff341cb30306227b88d186d88a8c4689ce1ec5ce0da73b76",
+    "hash": "bb9e83392e0d5ae00ae57f4be7e636613458d3b7f16dcd0ae7e1ede75c140e45"
+  }
+]

@@ -32,13 +32,15 @@ SURFACE, PANEL, INK, INK2, MUTED, GRID = "#f7f7f5", "#ffffff", "#0b0b0b", "#5251
 ACCENT = "#2a78d6"
 COL = {"Buy & Hold": "#2a78d6", "Track A": "#eb6834", "Track B": "#1baf7a",
        "Donchian 20/10": "#eda100", "SMA50 vol-target": "#e87ba4", "5-day momentum": "#008300",
-       "Track A (NN only)": "#b8b7b1", "Track A (AMD only)": "#8a8984"}
+       "Track A (NN only)": "#b8b7b1", "Track A (AMD only)": "#8a8984", "Track C": "#7a52c7"}
 DASH = {"5-day momentum": "dash", "Track A (NN only)": "dot", "Track A (AMD only)": "dot"}
 ACT_COL = {"BUY": "#1baf7a", "SELL": "#eb6834", "STOP": "#c0392b", "BUY+STOP": "#eda100", "HOLD": "#b8b7b1"}
 CLS_COL = {"SELL": "#eb6834", "HOLD": "#c9c8c2", "BUY": "#1baf7a"}
 WINDOWS = {"Review test · Oct–Nov 2026 ($1M)": "review", "Final test · 2021 → 2026": "holdout",
            "Confirmation · 2016 → 2020": "confirm"}
-MAIN = ["Buy & Hold", "Track A", "Track B", "5-day momentum", "Donchian 20/10", "SMA50 vol-target"]
+MAIN = ["Track C", "Buy & Hold", "Track A", "Track B", "5-day momentum", "Donchian 20/10", "SMA50 vol-target"]
+C_WIN = {"review": "octnov", "holdout": "holdout", "confirm": "confirm"}   # Track C result files per window
+MAIN_KEY = "Track C · LSTM + 4 agents"     # main strategy (decision ledger) since 2026-12-01; post-hoc choice, see AUDIT_NOTES §7
 FEE, SLIP, BAND, N_MOM, VOL_TARGET = 0.001, 0.0005, 0.10, 5, 0.40
 
 st.set_page_config(page_title="COST · Research & Decision Dashboard", page_icon="📈", layout="wide",
@@ -222,7 +224,7 @@ def _newest_forward():
 
 REVIEW_END = pd.Timestamp("2026-11-30")      # last day of the investment window (valued at its close, nothing sold)
 FWD_MAP = {"Buy & Hold": "v2 Buy & Hold (headline)", "Track A": "Track A · agents + judge", "Track B": "Track B · vol-targeted",
-           "Donchian 20/10": "Donchian 20/10", "SMA50 vol-target": "SMA50 vol-target"}
+           "Donchian 20/10": "Donchian 20/10", "SMA50 vol-target": "SMA50 vol-target", "Track C": "Track C · LSTM + 4 agents"}
 
 
 def _extend_review(E, pA, pB, data_end):
@@ -260,6 +262,7 @@ def load_review():
     E = pd.DataFrame({"Buy & Hold": e["Buy&Hold"], "Track A": e["Track A FULL"], "Track A (NN only)": e["Track A NN"],
                       "Track A (AMD only)": e["Track A AMD"], "Track B": e["Track B"], "Donchian 20/10": e["Donchian 20/10"],
                       "SMA50 vol-target": e["SMA50 vol-target"]}).dropna(how="all")
+    E["Track C"] = pd.read_csv(RES / "C_octnov_equity.csv", index_col=0, parse_dates=True)["Track C"].reindex(E.index)
     locked_end = R["data_end"]
     v2s = _j(RES / "octnov_v2_summary.json")["result"]
     S = {"trackA": {"portfolio": {"FULL": o["Track A FULL"], "NN": o["Track A NN"], "AMD": o["Track A AMD"],
@@ -287,6 +290,7 @@ def load_window(w):
     E = pd.DataFrame({"Buy & Hold": eA["Buy&Hold"], "Track A": eA["FULL"], "Track A (NN only)": eA["NN"],
                       "Track A (AMD only)": eA["AMD"], "Track B": eB["Model"],
                       "Donchian 20/10": eB["Donchian 20/10"], "SMA50 vol-target": eB["SMA50 vol-target (no model)"]}).dropna(how="all")
+    E["Track C"] = pd.read_csv(RES / f"C_{w}_equity.csv", index_col=0, parse_dates=True)["Track C"].reindex(E.index)
     pA = pd.read_csv(RES / f"A_{w}_predictions.csv", index_col=0, parse_dates=True)
     pB = pd.read_csv(RES / f"B_{w}_predictions.csv", index_col=0, parse_dates=True)
     log = pd.read_csv(RES / f"A_{w}_FULL_daily_log.csv", parse_dates=["decision_date", "fill_date"])
@@ -424,6 +428,31 @@ def momentum(w):
 
 
 @st.cache_data(show_spinner=False, ttl=300)   # re-read new forward data / ledger blocks
+def trackc_events(w):
+    """Track C decisions per window. Review: newest forward run (continuous portfolio since 1 Oct, same as the ledger),
+    else the locked Oct–Nov file. Columns: decision_date, fill_date, forecast_mu_%, risk_target_weight, action, ..."""
+    if w == "review":
+        fs = sorted(RES.glob("forward_*_trackC_events.csv"))
+        f = fs[-1] if fs else RES / "C_octnov_events.csv"
+    else:
+        f = RES / f"C_{w}_events.csv"
+    return pd.read_csv(f, parse_dates=["decision_date", "fill_date"])
+
+
+def trackc_accuracy(w, pB_):
+    """Direction accuracy of the LSTM forecast (sign of mu vs the realised next open-to-open return) and the
+    'always up' baseline, on decisions whose outcome is known. Same target as Track B (fwd)."""
+    if w == "review":
+        ev = trackc_events(w).set_index("decision_date")
+        mu = ev["forecast_mu_%"].reindex(pB_.index); fwd = pB_.fwd
+    else:
+        pr = pd.read_csv(RES / f"C_{w}_predictions.csv", index_col=0, parse_dates=True); mu, fwd = pr.mu, pr.fwd
+    ok = mu.notna() & fwd.notna()
+    if not ok.any():
+        return np.nan, np.nan, 0
+    return float(((mu[ok] > 0) == (fwd[ok] > 0)).mean()), float((fwd[ok] > 0).mean()), int(ok.sum())
+
+
 def positions(w):
     """Target exposure (0–1) chosen at each decision close, per strategy. Track A = actual exposure after its decision."""
     px = load_static()[0]; S_, E_, pA_, pB_, log_ = load_window(w); idx = pB_.index
@@ -439,7 +468,9 @@ def positions(w):
     after = idx > lg.index.max()                             # forward sessions: no Track A log rows
     if after.any() and E_["Track A"].loc[lg.index.max():].nunique() == 1:
         a_exp[after] = 0.0                                   # equity unchanged since the log end -> still in cash
-    return pd.DataFrame({"Buy & Hold": 1.0, "Track A": a_exp,
+    evc = trackc_events(w).set_index("decision_date").risk_target_weight
+    evc = evc[~evc.index.duplicated()].reindex(idx).ffill().fillna(0.0)
+    return pd.DataFrame({"Track C": evc, "Buy & Hold": 1.0, "Track A": a_exp,
                          "Track B": ((pB_.p_up > 0.5).astype(float) * volw.reindex(idx)).fillna(0.0),
                          "5-day momentum": mom_signal(c).reindex(idx),
                          "Donchian 20/10": don.reindex(idx),
@@ -619,7 +650,9 @@ bh, ta = P["Buy & Hold"], P["Track A"]
 A_, B_, cmA, cmB, nA, nB = cls_metrics(pA, pB)
 WLABEL = {"review": "Review test · fresh USD 1M on 1 Oct 2026", "holdout": "Out-of-sample · run once, locked",
           "confirm": "Out-of-sample confirmation"}[W]
-HEAD = "Buy & Hold"   # pre-registered v2 selection (frozen/config_v2.json)
+HEAD = "Track C"      # main strategy since 2026-12-01 (post-hoc choice; pre-registered v2 = Buy & Hold, kept as benchmark)
+tc = P["Track C"]
+C_ACC, C_UP, C_N = trackc_accuracy(W, pB)
 
 
 def series_y(sr):
@@ -631,7 +664,7 @@ YFMT = (".0%", lambda v: spct(v)) if units_mode == "Return (%)" else ("$,.3s", l
 # ======================================================================================== header
 st.markdown(f"""<div class="hdr"><div><div class="eyebrow">Final project · leakage-free prediction bot</div>
 <div class="t">COST — Research &amp; Decision Dashboard</div>
-<div class="s">Multi-agent MLP (Track A) · gradient-boosting classifier (Track B) · pre-registered v2 selection ·
+<div class="s">Main strategy: Track C — LSTM forecaster + 4 agents · MLP (Track A) and boosting (Track B) for comparison · buy &amp; hold benchmark ·
 {wname.split('·')[0].strip()} · {E.index[0]:%d %b %Y} → {E.index[-1]:%d %b %Y} · start {usd(invest)}, costs included</div></div>
 <div><span class="pill info">{WLABEL}</span><span class="pill warn">Hypothetical backtest — not live trading</span></div></div>""",
             unsafe_allow_html=True)
@@ -643,38 +676,37 @@ tabs = st.tabs(["🏠 Overview", "🏁 Strategy arena (Oct–Nov)", "🌳 Model 
 with tabs[0]:
     if W == "review":                                        # investment window status (1 Oct -> 30 Nov 2026 close)
         if E_full.index.max() >= REVIEW_END:
-            fin = E_full["Buy & Hold"].loc[REVIEW_END]
-            st.success(f"Investment window closed at the 30 Nov 2026 close. Buy & hold was held without interruption "
-                       f"(nothing sold): {usd(invest)} on 1 Oct → **{usd(fin)}** ({spct(fin / invest - 1)}). "
-                       f"Decisions after that are the forward paper continuation (📡 Live signal tab).")
+            fin = E_full["Track C"].loc[REVIEW_END]
+            st.success(f"Investment window closed at the 30 Nov 2026 close. Track C (LSTM + 4 agents) bought at the 2 Oct open "
+                       f"and kept the position (nothing sold): {usd(invest)} on 1 Oct → **{usd(fin)}** ({spct(fin / invest - 1)}). "
+                       f"The same Track C portfolio continues as the forward paper test (📡 Live signal tab).")
         else:
-            st.info(f"Investment window running: 1 Oct → 30 Nov 2026 close. Latest close {E_full.index.max():%d %b %Y}; "
-                    f"buy & hold is held without interruption until the window closes.")
+            st.info(f"Investment window running: 1 Oct → 30 Nov 2026 close. Latest close {E_full.index.max():%d %b %Y}.")
     c = st.columns(6)
     tb = P["Track B"]
     if W == "review":
-        kpi(c[0], "Headline final value", usd(bh["Final value"]), f"v2 selection: Buy & Hold · from {usd(E['Buy & Hold'].iloc[0])}", COL[HEAD])
-        kpi(c[1], "Headline return", spct(bh["Return"]), f"Track B {spct(tb['Return'])} · Track A {spct(ta['Return'])}", COL[HEAD])
-        kpi(c[2], "Sharpe (annualised)", num(bh["Sharpe"]), f"Track B {num(tb['Sharpe'])}", COL[HEAD])
-        kpi(c[3], "Max drawdown", pct(bh["Max drawdown"]), f"Track B {pct(tb['Max drawdown'])}", COL[HEAD])
-        v2c = S["trackB"]["portfolio"]["Buy&Hold"]
-        kpi(c[4], "Trades", "1 BUY", f"{v2log.fill_date.iloc[0]:%d %b} open · costs {usd((v2c['fees_usd'] + v2c['slippage_usd']) * SCALE)}", COL[HEAD])
-        kpi(c[5], "Track B accuracy", pct(B_["Accuracy"]), f"always-up {pct(B_['Baseline accuracy (always up)'])}", COL["Track B"])
+        kpi(c[0], "Track C final value", usd(tc["Final value"]), f"main strategy · buy & hold {usd(bh['Final value'])}", COL[HEAD])
+        kpi(c[1], "Track C return", spct(tc["Return"]), f"Track B {spct(tb['Return'])} · Track A {spct(ta['Return'])}", COL[HEAD])
+        kpi(c[2], "Sharpe (annualised)", num(tc["Sharpe"]), f"buy & hold {num(bh['Sharpe'])}", COL[HEAD])
+        kpi(c[3], "Max drawdown", pct(tc["Max drawdown"]), f"buy & hold {pct(bh['Max drawdown'])}", COL[HEAD])
+        evr = trackc_events("review"); evr = evr[evr.decision_date < REVIEW_END]
+        buys = evr[evr.action != "HOLD"]
+        kpi(c[4], "Trades", f"{len(buys)} " + (buys.action.iloc[0] if len(buys) == 1 else "trades"),
+            (f"{buys.fill_date.iloc[0]:%d %b} open · then held" if len(buys) else "no trade"), COL[HEAD])
+        kpi(c[5], "Track C direction acc.", pct(C_ACC), f"always-up {pct(C_UP)} · {C_N} days", COL[HEAD])
     else:
-        pf = S["trackA"]["portfolio"]["FULL"]
-        kpi(c[0], "Track A final value", usd(ta["Final value"]), f"Buy & hold {usd(bh['Final value'])}", COL["Track A"])
-        kpi(c[1], "Track A return", spct(ta["Return"]), f"Buy & hold {spct(bh['Return'])}", COL["Track A"])
-        kpi(c[2], "Sharpe (annualised)", num(ta['Sharpe']), f"Buy & hold {num(bh['Sharpe'])}", COL["Track A"])
-        kpi(c[3], "Max drawdown", pct(ta["Max drawdown"]), f"Buy & hold {pct(bh['Max drawdown'])}", COL["Track A"])
-        kpi(c[4], "Avg. market exposure", pct(POS["Track A"].mean(), 0),
-            f"{pf['closed_trades']} closed trades (full window) · win {num(pf.get('win_rate_%'), 0)}%", COL["Track A"])
-        kpi(c[5], "Track A accuracy", pct(A_["Accuracy"]), f"majority baseline {pct(A_['Baseline accuracy (majority class)'])}", COL["Track A"])
+        kpi(c[0], "Track C final value", usd(tc["Final value"]), f"Buy & hold {usd(bh['Final value'])}", COL[HEAD])
+        kpi(c[1], "Track C return", spct(tc["Return"]), f"Buy & hold {spct(bh['Return'])} · Track A {spct(ta['Return'])}", COL[HEAD])
+        kpi(c[2], "Sharpe (annualised)", num(tc['Sharpe']), f"Buy & hold {num(bh['Sharpe'])}", COL[HEAD])
+        kpi(c[3], "Max drawdown", pct(tc["Max drawdown"]), f"Buy & hold {pct(bh['Max drawdown'])}", COL[HEAD])
+        kpi(c[4], "Avg. market exposure", pct(POS["Track C"].mean(), 0), f"Track A {pct(POS['Track A'].mean(), 0)}", COL[HEAD])
+        kpi(c[5], "Track C direction acc.", pct(C_ACC), f"always-up {pct(C_UP)} · {C_N:,} days", COL[HEAD])
     st.write("")
 
     sel = st.pills("Strategies on the charts", MAIN + ["Track A (NN only)", "Track A (AMD only)"], selection_mode="multi",
-                   default=["Buy & Hold", "Track A", "Track B", "5-day momentum"], key="sel_strats",
+                   default=["Track C", "Buy & Hold", "Track A", "Track B"], key="sel_strats",
                    help="Click to add or remove a strategy. NN-only and AMD-only are Track A ablations.")
-    sel = [k for k in (sel or ["Buy & Hold"]) if k in E]
+    sel = [k for k in (sel or ["Track C"]) if k in E]
 
     l, r = st.columns([2.2, 1])
     with l:
@@ -759,8 +791,11 @@ with tabs[0]:
     if W == "review" and not sub:
         sh_ = S["trackA"]["portfolio"]["shuffled_FULL"]
         st.markdown(f"""<div class="card note">
-        <b>0. Headline — v2 Buy &amp; Hold: {usd(bh['Final value'])} ({spct(bh['Return'])}).</b> Selected in advance on 2012–2020 data
-        (none of five low-turnover designs beat it), so using it here involves no look-ahead.<br>
+        <b>0. Main strategy — Track C (LSTM + 4 agents): {usd(tc['Final value'])} ({spct(tc['Return'])}).</b> It bought at the
+        2 Oct open and held, so it equals buy &amp; hold ({usd(bh['Final value'])}). Track C was made the main strategy on 1 Dec 2026,
+        <b>after</b> these results were known (post-hoc); the pre-registered v2 selection was buy &amp; hold, whose ledger is archived in
+        <code>ledger_archive/v2_buyhold/</code>. Its forecasts showed no skill in the long tests (direction accuracy here
+        {pct(C_ACC)} vs {pct(C_UP)} "always up").<br>
         <b>1. Track A stayed in cash.</b> From a cold USD 1M cash start the MLP ranked HOLD most likely on every one of the
         {len(pA)} sessions (P(BUY) never above {pct(pA.p_buy.max(), 0)}), so the judge opened no position: final value
         {usd(ta['Final value'])} ({spct(ta['Return'])}), no costs, no drawdown.<br>
@@ -784,12 +819,15 @@ with tabs[0]:
         drawdown was {pct(ta['Max drawdown'])} vs {pct(bh['Max drawdown'])} for buy-and-hold.<br>
         <b>3. Forecasting skill is weak.</b> Track A accuracy {pct(A_['Accuracy'])} vs {pct(A_['Baseline accuracy (majority class)'])}
         majority class; Track B {pct(B_['Accuracy'])} vs {pct(B_['Baseline accuracy (always up)'])} "always up".<br>
-        <b>4. The pre-registered v2 selection chose buy-and-hold</b> — none of five low-turnover designs beat it on 2012–2020.
+        <b>4. Track C (main strategy since 1 Dec 2026, chosen post-hoc):</b> {spct(tc['Return'])}, max drawdown
+        {pct(tc['Max drawdown'])}; direction accuracy {pct(C_ACC)} vs {pct(C_UP)} "always up" → no forecasting skill.
+        The pre-registered v2 selection chose buy-and-hold.
         </div>""", unsafe_allow_html=True)
 
 # ============================================================================ 1b. STRATEGY ARENA
 COL["Track C"] = "#7a52c7"
-FAMILY_COL = {"Headline": COL["Buy & Hold"], "Model track": COL["Track A"], "Baseline": COL["Donchian 20/10"], "Rule (Strategies.jpeg)": MUTED}
+FAMILY_COL = {"Main strategy": COL["Track C"], "Benchmark (v2)": COL["Buy & Hold"], "Model track": COL["Track A"],
+              "Baseline": COL["Donchian 20/10"], "Rule (Strategies.jpeg)": MUTED}
 
 
 @st.cache_data(show_spinner=False)
@@ -818,7 +856,8 @@ def load_trackc_rules(mtimes):
 
 
 def family(k):
-    if k.startswith("v2"): return "Headline"
+    if k == MAIN_KEY: return "Main strategy"
+    if k.startswith("v2"): return "Benchmark (v2)"
     if k.startswith("Track"): return "Model track"
     if k.startswith("rule"): return "Rule (Strategies.jpeg)"
     return "Baseline"
@@ -848,7 +887,7 @@ def _arena():
         T = pd.DataFrame(fs["review_window_all_strategies"]).T
         T["family"] = [family(k) for k in T.index]
         T = T.astype({"final_usd": float, "return_%": float, "max_dd_%": float, "trades": int, "costs_usd": float, "next_open_weight": float})
-        head_ret = float(T.loc["v2 Buy & Hold (headline)", "return_%"])
+        head_ret = float(T.loc[MAIN_KEY, "return_%"])
 
         c1, c2 = st.columns([3, 2])
         with c1:
@@ -859,14 +898,14 @@ def _arena():
         key = {"Return": ("return_%", False), "Max drawdown": ("max_dd_%", False), "Transactions": ("trades", True)}[sort_by]
         Tv = Tv.sort_values([key[0], "return_%"], ascending=[key[1], False])
 
-        others = T.drop("v2 Buy & Hold (headline)")
+        others = T.drop(MAIN_KEY)
         best = others["return_%"].idxmax()
         k = st.columns(5)
-        kpi(k[0], "Headline · v2 Buy & Hold", usd(T.loc["v2 Buy & Hold (headline)", "final_usd"] * SCALE), f"{head_ret:+.2f}% since 1 Oct", COL["Buy & Hold"])
+        kpi(k[0], "Main · Track C (LSTM)", usd(T.loc[MAIN_KEY, "final_usd"] * SCALE), f"{head_ret:+.2f}% since 1 Oct", COL["Track C"])
         tie = abs(others.loc[best, "return_%"] - head_ret) < 1e-9
         kpi(k[1], "Best other strategy", f"{others.loc[best, 'return_%']:+.2f}%",
-            best.replace("rule · ", "") + (" · tied with the headline" if tie else ""), arena_colour(best))
-        kpi(k[2], "Beat the headline", f"{int((others['return_%'] > head_ret + 1e-9).sum())} / {len(others)}",
+            best.replace("rule · ", "") + (" · tied with Track C" if tie else ""), arena_colour(best))
+        kpi(k[2], "Beat Track C", f"{int((others['return_%'] > head_ret + 1e-9).sum())} / {len(others)}",
             f"{int((abs(others['return_%'] - head_ret) < 1e-9).sum())} tied with it", ACCENT)
         kpi(k[3], "Never traded", f"{int((T.trades == 0).sum())}", "no entry signal in the window", MUTED)
         kpi(k[4], "Lost money", f"{int((T['return_%'] < 0).sum())}", "net of costs", "#c0392b")
@@ -875,7 +914,7 @@ def _arena():
         tab_df = pd.DataFrame({
             "strategy": [s.replace("rule · ", "") for s in Tv.index], "family": Tv.family.values,
             "final value": Tv.final_usd.values * SCALE, "net profit": (Tv.final_usd.values - START_USD) * SCALE,
-            "return": Tv["return_%"].values / 100, "vs headline (pp)": Tv["return_%"].values - head_ret,
+            "return": Tv["return_%"].values / 100, "vs Track C (pp)": Tv["return_%"].values - head_ret,
             "max DD": Tv["max_dd_%"].values / 100, "transactions": Tv.trades.values, "costs": Tv.costs_usd.values * SCALE,
             "next open": ["cash" if w == 0 else f"long {100 * w:.0f}%" for w in Tv.next_open_weight.values]})
         rmin, rmax = float(T["return_%"].min()) / 100, float(T["return_%"].max()) / 100
@@ -883,13 +922,13 @@ def _arena():
             "final value": st.column_config.NumberColumn(format="$%,.0f"),
             "net profit": st.column_config.NumberColumn(format="$%+,.0f"),
             "return": st.column_config.ProgressColumn(format="percent", min_value=min(rmin, 0.0), max_value=max(rmax, 0.01)),
-            "vs headline (pp)": st.column_config.NumberColumn(format="%+.2f"),
+            "vs Track C (pp)": st.column_config.NumberColumn(format="%+.2f"),
             "max DD": st.column_config.NumberColumn(format="percent"),
             "costs": st.column_config.NumberColumn(format="$%,.0f")})
 
         st.markdown("##### Portfolio paths")
         rules_sorted = T[T.family == "Rule (Strategies.jpeg)"]["return_%"].sort_values()
-        default = ["v2 Buy & Hold (headline)", "Track A · agents + judge", "Track B · vol-targeted", "Track C · LSTM + 4 agents",
+        default = [MAIN_KEY, "v2 Buy & Hold (headline)", "Track A · agents + judge", "Track B · vol-targeted",
                    rules_sorted.index[-1], rules_sorted.index[0]]
         pick = st.multiselect("Strategies to plot", list(T.index), default=[x for x in default if x in T.index],
                               format_func=lambda s: s.replace("rule · ", "rule: "), key="arena_pick")
@@ -898,9 +937,9 @@ def _arena():
         for i, s in enumerate(pick):
             y = series_y(EQ[s] * SCALE); colr = arena_colour(s)
             dash = dashes[i % len(dashes)] if family(s) == "Rule (Strategies.jpeg)" else ("dash" if s.startswith("5-day") else "solid")
-            f.add_trace(go.Scatter(x=y.index, y=y, name=s.replace("rule · ", ""), line=dict(color=colr, width=2.2 if s.startswith("v2") else 1.8, dash=dash),
+            f.add_trace(go.Scatter(x=y.index, y=y, name=s.replace("rule · ", ""), line=dict(color=colr, width=2.6 if s == MAIN_KEY else 1.8, dash=dash),
                                    hovertemplate="%{y:" + ("$,.0f" if units_mode == "Value ($)" else ".2%") + "}"))
-            items.append((s.replace("rule · ", "").replace(" (headline)", ""), y.index[-1], float(y.iloc[-1]), colr))
+            items.append((s.replace("rule · ", "").replace(" (headline)", " (benchmark)"), y.index[-1], float(y.iloc[-1]), colr))
         f.update_layout(showlegend=False)
         st.plotly_chart(end_labels(f, items, YFMT[1], rmargin=260), width="stretch")
 
@@ -913,8 +952,8 @@ def _arena():
                          font=dict(color=INK2, size=11), xaxis=dict(showgrid=False), yaxis=dict(showgrid=False))
         st.plotly_chart(hm, width="stretch")
 
-        st.markdown(f"""<div class="card note"><b>Reading.</b> Buy &amp; hold (the pre-registered headline) bought at the first
-        open and was never beaten: Track C and ATR breakout tie it because they were also long from 2 Oct. Trend rules entered
+        st.markdown(f"""<div class="card note"><b>Reading.</b> Track C (the main strategy since 1 Dec, chosen post-hoc) bought at the
+        2 Oct open and held, so it ties buy &amp; hold (the pre-registered v2 selection) and ATR breakout; nothing beat them. Trend rules entered
         between 7 and 26 Oct and missed the rise before their signal. Mean-reversion rules waited for a dip that never came and
         stayed in cash. Each strategy keeps the settings frozen before the window (rules: 2000–2015; models: refit on outcomes
         before 1 Oct). Run <code>cost_project/cost_forward.py</code> after each US close to add sessions up to 30 Nov.</div>""",
@@ -925,7 +964,7 @@ def _arena():
         with st.expander("🧠 Track C — LSTM/GRU return forecaster with four agents (course methodology)", expanded=False):
             cc_, CS = TR["C_cfg"], TR["C"]
             st.markdown(f'<span class="pill info">selected on 2012–15: {cc_["cell"]} · {cc_["units"]} units · lookback {cc_["lookback"]} · '
-                        f'τ = {100 * cc_["tau"]:.2f}%</span><span class="pill warn">added after the final test was opened — reported beside the headline</span>',
+                        f'τ = {100 * cc_["tau"]:.2f}%</span><span class="pill warn">designed after the final test was opened; made the main strategy on 1 Dec 2026 (post-hoc)</span>',
                         unsafe_allow_html=True)
             fm = pd.DataFrame({lab: CS[w]["forecast"] for w, lab in (("confirm", "2016–20"), ("holdout", "2021–26"), ("octnov", "Oct–Nov 2026"))}).T
             st.dataframe(pd.DataFrame({"MAE %": fm["MAE_%"], "MAE zero forecast %": fm["MAE_zero_%"], "RMSE %": fm["RMSE_%"],
@@ -977,18 +1016,35 @@ with tabs[1]:
 
 # ============================================================================== 2. STRATEGY GUIDE
 GUIDE = {
+    "Track C": dict(
+        role=("Main strategy · LSTM forecaster + 4 agents (since 1 Dec 2026, post-hoc)", "ok"),
+        one="An LSTM network forecasts the next open-to-open return; four agents turn the forecast into a position: "
+            "forecast → strategy → risk → execution.",
+        steps=["Forecast agent: 5 LSTM seeds read the last 20 sessions of 22 features at the close of day t → expected return μ, "
+               "spread, share of seeds that say 'up'.",
+               "Strategy agent: LONG if μ > 0.05%, EXIT if μ < −0.05%, otherwise keep the current state.",
+               "Risk agent: long only, size min(1, 40% / 20-day volatility); a new entry needs ≥ 60% of seeds up; "
+               "−20% from the peak → cash for 20 sessions.",
+               "Execution agent: fill at the next open with 0.10% fee + 0.05% slippage; rebalance only on an in/out change "
+               "or a weight change above 10 points."],
+        params={"Network": "LSTM, 32 units, lookback 20, dropout 0.2, Dense 16", "Seeds": "5 (ensemble)", "τ": "0.05%",
+                "Selected on": "validation 2012–2015 (frozen/config_C.json)",
+                "Refit": "once, outcomes before 1 Oct 2026 (weights frozen in frozen/forward_refit_2026-10-01)",
+                "Made main strategy": "1 Dec 2026, after the results were known (AUDIT_NOTES §7)"},
+        why="It is the deep-learning model of the course brief and now drives the decision ledger. In the long tests its "
+            "forecasts were no better than a zero forecast, and buy & hold remains the bar to beat."),
     "Buy & Hold": dict(
-        role=("Headline · pre-registered v2 selection", "ok"),
+        role=("Benchmark · pre-registered v2 selection (ledger archived)", "info"),
         one="Buy COST with all the capital at the first open of the window, then hold to the end. No model, no timing.",
         steps=["Decision at the close of the first session: target weight = 100%.",
                "Fill at the next open with 0.10% fee + 0.05% slippage.",
                "Hold every later day (no rebalancing, no stop)."],
         params={"Target weight": "1.0 (always fully invested)", "Selected by": "frozen/config_v2.json (2012–2020)",
                 "Selection rule": cfg["v2"]["rule"], "Why chosen": "none of V1–V5 qualified"},
-        why="It is the benchmark every active strategy must beat. On COST — a steady compounder — it was also the "
-            "pre-registered choice, so it is the headline of the review test."),
+        why="It is the benchmark every active strategy must beat. It was the pre-registered v2 choice and was the ledger's "
+            "strategy until 1 Dec 2026; that chain is archived unchanged in ledger_archive/v2_buyhold/."),
     "Track A": dict(
-        role=("Main research model · MLP + agents + judge", "info"),
+        role=("Research model · MLP + agents + judge", "info"),
         one="A neural network predicts tomorrow's move as SELL / HOLD / BUY; three agents argue a case and a judge decides, "
             "with ATR-based risk sizing and a stop.",
         steps=[f"Build {N_FEAT_A} features at the close of day t (price/volume, mean reversion, AMD, ICT structure).",
@@ -1105,8 +1161,10 @@ with tabs[2]:
         node("Crash-risk classifiers", "P(20-day return &lt; −5%) · boosting (V4) and logistic (V5), inputs of the v2 overlays",
              ["judged on 2012–2020"], MUTED, ("v2", "warn"))])
     b3_ = branch("③ Trading strategies", "turn forecasts into positions", [
+        node("Track C · LSTM + 4 agents · MAIN", "forecast → strategy → risk → execution agents · vol-targeted long",
+             [ret_chip("Track C"), f"direction {pct(C_ACC)} vs up {pct(C_UP)}"], COL["Track C"], ("main · post-hoc", "ok")),
         node("Track A · agents + judge", "uses the MLP · agents add AMD, ICT, RSI, volatility · 2% risk, ATR stop",
-             [ret_chip("Track A"), f"exposure {pct(POS['Track A'].mean(), 0)}"], COL["Track A"], ("main", "info")),
+             [ret_chip("Track A"), f"exposure {pct(POS['Track A'].mean(), 0)}"], COL["Track A"], ("research", "info")),
         node("↳ NN only (ablation)", "network argmax alone, no agents", [ret_chip("Track A (NN only)")], COL["Track A (NN only)"]),
         node("↳ AMD only (ablation)", "structure signal alone, no network", [ret_chip("Track A (AMD only)")], COL["Track A (AMD only)"]),
         node("Track B · vol-targeted long", "uses boosting · long if P(up) &gt; 50%, weight min(1, 40% / vol20)",
@@ -1114,8 +1172,8 @@ with tabs[2]:
         node("v2 designs V1–V5", "SMA200 filters, 25% vol target, crash-risk overlays · low turnover",
              ["none qualified on 2012–2020", "→ Buy &amp; Hold selected"], MUTED, ("pre-registered", "ok"))])
     b4_ = branch("④ Benchmarks &amp; selection", "the bar every strategy must clear", [
-        node("Buy &amp; Hold · HEADLINE", "pre-registered v2 selection · buy on day 1, then hold", [ret_chip("Buy & Hold"), "1 trade"],
-             COL["Buy & Hold"], ("headline", "ok")),
+        node("Buy &amp; Hold · BENCHMARK", "pre-registered v2 selection · buy on day 1, then hold", [ret_chip("Buy & Hold"), "1 trade"],
+             COL["Buy & Hold"], ("pre-registered", "info")),
         node("5-day momentum", "long if C(t) &gt; C(t−5) · leakage-audited",
              [acc_chip(mom_acc_p, B_["Baseline accuracy (always up)"]), ret_chip("5-day momentum")], COL["5-day momentum"],
              ("post-hoc", "warn")),
@@ -1129,7 +1187,11 @@ with tabs[2]:
                 unsafe_allow_html=True)
 
     st.markdown("##### Comparison of every model and strategy")
-    MM = [("Track A · MLP ensemble", "Forecasting model", "Neural network, 5 seeds", "SELL/HOLD/BUY next day", "—",
+    MM = [("Track C · LSTM ensemble", "Forecasting model", "LSTM 32 units, 5 seeds", "next-day return (direction scored)", "—",
+           C_ACC, np.nan, C_UP, "Track C"),
+          ("Track C strategy (MAIN)", "Strategy · main since 1 Dec (post-hoc)", "LSTM + 4 agents", "weight 0–100%", "Track C LSTM",
+           np.nan, np.nan, np.nan, "Track C"),
+          ("Track A · MLP ensemble", "Forecasting model", "Neural network, 5 seeds", "SELL/HOLD/BUY next day", "—",
            A_["Accuracy"], A_["Balanced accuracy"], A_["Baseline accuracy (majority class)"], "Track A"),
           ("Track B · gradient boosting", "Forecasting model", "HistGradientBoosting depth 2", "up/down next open→open", "—",
            B_["Accuracy"], B_["Balanced accuracy"], B_["Baseline accuracy (always up)"], "Track B"),
@@ -1140,7 +1202,7 @@ with tabs[2]:
           ("Track A AMD only", "Strategy (ablation)", "AMD structure rule", "position 0/100%", "—", np.nan, np.nan, np.nan,
            "Track A (AMD only)"),
           ("Track B strategy", "Strategy", "P(up) > 50%, vol-targeted", "weight 0–100%", "Track B model", np.nan, np.nan, np.nan, "Track B"),
-          ("Buy & Hold (v2 headline)", "Benchmark · selected", "always invested", "weight 100%", "—", np.nan, np.nan, np.nan, "Buy & Hold"),
+          ("Buy & Hold (v2, pre-registered)", "Benchmark", "always invested", "weight 100%", "—", np.nan, np.nan, np.nan, "Buy & Hold"),
           ("5-day momentum", "Benchmark (post-hoc)", "1[C(t) > C(t−5)]", "weight 0/100%", "—", mom_acc_p, np.nan,
            B_["Baseline accuracy (always up)"], "5-day momentum"),
           ("Donchian 20/10", "Benchmark rule", "channel breakout", "weight 0/100%", "—", np.nan, np.nan, np.nan, "Donchian 20/10"),
@@ -1199,7 +1261,7 @@ with tabs[3]:
     p_ = P[pick]
     c = st.columns(5)
     kpi(c[0], "Final value", usd(p_["Final value"]), f"buy & hold {usd(bh['Final value'])}", COL[pick])
-    kpi(c[1], "Return", spct(p_["Return"]), f"vs buy & hold {spct(p_['Return'] - bh['Return'])} pts" if pick != HEAD else "benchmark", COL[pick])
+    kpi(c[1], "Return", spct(p_["Return"]), f"vs buy & hold {spct(p_['Return'] - bh['Return'])} pts" if pick != "Buy & Hold" else "benchmark", COL[pick])
     kpi(c[2], "Sharpe", num(p_["Sharpe"]), f"buy & hold {num(bh['Sharpe'])}", COL[pick])
     kpi(c[3], "Max drawdown", pct(p_["Max drawdown"]), f"buy & hold {pct(bh['Max drawdown'])}", COL[pick])
     kpi(c[4], "Avg. exposure", pct(POS[pick].mean(), 0), "share of equity in COST", COL[pick])
@@ -1216,7 +1278,7 @@ with tabs[3]:
         st.markdown(f"##### {pick} vs buy & hold")
         f = base_fig(300, None, YFMT[0])
         items = []
-        for k in dict.fromkeys([pick, HEAD]):
+        for k in dict.fromkeys([pick, "Buy & Hold"]):
             sr = series_y(E[k].dropna())
             f.add_trace(go.Scatter(x=sr.index, y=sr, name=k, line=dict(width=2.2, color=COL[k], dash=DASH.get(k, "solid")),
                                    hovertemplate="%{y:$,.0f}" if units_mode == "Value ($)" else "%{y:+.1%}"))
@@ -1309,7 +1371,7 @@ with tabs[3]:
              "Donchian 20/10": S["trackB"]["portfolio"]["Donchian 20/10"],
              "SMA50 vol-target": S["trackB"]["portfolio"]["SMA50 vol-target (no model)"],
              "Buy & Hold": S["trackB"]["portfolio"]["Buy&Hold"], "5-day momentum": s_mom}
-    acc_map = {"Track A": A_["Accuracy"], "Track B": B_["Accuracy"]}
+    acc_map = {"Track A": A_["Accuracy"], "Track B": B_["Accuracy"], "Track C": C_ACC}
     rows = []
     for k, p in P.items():
         x = extra.get(k, {})
@@ -1525,8 +1587,9 @@ with tabs[5]:
         rows_ = []
         for k in MAIN:
             v_ = POS_full.loc[t, k] if t in POS_full.index else np.nan
-            if k == HEAD and W == "review":
-                act = v2log.set_index("decision_date").action.get(t, "—")
+            if k == "Track C":
+                evt = trackc_events(W).drop_duplicates("decision_date").set_index("decision_date")
+                act = evt.action.get(t, "—")
             else:
                 prev = POS_full[k].shift(1).get(t, np.nan)
                 act = "BUY" if (v_ > 0 and not prev > 0) else ("SELL" if (prev > 0 and not v_ > 0) else "HOLD")
@@ -1572,7 +1635,11 @@ with tabs[6]:
             bt = L["block_type"].fillna("DECISION+FILL")
             filled = set(L.loc[bt != "DECISION", "datetime"])
             L = L[(bt != "DECISION") | ~L["datetime"].isin(filled)]
-            L = L[bt.reindex(L.index) != "REVIEW_END"].reset_index(drop=True)   # summary block, not a decision
+            L = L[~bt.reindex(L.index).isin(["REVIEW_END", "CHAIN_START"])].reset_index(drop=True)   # summary blocks, not decisions
+        if "track_c" in L:
+            tcv = L.pop("track_c").map(lambda m_: m_ if isinstance(m_, dict) else {})
+            L["LSTM μ %"] = tcv.map(lambda m_: m_.get("forecast_mu_pct", np.nan))
+            L["seeds up"] = tcv.map(lambda m_: m_.get("seed_agree_up", np.nan))
         mv = L.pop("model_views_info_only") if "model_views_info_only" in L else None
         mv = mv.map(lambda m_: m_ if isinstance(m_, dict) else {}) if mv is not None else None
         for k in ("SELL", "HOLD", "BUY"):
@@ -1581,8 +1648,17 @@ with tabs[6]:
             L["P(up) B"] = mv.map(lambda m_: m_.get("trackB_p_up", np.nan))
         L["portfolio_after"] = L["portfolio_after"] * SCALE
         src = "blockchain_ledger.json"
-        st.caption("Source: blockchain_ledger.json — decisions of the headline strategy (v2 Buy & Hold). "
-                   "Track A / Track B probabilities are stored for information only.")
+        cs = chain[0]["data"] if chain and chain[0]["data"].get("block_type") == "CHAIN_START" else None
+        if cs:
+            st.caption("Source: blockchain_ledger.json — decisions of the main strategy, Track C (LSTM + 4 agents). "
+                       "Oct–Nov blocks were logged on 1 Dec 2026 as late entries; Track A / Track B probabilities are info only.")
+            rc_ = cs["replaces_chain"]
+            st.markdown(f'<div class="card note"><b>Chain start (block 0).</b> {cs["disclosure"]}<br>Archived v2 chain: '
+                        f'{rc_["blocks"]} blocks, file SHA-256 <code>{rc_["file_sha256"][:16]}…</code>, tip '
+                        f'<code>{rc_["tip_hash"][:16]}…</code> → <code>{rc_["archived_as"]}</code></div>', unsafe_allow_html=True)
+        else:
+            st.caption("Source: blockchain_ledger.json — decisions of the pre-registered v2 Buy & Hold (the switch to Track C "
+                       "is applied by the next cloud run). Track A / Track B probabilities are stored for information only.")
     else:
         L = log.rename(columns={"decision_date": "datetime", "executed": "action", "qty": "quantity",
                                 "equity": "portfolio_after", "p_sell": "P(SELL)", "p_hold": "P(HOLD)", "p_buy": "P(BUY)"}).copy()
@@ -1597,7 +1673,7 @@ with tabs[6]:
         kpi(c[j + 1], f"{k} actions", f"{n_:,}", pct(n_ / max(len(L), 1)) + " of days", ACT_COL[k])
     st.write("")
 
-    st.markdown("##### COST price with " + ("headline-strategy executions" if W == "review" else "Track A executions"))
+    st.markdown("##### COST price with " + ("ledger-strategy executions" if W == "review" else "Track A executions"))
     pr = px_.Close.loc[L.datetime.min():L.datetime.max()]
     f = base_fig(380, "USD (adjusted close)", "$,.0f")
     f.add_trace(go.Scatter(x=pr.index, y=pr, name="COST close", line=dict(width=1.5, color="#8fb6e8"), hovertemplate="%{y:$,.2f}"))
@@ -1691,9 +1767,18 @@ with tabs[7]:
     top = ["SELL", "HOLD", "BUY"][int(np.argmax([pS, pH, pBuy]))]
     judge = pend.get("A_judge") or ("HOLD" if max(pS, pH, pBuy) < q.MIN_TOP_PROB else top)
     c = st.columns(5)
-    v2val = (fwd_s or {}).get("v2_mark_to_market", {}).get("value_at_data_end")
-    kpi(c[0], "Headline (v2) — action", pend.get("v2_action", "HOLD"),
-        f"stay invested · value {usd(v2val * SCALE)}" if v2val else "stay fully invested in COST", COL[HEAD])
+    live = (fwd_s or {}).get("trackC_live") or {}
+    pc = live.get("pending") or {}
+    if not pc:                                               # fallback: pending row of the newest Track C event file
+        evl = trackc_events("review")
+        if len(evl) and pd.isna(evl.fill_date.iloc[-1]) and "units_before" in evl:
+            pc = evl.iloc[-1].to_dict(); live = {"value_at_data_end": float(pc["portfolio_before"])}
+    if pc:
+        kpi(c[0], "Track C (main) — action", pc["action"],
+            f"μ {pc['forecast_mu_%']:+.3f}% · {pc['seed_agree_up']:.0%} seeds up · target {pc['risk_target_weight']:.0%} · "
+            f"value {usd(live['value_at_data_end'] * SCALE)}", COL["Track C"])
+    else:
+        kpi(c[0], "Track C (main) — action", "—", "no Track C forward run yet (next cloud run)", COL["Track C"])
     kpi(c[1], "Track A — judge", judge, f"network vote {top} · {pend.get('A_judge_reason', '')}", COL["Track A"])
     kpi(c[2], "Track B — P(up)", pct(pup), (f"LONG · target weight {pct(pend['B_target_weight'], 0)}" if "B_target_weight" in pend
                                            else ("LONG (vol-targeted)" if pup > 0.5 else "FLAT")), COL["Track B"])
@@ -1703,6 +1788,12 @@ with tabs[7]:
     kpi(c[3], "5-day momentum", "LONG" if r5l > 0 else "CASH", f"5-day return {spct(r5l)}", COL["5-day momentum"])
     kpi(c[4], "COST close", f"${pend['close']:,.2f}" if "close" in pend else f"${px_.Close.iloc[-1]:,.2f}", f"{pend['decision_date']}", ACCENT)
     st.write("")
+    if pc:
+        st.markdown(f'<div class="card note"><b>Track C agents at this close.</b> Forecast: μ = {pc["forecast_mu_%"]:+.3f}% '
+                    f'(seed spread {pc["forecast_sd_%"]:.3f}%, {pc["seed_agree_up"]:.0%} of 5 seeds up) → strategy '
+                    f'<b>{pc["strategy_signal"]}</b> (τ = 0.05%) → risk: target weight <b>{pc["risk_target_weight"]:.0%}</b> '
+                    f'({pc["risk_reason"]}) → execution: <b>{pc["action"]}</b> at the next open. '
+                    f'Holding {pc["units_before"]:,.2f} shares, cash {usd(pc["cash_before"] * SCALE)}.</div>', unsafe_allow_html=True)
     l, r = st.columns(2)
     with l:
         f = base_fig(260, None, ".0%")
@@ -1738,7 +1829,17 @@ with tabs[7]:
         f.add_hline(y=0.5, line=dict(color=INK2, width=1, dash="dot"))
         f.update_layout(yaxis=dict(range=[0, 1]), legend=dict(y=1.15))
         st.plotly_chart(f, width="stretch")
-        nd = fwd_s.get("v2_new_decisions_not_in_ledger", [])
+        evf = trackc_events("review")
+        if "forecast_mu_%" in evf:
+            st.markdown("##### Track C forecast since 1 Oct 2026 (LSTM μ, next open-to-open return)")
+            f = base_fig(260, None, ".2f")
+            f.add_trace(go.Bar(x=evf.decision_date, y=evf["forecast_mu_%"], name="LSTM μ (%)", marker=dict(color=COL["Track C"]),
+                               hovertemplate="%{y:+.3f}%<extra></extra>"))
+            for yv in (0.05, -0.05):
+                f.add_hline(y=yv, line=dict(color=INK2, width=1, dash="dot"))
+            f.update_layout(showlegend=False, yaxis=dict(title="forecast %, dotted = ±τ"))
+            st.plotly_chart(f, width="stretch")
+        nd = [] if live else fwd_s.get("v2_new_decisions_not_in_ledger", [])
         if nd:
             st.markdown(f'<div class="card note"><b>Headline decisions made after the ledger\'s last block</b> (not yet written to '
                         f'<code>blockchain_ledger.json</code>): ' + " · ".join(f"{x['decision_date']} {x['action']} → filled {x['fill_date']}, "
@@ -1746,7 +1847,8 @@ with tabs[7]:
     st.markdown(f"""<div class="card note">The models were refit once on data with outcomes before 1 Oct 2026 and are not retrained
     on new data; a forward update only re-creates that same refit (checked against the locked run) and scores the new sessions.
     The last block in the decision ledger is <b>{chain[-1]['data'].get('action', '—')}</b> ({chain[-1]['data'].get('datetime', '')[:10]}).
-    <b>Recommendation of the pre-registered v2 selection: {v2['selected_v2']}.</b> Signals are hypothetical research output, not advice.</div>""",
+    <b>Main strategy: Track C (LSTM + 4 agents), chosen on 1 Dec 2026 after the results were known; the pre-registered v2
+    selection was {v2['selected_v2']}.</b> Signals are hypothetical research output, not advice.</div>""",
                 unsafe_allow_html=True)
 
 # ============================================================================== 7. METHODOLOGY

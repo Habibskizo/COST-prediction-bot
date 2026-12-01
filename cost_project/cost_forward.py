@@ -12,6 +12,8 @@ What it does (and does not do):
     the script checks that the locked review predictions are reproduced before it reports any new day.
   * Writes results/forward_<end>_*.csv/json: signals for every session since 2026-10-01 (new days flagged),
     the pending decision for the next open, and the headline (v2 Buy & Hold) position marked to the new closes.
+  * Track C (LSTM + 4 agents) is the decision-making paper strategy of blockchain_ledger.json since 2026-12-01:
+    results/forward_<end>_trackC_events.csv holds its full continuous portfolio from 2026-10-01 plus the pending decision.
   * Never writes the ledgers. No parameter is chosen here.
 """
 import json
@@ -191,6 +193,50 @@ def review_all(df, d, pB, eqA, cfgA):
 REVIEW_END = pd.Timestamp("2026-11-30")
 
 
+def trackc_forward(d, review_eq):
+    """Track C (LSTM + 4 agents) as the decision-making paper strategy since 2026-12-01 (user decision, AUDIT_NOTES §7):
+    ONE continuous USD 1M portfolio from the 2026-10-01 decision to the newest close. Same frozen refit, same agents,
+    same tau; only the prediction end is open. Returns the event table (one row per decision; the last row is the
+    pending decision at the newest close, filled at the next open) and a summary. Nothing is fitted or chosen here."""
+    import cost_trackc as TC
+    cfgC = json.load(open(os.path.join(cp.FROZEN, "config_C.json")))
+    p, _ = TC.review_window(d, cfgC, end=d.index[-1] + pd.Timedelta(days=1))
+    oC = pd.read_csv(TC.R("octnov_predictions.csv"), index_col=0, parse_dates=True)
+    diff = float(np.abs(p.loc[oC.index, "mu"].values - oC.mu.values).max())
+    eq, w, ev, s = TC.run_agents(p, d, cfgC["tau"], agent_id=f"COST-C-{cfgC['cell']}")
+    # the review window (decisions up to 27 Nov, valued to the 30 Nov close) must be the same portfolio as review_all
+    rv = review_eq.dropna()
+    same = bool(np.allclose(eq.reindex(rv.index).values, rv.values, rtol=1e-9))
+    if not (diff < 1e-6 and same):
+        raise SystemExit(f"Track C forward path does not reproduce the review run (forecast diff {diff:.1e}, "
+                         f"same equity {same}) - stop")
+    last = p.index[-1]
+    if last == d.index[-1]:                                  # pending decision at the newest close (no next open yet)
+        es = s["end_state"]; st_units, st_cash = es["units"], es["cash"]
+        v_close = st_cash + st_units * float(d.Close[last])          # same steps as one more run_agents iteration
+        peak = max(es["peak"], v_close); dd = v_close / peak - 1; cool = es["cool"]
+        f = TC.forecast_agent(p.loc[last]); sig = TC.strategy_agent(f, st_units > 0, cfgC["tau"])
+        tgt, why = TC.risk_agent(sig, f, float(d.rv20[last]), st_units > 0, dd, cool)
+        cur = st_units * float(d.Close[last]) / v_close if v_close > 0 else 0.0
+        act = ("BUY" if tgt > 0 and st_units == 0 else "SELL" if tgt == 0 and st_units > 0
+               else ("REBALANCE" if abs(tgt - cur) > cp.BAND and tgt > 0 else "HOLD"))
+        ev = pd.concat([ev, pd.DataFrame([{
+            "decision_date": last, "fill_date": pd.NaT, "agent_id": f"COST-C-{cfgC['cell']}", "forecast_mu_%": 100 * f["mu"],
+            "forecast_sd_%": 100 * f["sd"], "seed_agree_up": f["agree_up"], "strategy_signal": sig, "risk_target_weight": tgt,
+            "risk_reason": why, "action": act, "quantity": np.nan, "fill_price": np.nan, "units_after": np.nan,
+            "cash_after": np.nan, "portfolio_before": v_close, "portfolio_after": np.nan,
+            "units_before": st_units, "cash_before": st_cash}])], ignore_index=True)
+    ev["units_before"] = ev.units_after.shift(1).fillna(0.0).where(ev.fill_date.notna(), ev.get("units_before"))
+    ev["cash_before"] = ev.cash_after.shift(1).fillna(cp.INITIAL).where(ev.fill_date.notna(), ev.get("cash_before"))
+    ev["forecast_rule"] = f"strategy: LONG if mu > {cfgC['tau']}, EXIT if mu < -{cfgC['tau']}, else keep state"
+    summ = {"config": {k: cfgC[k] for k in ("cell", "units", "lookback", "tau", "seeds_eval")},
+            "forecast_diff_vs_locked": diff, "review_equity_identical": same, "trades": s["trades"],
+            "costs_usd": s["fees_usd"] + s["slippage_usd"], "value_at_data_end": float(eq.iloc[-1]),
+            "pending": {k: (None if pd.isna(v) else (str(v.date()) if isinstance(v, pd.Timestamp) else v))
+                        for k, v in ev.iloc[-1].items()} if last == d.index[-1] else None}
+    return ev, summ
+
+
 pA_global, cfgA_atr_global, decA_global = [None], [None], [None]
 
 
@@ -242,6 +288,7 @@ def main():
 
     decA_global[0] = decA
     review = review_all(df, d, pB, eqA, cfgA)
+    evC, liveC = trackc_forward(d, review["equity"]["Track C · LSTM + 4 agents"])   # decision-making paper strategy
 
     tag = f"forward_{end}"
     out_p = os.path.join(cp.RES, f"{tag}_signals.csv")
@@ -262,15 +309,16 @@ def main():
                                   "return_since_start": float(mark.iloc[-1] / cp.INITIAL - 1)},
             "v2_new_decisions_not_in_ledger": new_dec,
             "trackA_value_at_data_end": float(eqA.iloc[-1]), "review_window_all_strategies": review["table"],
-            "review_window_checks": review["checks"], "review_window": review["window"], "refit_source": refit_source, "runtime_s": round(time.time() - t0)}
+            "review_window_checks": review["checks"], "review_window": review["window"], "trackC_live": liveC, "refit_source": refit_source, "runtime_s": round(time.time() - t0)}
     if save_bundle:                                          # reached only if every reproduction check passed
         man = RB.write_manifest({"trackA_max_abs_prob_diff": diffA, "trackB_max_abs_prob_diff": diffB, **review["checks"]})
         print(f"refit bundle saved: {len(man['files'])} model files -> {os.path.relpath(RB.DIR, HERE)}")
     review["equity"].to_csv(os.path.join(cp.RES, f"{tag}_review_equity.csv"))
     review["positions"].to_csv(os.path.join(cp.RES, f"{tag}_review_positions.csv"))
+    evC.to_csv(os.path.join(cp.RES, f"{tag}_trackC_events.csv"), index=False)
     cp.jdump(summ, os.path.join(cp.RES, f"{tag}_summary.json"), overwrite=True)
     print(json.dumps({k: summ[k] for k in ("data_end", "new_sessions", "reproduction", "pending_forward_signal",
-                                           "v2_mark_to_market", "v2_new_decisions_not_in_ledger")}, indent=1, default=str))
+                                           "v2_mark_to_market", "v2_new_decisions_not_in_ledger", "trackC_live")}, indent=1, default=str))
 
 
 if __name__ == "__main__":

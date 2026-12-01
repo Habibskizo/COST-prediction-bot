@@ -1,4 +1,6 @@
-"""Autonomous paper-decision logger for blockchain_ledger.json (headline strategy: v2 pre-registered Buy & Hold).
+"""Autonomous paper-decision logger for blockchain_ledger.json.
+Decision-making strategy since 2026-12-01: Track C (LSTM return forecaster + 4 agents). The former chain of the
+pre-registered v2 Buy & Hold is archived in ledger_archive/v2_buyhold/ (see `migrate` and AUDIT_NOTES section 7).
 
     python auto_ledger.py run        # scheduled job: fetch + recompute (cost_forward.main), then sync, receipt, git push
     python auto_ledger.py sync       # sync from the newest existing forward run, no download
@@ -14,7 +16,8 @@ Block types (commit + fill):
 
 Safety: the chain is verified before and after writing; existing blocks are never modified; a timestamped backup
 is written before each change; the write is atomic. Nothing here trains, tunes or chooses a parameter: the decision
-is the frozen v2 selection (target weight 1.0), Track A / Track B probabilities are stored for information only.
+comes from the frozen Track C refit (LSTM weights loaded from frozen/forward_refit_2026-10-01) and its fixed agent
+rules; Track A / Track B probabilities are stored for information only.
 HYPOTHETICAL PAPER DECISIONS - no broker, no order, not live trading.
 """
 import glob
@@ -48,11 +51,22 @@ LOCK = os.path.join(HERE, "auto_ledger.lock")
 REVIEW_FROM, REVIEW_TO = "2026-10-01", "2026-11-30"
 REVIEW_PHASE = "review_test_2026-10-01_2026-11-30"
 FWD_PHASE = "forward_live_paper_2026-12-01_onward"
-AGENT, ASSET = "COST-V2-SELECTED", "COST"
-STRATEGY = "v2 pre-registered selection: Buy&Hold (target weight 1.0)"
+AGENT, ASSET = "COST-C-LSTM", "COST"
+OLD_AGENT = "COST-V2-SELECTED"                       # archived chain (pre-registered v2 Buy & Hold)
+STRATEGY = ("Track C: LSTM next-day return forecaster (32 units, lookback 20, 5-seed ensemble) + 4 agents "
+            "(forecast / strategy / risk / execution), refit once on outcomes before 2026-10-01")
+MODEL_VERSION = ("cost-trackC lstm-u32-lb20-tau0.0005-5seeds, refit 2026-10-01 (frozen bundle) | info only: "
+                 "trackA mlp-lb20-dr0.5-l20.01-lr0.0003, trackB HGB-d2")
+ARCHIVE = os.path.join(ROOT, "ledger_archive", "v2_buyhold")
+SUBMITTED = os.path.join(ROOT, "blockchain_ledger_SUBMITTED_2026-10-01_2026-11-30.json")
 NOTE_REVIEW = "hypothetical paper test, USD 1M cash on 2026-10-01, not live"
-NOTE_FWD = ("hypothetical paper decision: forward continuation of the USD 1M paper test after the review window, "
-            "logged automatically; not live trading, no broker order")
+NOTE_FWD = ("hypothetical paper decision: forward continuation of the USD 1M Track C paper portfolio after the review "
+            "window, logged automatically; not live trading, no broker order")
+DISCLOSURE = ("Track C was made the decision-making strategy on 2026-12-01 by the project owner, AFTER the Oct-Nov "
+              "review results were known (post-hoc choice, not pre-registered). The pre-registered v2 selection was "
+              "Buy & Hold; its chain is archived unchanged in ledger_archive/v2_buyhold/. Track C itself is unchanged: "
+              "frozen config (validation 2012-15) and the single 2026-10-01 refit. In the review window Track C bought "
+              "at the 2 Oct open and never sold, so its USD result equals Buy & Hold's.")
 FIELDS = ("index", "data", "prev_hash")
 
 
@@ -100,9 +114,65 @@ def btype(b):
     return b["data"].get("block_type", "DECISION+FILL")
 
 
+NON_DECISION = ("REVIEW_END", "CHAIN_START")
+
+
 def last_decision(chain):
-    """Date of the newest headline decision (the one-off REVIEW_END result block is not a decision)."""
-    return max(b["data"]["datetime"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) != "REVIEW_END")
+    """Date of the newest decision of the current agent (REVIEW_END / CHAIN_START are not decisions)."""
+    ds = [b["data"]["datetime"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) not in NON_DECISION]
+    return max(ds) if ds else "0000-00-00"
+
+
+def chain_start_block(old_chain, old_sha, sub_sha):
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return {"datetime": REVIEW_FROM, "agent_id": AGENT, "asset": ASSET, "phase": REVIEW_PHASE, "strategy": STRATEGY,
+            "block_type": "CHAIN_START", "action": "NONE",
+            "replaces_chain": {"agent_id": OLD_AGENT, "archived_as": "ledger_archive/v2_buyhold/blockchain_ledger.json",
+                               "blocks": len(old_chain), "tip_hash": old_chain[-1]["hash"], "file_sha256": old_sha,
+                               "submitted_snapshot_sha256": sub_sha},
+            "disclosure": DISCLOSURE,
+            "late_logging": ("Oct-Nov Track C decisions are written on the logged_at_utc date as late entries, from the "
+                             "same frozen model outputs as the locked review run (results/C_octnov_events.csv)."),
+            "start_capital_usd": 1000000.0, "model_version": MODEL_VERSION, "note": NOTE_REVIEW,
+            "logged_at_utc": now, "logged_by": "auto_ledger.py"}
+
+
+def migrate(write=True):
+    """One-off switch (2026-12-01): archive the v2 Buy & Hold chain + its submitted snapshot, start the Track C chain.
+    Nothing is deleted: files are copied/moved unchanged into ledger_archive/v2_buyhold/. Returns the chain to sync."""
+    chain = json.load(open(BC))
+    if chain and chain[0]["data"].get("agent_id") == AGENT:
+        return chain
+    ok, msg = chain_valid(chain)
+    if not ok:
+        raise SystemExit(f"old chain invalid ({msg}) - refusing to archive it; nothing written")
+    if any(b["data"].get("agent_id") != OLD_AGENT for b in chain):
+        raise SystemExit("old chain holds blocks of an unexpected agent - stop, nothing written")
+    old_sha = file_sha(BC)
+    sub_sha = file_sha(SUBMITTED) if os.path.exists(SUBMITTED) else None
+    start = {"index": 0, "data": chain_start_block(chain, old_sha, sub_sha), "prev_hash": "0" * 64}
+    start["hash"] = bhash(start)
+    if not write:
+        log(f"dry-run: would archive the v2 chain ({len(chain)} blocks, sha {old_sha[:16]}) and start the Track C chain")
+        return [start]
+    os.makedirs(ARCHIVE, exist_ok=True)
+    dst = os.path.join(ARCHIVE, "blockchain_ledger.json")
+    if os.path.exists(dst):
+        raise SystemExit(f"{dst} already exists - stop, nothing overwritten")
+    shutil.copyfile(BC, dst)
+    if file_sha(dst) != old_sha:
+        raise SystemExit("archive copy differs from the original - stop")
+    with open(dst + ".sha256", "w") as f:
+        f.write(f"{old_sha}  blockchain_ledger.json\n")
+    for src in (SUBMITTED, SUBMITTED + ".sha256"):          # the professor's v2 snapshot: moved unchanged
+        if os.path.exists(src):
+            shutil.move(src, os.path.join(ARCHIVE, os.path.basename(src)))
+    with open(BC + ".tmp", "w") as f:
+        json.dump([start], f, indent=2, default=str)
+    os.replace(BC + ".tmp", BC)
+    log(f"MIGRATED: v2 Buy & Hold chain ({len(chain)} blocks, sha {old_sha[:16]}) archived to "
+        f"{os.path.relpath(ARCHIVE, ROOT)}; Track C chain started (CHAIN_START {start['hash'][:16]})")
+    return json.load(open(BC))
 
 
 def newest_forward():
@@ -123,23 +193,27 @@ def newest_forward():
     sig = pd.read_csv(os.path.join(RES, f"forward_{s['data_end']}_signals.csv"), index_col=0, parse_dates=True)
     if str(px.index[-1].date()) != s["data_end"]:
         raise SystemExit("forward summary and price file disagree on the last session - stop")
-    return s, rep, px, sig
+    evp = os.path.join(RES, f"forward_{s['data_end']}_trackC_events.csv")
+    if not os.path.exists(evp):
+        raise SystemExit(f"{os.path.basename(evp)} missing (forward run made before the Track C switch) - run cost_forward.py")
+    ev = pd.read_csv(evp, parse_dates=["decision_date", "fill_date"])
+    return s, rep, px, sig, ev
 
 
-def plan_blocks(chain, s, rep, px, sig):
-    """Return the list of `data` dicts to append, in order. Pure function of the inputs plus the clock."""
+def plan_blocks(chain, s, rep, px, sig, ev):
+    """Return the list of `data` dicts to append, in order. Pure function of the inputs plus the clock.
+    `ev` = Track C event table from cost_forward.trackc_forward (one row per decision; the last row may be pending)."""
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    v2 = pd.read_csv(os.path.join(RES, "octnov_v2_daily_log.csv"), parse_dates=["decision_date", "fill_date"])
-    U = float(v2.units.iloc[0])
-    if abs(chain[-1]["data"]["units_held"] - round(U, 6)) > 1e-6:
-        raise SystemExit("last block's units_held differs from the v2 log - stop")
-    model_version = chain[-1]["data"]["model_version"]
+    if not chain or btype(chain[0]) != "CHAIN_START" or chain[0]["data"].get("agent_id") != AGENT:
+        raise SystemExit("chain does not start with the Track C CHAIN_START block - run migrate first")
     sha = rep["COST"]["sha256"]
     bar = "provisional" if rep.get("provisional") else "final"
+    ev = ev[ev.decision_date >= pd.Timestamp(REVIEW_FROM)].reset_index(drop=True)
+    ev = ev.rename(columns={"forecast_mu_%": "mu_pct", "forecast_sd_%": "sd_pct"})
 
     by_date = {}
     for b in chain:
-        if b["data"].get("agent_id") == AGENT:
+        if b["data"].get("agent_id") == AGENT and btype(b) not in NON_DECISION:
             by_date.setdefault(b["data"]["datetime"], []).append(b)
 
     def views(t):
@@ -148,6 +222,11 @@ def plan_blocks(chain, s, rep, px, sig):
         r = sig.loc[t]
         return {"trackA_probs": {"SELL": round(float(r.p_sell), 6), "HOLD": round(float(r.p_hold), 6),
                                  "BUY": round(float(r.p_buy), 6)}, "trackB_p_up": round(float(r.p_up), 6)}
+
+    def trackc(r):
+        return {"forecast_mu_pct": round(float(r.mu_pct), 6), "forecast_sd_pct": round(float(r.sd_pct), 6),
+                "seed_agree_up": round(float(r.seed_agree_up), 4), "strategy_signal": r.strategy_signal,
+                "risk_target_weight": round(float(r.risk_target_weight), 6), "risk_reason": r.risk_reason}
 
     # The investment window is 1 Oct -> 30 Nov close. A decision made at the 30 Nov close executes at the 1 Dec open,
     # so it belongs to the forward continuation; decisions up to 27 Nov (valued up to the 30 Nov close) are the review.
@@ -160,90 +239,96 @@ def plan_blocks(chain, s, rep, px, sig):
 
     def tail(dd, extra, review=None):
         rv = in_review(dd) if review is None else review
-        return {**extra, "model_version": model_version, "data_sha256": sha,
+        return {**extra, "model_version": MODEL_VERSION, "data_sha256": sha,
                 "note": NOTE_REVIEW if rv else NOTE_FWD, "logged_at_utc": now,
                 "logged_by": "auto_ledger.py", "bar_status": bar}
 
+    def fill_fields(r):
+        f = r.fill_date
+        price = float(r.fill_price) if pd.notna(r.fill_price) else float(px.Open[f])
+        return {"fill_date": str(f.date()), "action": r.action, "quantity": round(float(r.quantity), 6),
+                "price": round(price, 6), "units_held": round(float(r.units_after), 6), "cash": round(float(r.cash_after), 2),
+                "portfolio_before": round(float(r.portfolio_before), 2), "portfolio_after": round(float(r.portfolio_after), 2)}
+
     def review_end(t):
-        """One-off result block at the 30 Nov close: final value of the uninterrupted buy & hold, nothing sold."""
-        prev = (out or [None])[-1] or None
-        last_fill = prev if prev and prev.get("block_type") in ("FILL", "DECISION+FILL") else None
-        if last_fill is None:
-            fills = [b["data"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) in ("FILL", "DECISION+FILL")]
-            last_fill = fills[-1] if fills else None
-        final = round(U * float(px.Close[t]), 2)
-        if last_fill is None or last_fill.get("fill_date") != REVIEW_TO or abs(last_fill["portfolio_after"] - final) > 1e-6 * final:
-            raise SystemExit(f"{REVIEW_TO}: the last FILL does not end at the {REVIEW_TO} close with value {final} - stop")
-        start = float(v2.portfolio_before.iloc[0])
-        v2r = json.load(open(os.path.join(RES, "octnov_v2_summary.json")))["result"]    # locked entry costs (the only trade)
-        entry_costs = round(v2r["fees_usd"] + v2r["slippage_usd"], 2)
+        """One-off result block at the 30 Nov close: the Track C portfolio marked to that close (position kept)."""
+        fills = [b["data"] for b in chain if b["data"].get("agent_id") == AGENT and btype(b) in ("FILL", "DECISION+FILL")]
+        fills += [x for x in out if x.get("block_type") in ("FILL", "DECISION+FILL")]
+        last_fill = fills[-1] if fills else None
+        if last_fill is None or last_fill.get("fill_date") != REVIEW_TO:
+            raise SystemExit(f"{REVIEW_TO}: no FILL ending at the {REVIEW_TO} close - stop")
+        units, cash = last_fill["units_held"], last_fill["cash"]
+        final = round(cash + units * float(px.Close[t]), 2)
+        if abs(last_fill["portfolio_after"] - final) > 1e-6 * final:
+            raise SystemExit(f"{REVIEW_TO}: last FILL value {last_fill['portfolio_after']} != marked value {final} - stop")
+        rowC = s["review_window_all_strategies"]["Track C · LSTM + 4 agents"]
+        if abs(rowC["final_usd"] - final) > 1e-6 * final:
+            raise SystemExit(f"{REVIEW_TO}: REVIEW_END value {final} differs from the review table {rowC['final_usd']} - stop")
+        start = 1000000.0
         return {**base(REVIEW_TO, review=True), "block_type": "REVIEW_END", "action": "NONE (window closed; position kept)",
-                "valuation": f"mark-to-market at the {REVIEW_TO} close; position NOT sold - buy & hold held without interruption",
-                "close": round(float(px.Close[t]), 6), "units_held": round(U, 6), "cash": 0.0,
-                "start_capital_usd": start, "start_date": REVIEW_FROM, "first_fill": str(v2.fill_date.iloc[0].date()),
+                "valuation": (f"mark-to-market at the {REVIEW_TO} close; open position NOT sold - "
+                              "Track C continues in the forward phase"),
+                "close": round(float(px.Close[t]), 6), "units_held": round(units, 6), "cash": round(cash, 2),
+                "start_capital_usd": start, "start_date": REVIEW_FROM,
                 "final_value_usd": final, "net_profit_usd": round(final - start, 2),
-                "return_pct": round(100 * (final / start - 1), 4), "costs_paid_usd": entry_costs,
+                "return_pct": round(100 * (final / start - 1), 4), "trades": int(rowC["trades"]),
+                "costs_paid_usd": round(float(rowC["costs_usd"]), 2),
                 "dividends": "included through dividend-adjusted (total-return) prices, e.g. the $30 special dividend of 2026-11-24",
-                "info_exit_costs_if_sold_usd": round(final * 0.0015, 2),
+                "info_exit_costs_if_sold_usd": round(units * float(px.Close[t]) * 0.0015, 2),
                 **tail(REVIEW_TO, {}, review=True)}
 
     has_end = any(btype(b) == "REVIEW_END" for b in chain)
-
-    dates = [t for t in px.index if t >= pd.Timestamp(REVIEW_FROM)]
+    prev = [b["data"] for b in chain if b["data"].get("portfolio_after") is not None]
+    last_after = prev[-1]["portfolio_after"] if prev else None
     out, warnings = [], []
-    prev_after = chain[-1]["data"].get("portfolio_after")
-    for i, t in enumerate(dates):
+    for r in ev.itertuples():
+        t = r.decision_date
         dd = str(t.date())
         if dd == REVIEW_TO and not has_end:
-            out.append(review_end(t)); has_end = True
+            out.append(review_end(t))
+            has_end = True
         blocks = by_date.get(dd, [])
         types = {btype(b) for b in blocks}
         has_dec = bool(types & {"DECISION", "DECISION+FILL"})
         has_fill = bool(types & {"FILL", "DECISION+FILL"})
         if has_fill:
             continue
-        fill_known = i + 1 < len(dates)
-        before = round(U * float(px.Close[t]), 2)
-        if has_dec and fill_known:                                   # FILL for a committed decision
+        filled = pd.notna(r.fill_date)
+        # every decision must start from the value where the chain left off (rel. tol.: dividend-rescale rounding)
+        exp = next((x["portfolio_after"] for x in reversed(out) if x.get("portfolio_after") is not None), last_after)
+        if exp is not None and abs(exp - float(r.portfolio_before)) > 1e-6 * exp:
+            raise SystemExit(f"{dd}: portfolio_before {float(r.portfolio_before):.2f} does not continue the chain ({exp}) - stop")
+        if has_dec and filled:                                       # FILL for a committed decision
             dec = next(b for b in blocks if btype(b) == "DECISION")
-            if abs(dec["data"]["portfolio_before"] - before) > 1e-6 * before:
-                warnings.append(f"{dd}: close revised after the DECISION block "
-                                f"({dec['data']['portfolio_before']} -> {before}); FILL uses current data")
-            f = dates[i + 1]
-            out.append({**base(dd), "block_type": "FILL", "decision_block_hash": dec["hash"],
-                        "fill_date": str(f.date()), "action": dec["data"]["action"], "quantity": 0.0,
-                        "price": round(float(px.Open[f]), 6), "units_held": round(U, 6), "cash": 0.0,
-                        "portfolio_before": before, "portfolio_after": round(U * float(px.Close[f]), 2),
-                        **tail(dd, {"model_views_info_only": dec["data"]["model_views_info_only"]})})
-        elif not has_dec and fill_known:                              # decision missed at its close -> late entry
-            f = dates[i + 1]
-            if out == [] and prev_after is not None and abs(prev_after - before) > 1e-6 * before:   # rel. tol.: dividend rescale rounding
-                raise SystemExit(f"{dd}: portfolio_before {before} does not continue the chain ({prev_after}) - stop")
-            out.append({**base(dd), "block_type": "DECISION+FILL", "late_entry": True,
-                        "fill_date": str(f.date()), "action": "HOLD", "quantity": 0.0,
-                        "price": round(float(px.Open[f]), 6), "units_held": round(U, 6), "cash": 0.0,
-                        "portfolio_before": before, "portfolio_after": round(U * float(px.Close[f]), 2),
-                        **tail(dd, {"model_views_info_only": views(t)})})
-        elif not has_dec:                                             # today's close: commit before the next open
+            if dec["data"]["action"] != r.action:
+                warnings.append(f"{dd}: DECISION said {dec['data']['action']}, execution did {r.action}")
+            out.append({**base(dd), "block_type": "FILL", "decision_block_hash": dec["hash"], **fill_fields(r),
+                        **tail(dd, {})})
+        elif filled:                                                 # decision not logged at its close -> late entry
+            out.append({**base(dd), "block_type": "DECISION+FILL", "late_entry": True, **fill_fields(r),
+                        **tail(dd, {"track_c": trackc(r), "model_views_info_only": views(t)})})
+        elif not has_dec:                                            # newest close: commit before the next open
             if pd.Timestamp.now(tz="UTC").tz_localize(None) >= next_open_utc(t):
                 warnings.append(f"{dd}: the next session has already opened but its bar is not in the data yet; "
                                 f"DECISION not written (it would not be a pre-open commitment) - it will be logged "
                                 f"as a late DECISION+FILL once the fill bar is available")
                 continue
-            out.append({**base(dd), "block_type": "DECISION", "action": "HOLD", "target_weight": 1.0,
+            out.append({**base(dd), "block_type": "DECISION", "action": r.action,
+                        "target_weight": round(float(r.risk_target_weight), 6),
                         "execution": "next session open (pending)", "decision_close": round(float(px.Close[t]), 6),
-                        "quantity": 0.0, "units_held": round(U, 6), "cash": 0.0, "portfolio_before": before,
-                        **tail(dd, {"model_views_info_only": views(t)})})
+                        "units_held": round(float(r.units_before), 6), "cash": round(float(r.cash_before), 2),
+                        "portfolio_before": round(float(r.portfolio_before), 2),
+                        **tail(dd, {"track_c": trackc(r), "model_views_info_only": views(t)})})
     return out, warnings
 
 
 def sync(write=True):
-    chain = json.load(open(BC))
+    s, rep, px, sig, ev = newest_forward()               # fail before migrating if the forward run lacks Track C
+    chain = migrate(write=write)
     ok, msg = chain_valid(chain)
     if not ok:
         raise SystemExit(f"blockchain_ledger.json invalid before writing: {msg} - stop")
-    s, rep, px, sig = newest_forward()
-    new, warnings = plan_blocks(chain, s, rep, px, sig)
+    new, warnings = plan_blocks(chain, s, rep, px, sig, ev)
     for w in warnings:
         log("WARNING " + w)
     log(f"forward data end {s['data_end']} ({'provisional' if rep.get('provisional') else 'final'} bar); "
@@ -312,7 +397,9 @@ def git_publish(added):
              "cost_project/results", "cost_project/data/forward"] + glob.glob(os.path.join(ROOT, "blockchain_ledger_*.json*"))
     paths = [os.path.relpath(p, ROOT) if os.path.isabs(p) else p for p in paths]
     run = lambda *a: subprocess.run([GIT, *a], cwd=ROOT, capture_output=True, text=True)
-    run("add", "--", *[p for p in paths if os.path.exists(os.path.join(ROOT, p))])
+    paths += ["ledger_archive", os.path.basename(SUBMITTED), os.path.basename(SUBMITTED) + ".sha256"]
+    tracked = set(run("ls-files").stdout.split("\n"))
+    run("add", "-A", "--", *[p for p in paths if os.path.exists(os.path.join(ROOT, p)) or p.replace(os.sep, "/") in tracked])
     if run("diff", "--cached", "--quiet").returncode == 0:
         log("git: nothing to commit")
         return

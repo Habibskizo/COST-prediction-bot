@@ -177,7 +177,9 @@ def run_agents(pred, d, tau, initial=cp.INITIAL, fee=cp.FEE, slip=cp.SLIP, band=
                    "risk_target_weight": tgt, "risk_reason": why, "action": action, "quantity": qty,
                    "fill_price": o if action != "HOLD" else np.nan, "units_after": units, "cash_after": cash,
                    "portfolio_before": v_close, "portfolio_after": eq[nxt]})
-    return pd.Series(eq), pd.Series(w), pd.DataFrame(ev), {"trades": n_tr, "fees_usd": fees, "slippage_usd": slipc}
+    # end state after the last filled decision (used to form the pending decision at the newest close)
+    return pd.Series(eq), pd.Series(w), pd.DataFrame(ev), {"trades": n_tr, "fees_usd": fees, "slippage_usd": slipc,
+                                                           "end_state": {"cash": cash, "units": units, "peak": peak, "cool": cool}}
 
 
 def round_trips(units, px_open, eq_index, d, fee=cp.FEE, slip=cp.SLIP):
@@ -253,9 +255,11 @@ def walk_forward(d, cfg, years, tag):
     return pd.concat(ps), refits
 
 
-def review_window(d, cfg):
+def review_window(d, cfg, end=None):
+    """Predictions for decisions REVIEW_B <= t < end (default REVIEW_E). The model is the single refit at REVIEW_B,
+    so a later `end` only adds rows to predict (used by the forward Track C live paper ledger); nothing is refit."""
     X, idx, fwd, out = sequences(d, cfg["lookback"])
-    te = np.where((idx >= REVIEW_B) & (idx < REVIEW_E))[0]
+    te = np.where((idx >= REVIEW_B) & (idx < (REVIEW_E if end is None else pd.Timestamp(end))))[0]
     P, info = fit_predict(X, idx, fwd, out, REVIEW_B, te, cfg, [cp.SEED + s for s in range(cfg["seeds_eval"])])
     return pred_frame(P, idx, fwd, te, info), info
 

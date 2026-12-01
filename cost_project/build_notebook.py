@@ -41,11 +41,20 @@ Every hyperparameter was chosen on **2012–2015** only. The choice was checked 
 | **Track A — MLP + agents + judge** | **$1.82M** | **+82.3%** | **1.07** | **−12.4%** |
 | Track B — trend classifier | $0.80M | −20.2% | −0.13 | −39.5% |
 
-**Review test — the professor's window: USD 1M cash on 1 Oct 2026 (Part 11b, ledger = headline strategy):**
+**Main strategy since 1 December 2026: Track C — LSTM return forecaster + 4 agents (Part 11e, Part 13.4).**
+The decision ledger `blockchain_ledger.json` now records Track C from 1 Oct 2026 until the presentation. **This choice was made after
+the review results were known (post-hoc, not pre-registered).** The pre-registered v2 selection was buy & hold. Its ledger is archived
+unchanged in `ledger_archive/v2_buyhold/`, and its hashes are recorded in the first block of the new chain. Track C's settings are the
+frozen 2012–2015 choices and its weights come from the single refit before 1 Oct; nothing was re-tuned. In the review window Track C
+bought at the 2 Oct open and held, so its result equals buy & hold's. In the long tests its forecasts showed **no skill**: RMSE equal
+to a zero forecast, and direction accuracy below "always up". Buy & hold remains the bar to beat.
+
+**Review test — the professor's window: USD 1M cash on 1 Oct 2026 (Part 11b; the pre-registered protocol):**
 
 | Strategy, 1 Oct → 20 Nov 2026 | Final value | Return | Max drawdown | Trades |
 |---|---|---|---|---|
-| **v2 pre-registered selection: Buy & Hold (headline)** | **$1,196,428** | **+19.6%** | **−3.5%** | **1 BUY** |
+| **Track C — LSTM + 4 agents (main strategy since 1 Dec 2026, post-hoc)** | **$1,196,428** | **+19.6%** | **−3.5%** | **1 BUY** |
+| v2 pre-registered selection: Buy & Hold (benchmark; ledger until 1 Dec) | $1,196,428 | +19.6% | −3.5% | 1 BUY |
 | Track B — gradient boosting (refit 1 Oct) | $1,147,378 | +14.7% | −3.5% | 9 |
 | Track A — MLP + agents + judge (refit 1 Oct) | $1,000,000 | 0.0% | 0.0% | 0 (HOLD vote on all 37 sessions → stayed in cash) |
 
@@ -2244,12 +2253,14 @@ display(LB.style.format({"final USD": "{:,.0f}", "net profit USD": "{:+,.0f}", "
 ''')
 
 code(r'''
-# 11h.2 Portfolio paths on the review window (headline, the three model tracks, the best and worst rule)
+# 11h.2 Portfolio paths on the review window (main strategy Track C, buy & hold, the other model tracks, the best and worst rule)
 rules_only = [c for c in EQR.columns if c.startswith("rule · ")]
 best_r = max(rules_only, key=lambda c: EQR[c].iloc[-1]); worst_r = min(rules_only, key=lambda c: EQR[c].iloc[-1])
-colr = {"v2 Buy & Hold (headline)": COL["Buy & Hold"], "Track A · agents + judge": COL["Track A"], "Track B · vol-targeted": COL["Track B"],
-        "Track C · LSTM + 4 agents": COL["Track C"], best_r: COL["Donchian 20/10"], worst_r: COL["SMA50 vol-target"]}
-series = [(k, EQR[k], c) for k, c in colr.items()]
+colr = {"Track C · LSTM + 4 agents": COL["Track C"], "v2 Buy & Hold (headline)": COL["Buy & Hold"], "Track A · agents + judge": COL["Track A"],
+        "Track B · vol-targeted": COL["Track B"], best_r: COL["Donchian 20/10"], worst_r: COL["SMA50 vol-target"]}
+label = {"Track C · LSTM + 4 agents": "Track C · LSTM + 4 agents (MAIN, = buy & hold path)",
+         "v2 Buy & Hold (headline)": "Buy & Hold (pre-registered benchmark)"}
+series = [(label.get(k, k), EQR[k], c) for k, c in colr.items()]
 plot_lines(series, f"Review window 1 Oct → {FSR['data_end']}: portfolio value (USD millions, hypothetical, costs included)",
            "USD millions", scale=1e6, fmt="${:.3f}M", pad_days=12, datefmt="%d %b")
 fig, ax = new_ax("Return on the review window, every strategy (%)", "%", (11, 6.4))
@@ -2435,14 +2446,33 @@ else:
     new_tab = pd.DataFrame({"P(BUY)": new.p_buy.map(pct), "P(HOLD)": new.p_hold.map(pct), "P(SELL)": new.p_sell.map(pct),
                             "Track B P(up)": new.p_up.map(pct)}, index=new.index.date)
     display(new_tab)
-    nd = FS.get("v2_new_decisions_not_in_ledger", [])
-    print("headline decisions made after the last ledger block (not yet in blockchain_ledger.json):",
-          [(x["decision_date"], x["action"], x["fill_date"], round(x["portfolio_after"])) for x in nd] or "none")
+    # main strategy: Track C (LSTM + 4 agents), one continuous portfolio since 1 Oct (written by cost_forward.trackc_forward)
+    evf = os.path.join(RES, f"forward_{FS['data_end']}_trackC_events.csv")
+    if os.path.exists(evf):
+        EVF = pd.read_csv(evf, parse_dates=["decision_date", "fill_date"])
+        com = EVF[EVF.decision_date.isin(EV_C["octnov"].decision_date)].set_index("decision_date")
+        ref = EV_C["octnov"].set_index("decision_date").loc[com.index]
+        check("forward Track C portfolio equals this notebook's Track C re-run on every common decision",
+              np.allclose(com.portfolio_after.values, ref.portfolio_after.values, rtol=1e-9) and (com.action == ref.action).all(),
+              f"{len(com)} common decisions")
+        pc = EVF.iloc[-1]
+        if pd.isna(pc.fill_date):
+            display(Markdown(f"**Main strategy — Track C at the close of {pc.decision_date:%d %b %Y}:** forecast μ = {pc['forecast_mu_%']:+.3f}% "
+                             f"({pc.seed_agree_up:.0%} of 5 seeds up) → strategy **{pc.strategy_signal}** → risk target weight "
+                             f"**{pc.risk_target_weight:.0%}** ({pc.risk_reason}) → **{pc.action}** at the next open. "
+                             f"Portfolio ${pc.portfolio_before:,.0f} ({100 * (pc.portfolio_before / 1e6 - 1):+.1f}% since 1 Oct)."))
+    else:
+        print("No Track C forward file yet (written by cost_forward.py since the 1 Dec 2026 switch).")
 ''')
 
 md(r'''
 ## 13.4 Decision ledger — `blockchain_ledger.json` (test decisions only)
-The file holds **only the decisions of the review test (Part 11b): USD 1M cash on 1 October 2026, headline strategy = the pre-registered v2 selection (Buy & Hold)**, one block per session up to 30 November. Each block also records Track A's probabilities and Track B's P(up) **for information only**. Data currently end on 2026-11-20, whose decision fills at the next open, so the last block is the 19 Nov decision; later sessions are appended as real data arrive. The 2021–2026 test log stays in `cost_project/results/A_holdout_FULL_daily_log.csv`; earlier versions of the chain are archived in `AUDIT_BACKUP_20261121/`.
+**Since 1 December 2026 the chain records the main strategy, Track C (LSTM + 4 agents, agent `COST-C-LSTM`), from 1 Oct 2026 until the presentation.**
+- Block 0 is `CHAIN_START`. It records the archived v2 Buy & Hold chain (block count, file SHA-256, tip hash) and states that the switch was made after the results were known.
+- The Oct–Nov Track C decisions were logged on 1 Dec as late entries (`late_entry: true`). A `REVIEW_END` block closes the window at the 30 Nov close. Later decisions are forward-phase DECISION / FILL blocks written every night by the GitHub Actions job.
+- This cell writes nothing. It checks that every Track C block equals this notebook's own re-run of the Track C agents (Part 11e), and that the archived v2 chain is intact.
+
+*History (before 1 Dec 2026):* the file held the decisions of the pre-registered v2 selection (Buy & Hold), one block per session. Each block also records Track A's probabilities and Track B's P(up) **for information only**. Data currently end on 2026-11-20, whose decision fills at the next open, so the last block is the 19 Nov decision; later sessions are appended as real data arrive. The 2021–2026 test log stays in `cost_project/results/A_holdout_FULL_daily_log.csv`; earlier versions of the chain are archived in `AUDIT_BACKUP_20261121/`.
 
 Block format, the same as the original project's `Ledger` class: `index`, `data`, `prev_hash`, `hash = SHA-256(index, data, prev_hash)`. Each `data` holds the date, agent `COST-JUDGE-FULL`, the three probabilities, the signal, the executed action, the quantity, the price, and the portfolio value before and after.
 
@@ -2471,48 +2501,87 @@ rv_blocks = [b for b in chain if b["data"].get("phase", "").startswith("review_t
 fw_blocks = [b for b in chain if b["data"].get("phase", "").startswith("forward")]
 outside = [b for b in rv_blocks if not LEDGER_FROM <= b["data"]["datetime"] <= LEDGER_TO]
 check("review-phase blocks are all Oct–Nov 2026 decisions", not outside, f"{len(outside)} review blocks outside the window")
-check("forward paper blocks (auto_ledger.py) are all dated after the review window", all(b["data"]["datetime"] > LEDGER_TO for b in fw_blocks),
+check("forward paper blocks (auto_ledger.py) start at the last review close or later (the 30 Nov decision fills on 1 Dec)",
+      all(b["data"]["datetime"] >= LEDGER_TO for b in fw_blocks),
       f"{len(fw_blocks)} forward blocks")
 check("review blocks form the start of the chain (the submitted Oct–Nov file is a valid prefix)", chain[:len(rv_blocks)] == rv_blocks)
-key = lambda dd: (dd.get("asset", "QNT"), dd["agent_id"], dd["datetime"]); existing = {key(b["data"]): b["data"] for b in chain}
-model_version = (f"cost-v2-buyhold | trackA mlp-lb{CFG_A['lookback']}-dr{CFG_A['dropout']}-l2{CFG_A['l2']}-lr{CFG_A['lr']} "
-                 f"+ trackB {CFG_B['model']}-d{CFG_B['param']}, refit 2026-10-01")
-log_off = pd.read_csv(os.path.join(RES, "octnov_v2_daily_log.csv"), parse_dates=["decision_date", "fill_date"])   # headline, USD 1M cash on 1 Oct
-check("v2 decision log matches the reproduced v2 portfolio", np.allclose(log_off.portfolio_after.values, eq_v2.iloc[1:].values, rtol=1e-12))
-new = []
-for r in log_off.itertuples():
-    new.append({"datetime": str(r.decision_date.date()), "agent_id": "COST-V2-SELECTED", "asset": "COST",
-                "phase": "review_test_2026-10-01_2026-11-30", "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
-                "fill_date": str(r.fill_date.date()), "action": r.action, "quantity": round(float(r.quantity), 6),
-                "price": round(float(r.price), 6), "units_held": round(float(r.units), 6), "cash": round(float(r.cash), 2),
-                "portfolio_before": round(float(r.portfolio_before), 2), "portfolio_after": round(float(r.portfolio_after), 2),
-                "model_views_info_only": {"trackA_probs": {"SELL": round(float(r.trackA_p_sell), 6), "HOLD": round(float(r.trackA_p_hold), 6),
-                                                           "BUY": round(float(r.trackA_p_buy), 6)}, "trackB_p_up": round(float(r.trackB_p_up), 6)},
-                "model_version": model_version, "data_sha256": REPORT["COST"]["sha256"],
-                "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"})
-new = [x for x in new if LEDGER_FROM <= x["datetime"] <= LEDGER_TO]
-check("first ledger decision is a BUY from USD 1M cash", bool(new) and new[0]["portfolio_before"] == INITIAL and new[0]["action"] == "BUY",
-      f"{new[0]['datetime']}: ${new[0]['portfolio_before']:,.0f} → BUY {new[0]['quantity']:,.2f} shares")
-added = skipped = 0
-for dd_ in new:
-    k = key(dd_)
-    if k in existing:
-        if json.loads(json.dumps(existing[k], default=str)) != json.loads(json.dumps(dd_, default=str)):
-            raise RuntimeError(f"ledger holds a DIFFERENT record for {k} - stop, nothing written")
-        skipped += 1; continue
-    b = {"index": len(chain), "data": dd_, "prev_hash": chain[-1]["hash"] if chain else "0" * 64}; b["hash"] = bhash(b)
-    chain.append(b); existing[k] = dd_; added += 1
-if added and SYNC_DECISION_LEDGER:
-    with open(BC + ".tmp", "w") as f: json.dump(chain, f, indent=2, default=str)
-    os.replace(BC + ".tmp", BC)
-elif added:
-    print(f"read-only mode: {added} review decisions are not in the file and were NOT written")
-    added = 0
-chain = json.load(open(BC)); ok, msg = chain_valid(chain)
-check("blockchain_ledger.json valid after sync", ok, f"{len(chain)} blocks | added {added}, already present {skipped}")
-bl = pd.DataFrame([b["data"] for b in chain])
-display(Markdown(f"**Ledger content:** {len(bl)} decisions, {bl.datetime.min()} → {bl.datetime.max()} | actions: {bl.action.value_counts().to_dict()}"))
-display(pd.DataFrame(chain[-3:])[["index", "prev_hash", "hash"]].assign(prev_hash=lambda x: x.prev_hash.str[:16] + "…", hash=lambda x: x.hash.str[:16] + "…"))
+if chain and chain[0]["data"].get("block_type") == "CHAIN_START":
+    # ---- Track C chain (main strategy since 1 Dec 2026) -------------------------------------------------------------
+    cs = chain[0]["data"]; rc_ = cs["replaces_chain"]
+    check("chain starts with the Track C CHAIN_START block, and the post-hoc switch is disclosed",
+          cs["agent_id"] == "COST-C-LSTM" and "post-hoc" in cs["disclosure"], cs["logged_at_utc"])
+    ARCH = os.path.join(ROOT, "ledger_archive", "v2_buyhold", "blockchain_ledger.json")
+    old = json.load(open(ARCH, encoding="utf-8")); old_sha = hashlib.sha256(open(ARCH, "rb").read()).hexdigest()
+    check("archived v2 Buy & Hold chain is valid and identical to the hashes recorded in CHAIN_START",
+          chain_valid(old)[0] and old_sha == rc_["file_sha256"] and old[-1]["hash"] == rc_["tip_hash"] and len(old) == rc_["blocks"],
+          f"{len(old)} blocks, sha {old_sha[:16]}…")
+    btype_ = lambda dd: dd.get("block_type", "DECISION+FILL")
+    led = {b["data"]["datetime"]: b["data"] for b in chain if btype_(b["data"]) in ("DECISION+FILL", "FILL")}
+    check("every ledger block belongs to Track C", all(b["data"]["agent_id"] == "COST-C-LSTM" for b in chain))
+    ref = EV_C["octnov"]                               # Part 11e: Track C agents re-run in this notebook (locked review run)
+    rows, bad = [], []
+    for r in ref.itertuples():
+        dd = str(r.decision_date.date()); L_ = led.get(dd)
+        if L_ is None:
+            continue
+        same = (L_["action"] == r.action and abs(L_["portfolio_after"] - round(r.portfolio_after, 2)) < 0.011
+                and abs(L_["units_held"] - round(r.units_after, 6)) < 1e-6)
+        rows.append(same)
+        if not same: bad.append(dd)
+    check("ledger Track C blocks equal this notebook's re-run of the Track C agents (action, shares, value)",
+          bool(rows) and not bad, f"{len(rows)} common decisions" + (f", mismatch {bad[:5]}" if bad else ""))
+    ends = [b["data"] for b in chain if btype_(b["data"]) == "REVIEW_END"]
+    if ends:
+        FWs = sorted(glob.glob(os.path.join(RES, "forward_*_summary.json")))
+        fin_tab = json.load(open(FWs[-1]))["review_window_all_strategies"]["Track C · LSTM + 4 agents"]["final_usd"]
+        check("REVIEW_END = Track C value at the 30 Nov close (equals the all-strategy review table)",
+              abs(ends[0]["final_value_usd"] - round(fin_tab, 2)) < 0.011, f"${ends[0]['final_value_usd']:,.2f}")
+    late = sum(1 for b in chain if b["data"].get("late_entry"))
+    display(Markdown(f"**Track C chain:** {len(chain)} blocks · {len(rv_blocks)} review-phase (of which {late} late entries logged on "
+                     f"{cs['logged_at_utc'][:10]}) · {len(fw_blocks)} forward-phase · archived v2 chain {rc_['blocks']} blocks."))
+    bl = pd.DataFrame([b["data"] for b in chain[1:]])
+    display(Markdown(f"**Actions:** {bl.action.value_counts().to_dict()}"))
+else:
+    # ---- chain not switched yet: pre-registered v2 Buy & Hold (original checks) ----------------------------------------
+    key = lambda dd: (dd.get("asset", "QNT"), dd["agent_id"], dd["datetime"]); existing = {key(b["data"]): b["data"] for b in chain}
+    model_version = (f"cost-v2-buyhold | trackA mlp-lb{CFG_A['lookback']}-dr{CFG_A['dropout']}-l2{CFG_A['l2']}-lr{CFG_A['lr']} "
+                     f"+ trackB {CFG_B['model']}-d{CFG_B['param']}, refit 2026-10-01")
+    log_off = pd.read_csv(os.path.join(RES, "octnov_v2_daily_log.csv"), parse_dates=["decision_date", "fill_date"])   # headline, USD 1M cash on 1 Oct
+    check("v2 decision log matches the reproduced v2 portfolio", np.allclose(log_off.portfolio_after.values, eq_v2.iloc[1:].values, rtol=1e-12))
+    new = []
+    for r in log_off.itertuples():
+        new.append({"datetime": str(r.decision_date.date()), "agent_id": "COST-V2-SELECTED", "asset": "COST",
+                    "phase": "review_test_2026-10-01_2026-11-30", "strategy": "v2 pre-registered selection: Buy&Hold (target weight 1.0)",
+                    "fill_date": str(r.fill_date.date()), "action": r.action, "quantity": round(float(r.quantity), 6),
+                    "price": round(float(r.price), 6), "units_held": round(float(r.units), 6), "cash": round(float(r.cash), 2),
+                    "portfolio_before": round(float(r.portfolio_before), 2), "portfolio_after": round(float(r.portfolio_after), 2),
+                    "model_views_info_only": {"trackA_probs": {"SELL": round(float(r.trackA_p_sell), 6), "HOLD": round(float(r.trackA_p_hold), 6),
+                                                               "BUY": round(float(r.trackA_p_buy), 6)}, "trackB_p_up": round(float(r.trackB_p_up), 6)},
+                    "model_version": model_version, "data_sha256": REPORT["COST"]["sha256"],
+                    "note": "hypothetical paper test, USD 1M cash on 2026-10-01, not live"})
+    new = [x for x in new if LEDGER_FROM <= x["datetime"] <= LEDGER_TO]
+    check("first ledger decision is a BUY from USD 1M cash", bool(new) and new[0]["portfolio_before"] == INITIAL and new[0]["action"] == "BUY",
+          f"{new[0]['datetime']}: ${new[0]['portfolio_before']:,.0f} → BUY {new[0]['quantity']:,.2f} shares")
+    added = skipped = 0
+    for dd_ in new:
+        k = key(dd_)
+        if k in existing:
+            if json.loads(json.dumps(existing[k], default=str)) != json.loads(json.dumps(dd_, default=str)):
+                raise RuntimeError(f"ledger holds a DIFFERENT record for {k} - stop, nothing written")
+            skipped += 1; continue
+        b = {"index": len(chain), "data": dd_, "prev_hash": chain[-1]["hash"] if chain else "0" * 64}; b["hash"] = bhash(b)
+        chain.append(b); existing[k] = dd_; added += 1
+    if added and SYNC_DECISION_LEDGER:
+        with open(BC + ".tmp", "w") as f: json.dump(chain, f, indent=2, default=str)
+        os.replace(BC + ".tmp", BC)
+    elif added:
+        print(f"read-only mode: {added} review decisions are not in the file and were NOT written")
+        added = 0
+    chain = json.load(open(BC)); ok, msg = chain_valid(chain)
+    check("blockchain_ledger.json valid after sync", ok, f"{len(chain)} blocks | added {added}, already present {skipped}")
+    bl = pd.DataFrame([b["data"] for b in chain])
+    display(Markdown(f"**Ledger content:** {len(bl)} decisions, {bl.datetime.min()} → {bl.datetime.max()} | actions: {bl.action.value_counts().to_dict()}"))
+    display(pd.DataFrame(chain[-3:])[["index", "prev_hash", "hash"]].assign(prev_hash=lambda x: x.prev_hash.str[:16] + "…", hash=lambda x: x.hash.str[:16] + "…"))
 # tamper-evidence demonstration on an in-memory COPY (the file is not touched)
 demo = json.loads(json.dumps(chain[:5])); demo[2]["data"]["quantity"] += 1
 check("tamper test: editing one block is detected", not chain_valid(demo)[0], chain_valid(demo)[1])
@@ -2586,7 +2655,8 @@ md(r'''
   - Daily direction of COST is **not predictable** from 61 standard technical, structural and market features: no model, baseline tier or design beat simple baselines on accuracy.
   - **Risk management, not prediction, creates the measurable effect.** The multi-agent Track A cut the worst drawdown from −31% to −12% at the cost of about 60% of the upside.
   - The pre-registered v2 selection chose **buy-and-hold**, which is the honest recommendation for this asset over this period.
-- **Status.** The system is ready for forward paper trading. Every new decision is appended to `blockchain_ledger.json` and evaluated against the kill-switch limits in §13.2.
+  - **Main strategy since 1 Dec 2026: Track C (LSTM + 4 agents)**, chosen by the project owner after the results were known (post-hoc). In the review window it bought on 2 Oct and held, so it matched buy & hold. Its forecasts showed no skill in the long tests, so its result reflects COST's rise, not prediction.
+- **Status.** Forward paper decisions of Track C are appended to `blockchain_ledger.json` every weekday night by the GitHub Actions job and evaluated against the kill-switch limits in §13.2. They are hypothetical, not live trading.
 
 ---
 *End of notebook.*

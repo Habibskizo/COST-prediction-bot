@@ -119,17 +119,19 @@ def numbers():
         raise SystemExit("no results/forward_*_summary.json")
     s = json.load(open(fs[-1], encoding="utf-8"))
     lb = s["review_window_all_strategies"]
-    head = lb["v2 Buy & Hold (headline)"]
+    MAINK, BHK = "Track C · LSTM + 4 agents", "v2 Buy & Hold (headline)"   # main strategy since 1 Dec 2026; B&H = benchmark
+    head = lb[MAINK]
     end = head["end"]
-    nice = {"Track C · LSTM + 4 agents": "Track C", "rule · atr_breakout": "the ATR breakout rule", "SMA50 vol-target": "SMA50 vol-target", "Donchian 20/10": "Donchian"}
+    nice = {BHK: "Buy-and-hold (the pre-registered benchmark)", "rule · atr_breakout": "the ATR breakout rule", "SMA50 vol-target": "SMA50 vol-target", "Donchian 20/10": "Donchian"}
 
     def name(k):
         return nice.get(k, k.replace("rule · ", "").replace("_", " ") + " rule" if k.startswith("rule · ") else k)
-    tied = sorted((name(k) for k, v in lb.items() if k != "v2 Buy & Hold (headline)" and abs(v["final_usd"] - head["final_usd"]) < 1), key=lambda x: not x.startswith("Track"))
+    tied = sorted((name(k) for k, v in lb.items() if k != MAINK and abs(v["final_usd"] - head["final_usd"]) < 1),
+                  key=lambda x: not x.startswith("Buy"))
     if tied:
-        tk, td = "Tied", f"{' and '.join(tied[:3])} stayed fully invested: the same path as the headline."
+        tk, td = "Tied", f"{' and '.join(tied[:3])}: the same path as Track C. Nothing beat it."
     else:
-        k, v = max(((k, v) for k, v in lb.items() if k != "v2 Buy & Hold (headline)"), key=lambda kv: kv[1]["final_usd"])
+        k, v = max(((k, v) for k, v in lb.items() if k != MAINK), key=lambda kv: kv[1]["final_usd"])
         tk, td = "Runner-up", f"{name(k)}: {v['return_%']:+.1f}%."
     A, B = lb["Track A · agents + judge"], lb["Track B · vol-targeted"]
     ad = ("Track A never bought: HOLD was its most likely class every day." if A["trades"] == 0

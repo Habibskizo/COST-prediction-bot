@@ -9,10 +9,10 @@
 <div class="stack flex1 rise" style="--i:2;flex:1.3">
 <div class="node bl"><h3>Track A</h3><p class="tx">MLP: sell / hold / buy</p></div>
 <div class="node bl"><h3>Track B</h3><p class="tx">Gradient boosting: P(up)</p></div>
-<div class="node bl"><h3>Track C</h3><p class="tx">LSTM: next-day return</p></div>
+<div class="node or"><h3>Track C · main</h3><p class="tx">LSTM: next-day return</p></div>
 </div>
 <div class="arrow fade" style="--i:3"><x-shape kind="arrow-right"></x-shape></div>
-<div class="node or flex1 rise" style="--i:3"><p class="step">04</p><h3>Four agents</h3><p class="tx">Signal, strategy, risk (2% per trade, ATR stop) and execution</p></div>
+<div class="node or flex1 rise" style="--i:3"><p class="step">04</p><h3>Four agents</h3><p class="tx">Forecast, strategy, risk (volatility-sized, −20% stop) and execution</p></div>
 <div class="arrow fade" style="--i:4"><x-shape kind="arrow-right"></x-shape></div>
 <div class="node flex1 rise" style="--i:4"><p class="step">05</p><h3>Simulator</h3><p class="tx">Next-open fills, fees and slippage</p></div>
 <div class="arrow fade" style="--i:5"><x-shape kind="arrow-right"></x-shape></div>
@@ -20,5 +20,5 @@
 </div>
 <div class="callout rise" style="--i:6"><p>Every arrow is causal: the decision for day t uses data up to its close, and the trade happens at the next open.</p></div>
 <div class="foot"><p>COST Prediction Bot · System design</p><p class="pg"></p></div>
-<aside>This is the whole pipeline. Three independent forecasting tracks feed the same four-agent layer: a signal agent reads the forecast, a strategy agent turns it into a target position, a risk agent caps the size at 2 percent risk with an ATR stop, and an execution agent fills at the next open. The simulator charges fees and slippage, and every decision ends up as a block in the ledger.</aside>
+<aside>This is the whole pipeline. Three forecasting tracks are compared; the main one is Track C, an LSTM that forecasts the next-day return. Its four agents decide: a forecast agent averages five LSTM seeds, a strategy agent goes long above a small threshold, a risk agent sizes the position to volatility and moves to cash after a 20 percent drawdown, and an execution agent fills at the next open. Track A uses its own agents and judge with 2 percent risk and an ATR stop. The simulator charges fees and slippage, and every decision ends up as a block in the ledger.</aside>
 </section>

@@ -1571,12 +1571,14 @@ with tabs[6]:
         if "block_type" in L:     # commit + fill: one row per decision; keep a DECISION only while its FILL is pending
             bt = L["block_type"].fillna("DECISION+FILL")
             filled = set(L.loc[bt != "DECISION", "datetime"])
-            L = L[(bt != "DECISION") | ~L["datetime"].isin(filled)].reset_index(drop=True)
+            L = L[(bt != "DECISION") | ~L["datetime"].isin(filled)]
+            L = L[bt.reindex(L.index) != "REVIEW_END"].reset_index(drop=True)   # summary block, not a decision
         mv = L.pop("model_views_info_only") if "model_views_info_only" in L else None
+        mv = mv.map(lambda m_: m_ if isinstance(m_, dict) else {}) if mv is not None else None
         for k in ("SELL", "HOLD", "BUY"):
-            L[f"P({k})"] = mv.map(lambda m_: m_["trackA_probs"][k]) if mv is not None else np.nan
+            L[f"P({k})"] = mv.map(lambda m_: m_.get("trackA_probs", {}).get(k, np.nan)) if mv is not None else np.nan
         if mv is not None:
-            L["P(up) B"] = mv.map(lambda m_: m_["trackB_p_up"])
+            L["P(up) B"] = mv.map(lambda m_: m_.get("trackB_p_up", np.nan))
         L["portfolio_after"] = L["portfolio_after"] * SCALE
         src = "blockchain_ledger.json"
         st.caption("Source: blockchain_ledger.json — decisions of the headline strategy (v2 Buy & Hold). "

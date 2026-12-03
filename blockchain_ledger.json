@@ -1908,5 +1908,49 @@
     },
     "prev_hash": "9b02ef78e86fd37e8fdb974d5a1aadc4cc964ccae28f40fbd1833963a8a0db43",
     "hash": "1ca0c65703c2262fe390dad389a70c6b168a943b97718b1ef5fb76cb62e565d4"
+  },
+  {
+    "index": 44,
+    "data": {
+      "datetime": "2026-12-01",
+      "agent_id": "COST-C-LSTM",
+      "asset": "COST",
+      "phase": "forward_live_paper_2026-12-01_onward",
+      "strategy": "Track C: LSTM next-day return forecaster (32 units, lookback 20, 5-seed ensemble) + 4 agents (forecast / strategy / risk / execution), refit once on outcomes before 2026-10-01",
+      "block_type": "DECISION+FILL",
+      "late_entry": true,
+      "fill_date": "2026-12-02",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1113.701479,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1202036.72,
+      "portfolio_after": 1216801.84,
+      "track_c": {
+        "forecast_mu_pct": 0.103394,
+        "forecast_sd_pct": 0.187955,
+        "seed_agree_up": 0.6,
+        "strategy_signal": "LONG",
+        "risk_target_weight": 1.0,
+        "risk_reason": "approved, vol-targeted size"
+      },
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.235807,
+          "HOLD": 0.489547,
+          "BUY": 0.274646
+        },
+        "trackB_p_up": 0.558265
+      },
+      "model_version": "cost-trackC lstm-u32-lb20-tau0.0005-5seeds, refit 2026-10-01 (frozen bundle) | info only: trackA mlp-lb20-dr0.5-l20.01-lr0.0003, trackB HGB-d2",
+      "data_sha256": "8be47784e2a3ac6c117c4caed388a6af0036caf7f5141162a8d2e7a161d84c42",
+      "note": "hypothetical paper decision: forward continuation of the USD 1M Track C paper portfolio after the review window, logged automatically; not live trading, no broker order",
+      "logged_at_utc": "2026-12-03T17:55:00Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "final"
+    },
+    "prev_hash": "1ca0c65703c2262fe390dad389a70c6b168a943b97718b1ef5fb76cb62e565d4",
+    "hash": "88f1e9ef6ac7e33ee3e918541db0f74a986aa7702ebb53919b8afaabe191e763"
   }
 ]

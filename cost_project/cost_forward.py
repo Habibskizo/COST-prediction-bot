@@ -254,8 +254,12 @@ def main():
     cfgB = json.load(open(os.path.join(cp.FROZEN, "config_B.json")))
     cp.DATA = fdir                                           # cp.load() verifies the sha of these files
     df, d, _ = cp.load()
-    pA, refA = co.run_A_window(d, cfgA)
-    pB, refB = co.run_B_window(d, cfgB)
+    # Same frozen refit (training rows depend only on the 1 Oct boundary); predictions extended to the newest session so
+    # the info-only Track A/B views exist after 30 Nov. Everything else (simulation, review table) uses the window rows.
+    endx = d.index[-1] + pd.Timedelta(days=1)
+    pAx, refA = co.run_A_window(d, cfgA, end=endx)
+    pBx, refB = co.run_B_window(d, cfgB, end=endx)
+    pA, pB = pAx[pAx.index < co.E_EXCL], pBx[pBx.index < co.E_EXCL]
     oA = pd.read_csv(co.P("A_predictions.csv"), index_col=0, parse_dates=True)
     oB = pd.read_csv(co.P("B_predictions.csv"), index_col=0, parse_dates=True)
     diffA = float(np.abs(pA.loc[oA.index, ["p_sell", "p_hold", "p_buy"]].values - oA[["p_sell", "p_hold", "p_buy"]].values).max())
@@ -292,7 +296,7 @@ def main():
 
     tag = f"forward_{end}"
     out_p = os.path.join(cp.RES, f"{tag}_signals.csv")
-    sig = pA[["p_sell", "p_hold", "p_buy", "fwd_ret", "label"]].join(pB[["p_up", "y", "fwd"]])
+    sig = pAx[["p_sell", "p_hold", "p_buy", "fwd_ret", "label"]].join(pBx[["p_up", "y", "fwd"]])
     sig["new_session"] = sig.index > FROZEN_END
     sig.to_csv(out_p)
     summ = {"data_end": end, "frozen_data_end": str(FROZEN_END.date()), "new_sessions": [str(t.date()) for t in new_days],

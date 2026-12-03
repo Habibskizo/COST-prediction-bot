@@ -26,10 +26,11 @@ LOCK = os.path.join(cp.FROZEN, "OCTNOV_LOCK.json")
 P = lambda name: os.path.join(cp.RES, f"octnov_{name}")
 
 
-def run_A_window(d, cfg):
+def run_A_window(d, cfg, end=None):
+    """end: exclusive end of the prediction rows (default E_EXCL = review window). Training rows depend only on B."""
     lb = cfg["lookback"]; mc = {k: cfg[k] for k in ("dropout", "l2", "lr")}
     Xw, idx, fwd, out = q.windowed(d, cp.FEATS_A, lb)
-    te = np.where((idx >= B) & (idx < E_EXCL))[0]
+    te = np.where((idx >= B) & (idx < (end or E_EXCL)))[0]
     tr = q.eligible_before(idx, fwd, out, B)
     assert (out[tr] < B).all(), "purging violated"
     theta = q.theta_from(fwd, tr, cp.THETA_MULT); y = q.labels_from(fwd, theta)
@@ -46,9 +47,9 @@ def run_A_window(d, cfg):
     return pred, refit
 
 
-def run_B_window(d, cfg):
+def run_B_window(d, cfg, end=None):
     fwd, y, out = cp.target_B(d, cfg["H"])
-    te = d.index[(d.index >= B) & (d.index < E_EXCL)]
+    te = d.index[(d.index >= B) & (d.index < (end or E_EXCL))]
     tr = cp.rows_B(d, out, fwd, hi_excl=B, outcome_before=B)
     assert (out[tr] < B).all(), "purging violated"
     m = cp.make_model(cfg["model"], cfg["param"]).fit(d.loc[tr, cp.FEATS_B], y[tr])

@@ -9,6 +9,13 @@ name: auto-ledger
 on:
   schedule:
     - cron: "30 22 * * 1-5"        # 22:30 UTC on weekdays, after the US close (GitHub may start it a few minutes late)
+    # Backup triggers: GitHub sometimes delays or drops scheduled runs (the 1 Dec 2026 run started 19 h late, after the
+    # next open, so its DECISION could not be committed on time). A run is idempotent (nothing to add -> nothing written,
+    # and the concurrency group serializes runs), so extra triggers before the next 14:30 UTC open are safe.
+    - cron: "45 23 * * 1-5"        # 23:45 UTC Mon-Fri
+    - cron: "15 2 * * 2-6"         # 02:15 UTC Tue-Sat (= Mon-Fri night)
+    - cron: "15 5 * * 2-6"         # 05:15 UTC Tue-Sat
+    - cron: "15 9 * * 2-6"         # 09:15 UTC Tue-Sat, last chance before the 14:30 UTC open
   workflow_dispatch:
     inputs:
       mode:

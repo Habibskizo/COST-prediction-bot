@@ -439,6 +439,22 @@ def trackc_events(w):
     return pd.read_csv(f, parse_dates=["decision_date", "fill_date"])
 
 
+def trackc_forward_curve():
+    """Track C paper portfolio after the review window: the same continuous portfolio as the ledger, marked at every close
+    from 30 Nov (= the review final value) to the newest session. Read from the newest forward run committed by the cloud
+    job (results/forward_<end>_trackC_events.csv + its price file). None if absent or its checks failed."""
+    F = _newest_forward()
+    if F is None:
+        return None
+    ev = trackc_events("review")
+    ev = ev[ev.fill_date.notna()].sort_values("fill_date").drop_duplicates("fill_date", keep="last")
+    px = F["prices"]["Close"]; px = px[px.index >= REVIEW_END]
+    if len(px) < 2 or ev.empty:
+        return None
+    hold = ev.set_index("fill_date")[["units_after", "cash_after"]].reindex(px.index, method="ffill")
+    return (hold.units_after * px + hold.cash_after).dropna()
+
+
 def trackc_accuracy(w, pB_):
     """Direction accuracy of the LSTM forecast (sign of mu vs the realised next open-to-open return) and the
     'always up' baseline, on decisions whose outcome is known. Same target as Track B (fwd)."""
@@ -722,8 +738,22 @@ with tabs[0]:
                                        dash=DASH.get(k, "solid")),
                                        hovertemplate="%{y:$,.0f}" if units_mode == "Value ($)" else "%{y:+.1%}"))
                 labs.append((k, sr.index[-1], float(sr.iloc[-1]), COL.get(k, MUTED)))
+            fwc = trackc_forward_curve() if (W == "review" and "Track C" in sel) else None
+            if fwc is not None and len(fwc) > 1:             # forward paper decisions after 30 Nov (same portfolio as the ledger)
+                fwc = fwc * SCALE
+                fy = fwc / E["Track C"].dropna().iloc[0] - 1 if units_mode == "Return (%)" else fwc
+                f.add_trace(go.Scatter(x=fy.index, y=fy, name="Track C · forward paper", line=dict(width=2.4, color=COL["Track C"], dash="dot"),
+                                       hovertemplate="%{y:$,.0f}" if units_mode == "Value ($)" else "%{y:+.1%}"))
+                f.add_vline(x=REVIEW_END, line=dict(color=MUTED, width=1, dash="dash"))
+                f.add_annotation(x=REVIEW_END, y=1, yref="paper", text="review ends · forward paper →", showarrow=False,
+                                 xanchor="left", yanchor="bottom", font=dict(size=11, color=MUTED))
+                labs.append(("Track C now", fy.index[-1], float(fy.iloc[-1]), COL["Track C"]))
             end_labels(f, labs, YFMT[1])
             f.update_layout(showlegend=False)
+            if fwc is not None and len(fwc) > 1:
+                st.caption(f"Dotted: Track C after the review window, same paper portfolio as the ledger, marked at each close. "
+                           f"Latest close {fwc.index[-1]:%d %b %Y}: **{usd(fwc.iloc[-1])}** ({spct(fwc.iloc[-1] / invest - 1)} since 1 Oct). "
+                           f"Updated automatically by the nightly cloud run; hypothetical, not live trading.")
             if W != "review" and not sub:
                 f.update_xaxes(rangeselector=dict(buttons=[dict(count=6, label="6M", step="month", stepmode="backward"),
                                                            dict(count=1, label="1Y", step="year", stepmode="backward"),

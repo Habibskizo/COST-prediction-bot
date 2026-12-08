@@ -14,7 +14,7 @@
   "auto_adjust": true,
   "start": "1986-01-01",
   "end_exclusive": "2026-12-08",
-  "fetched_at": "2026-12-08T07:49:20",
+  "fetched_at": "2026-12-08T08:38:19",
   "COST": {
    "rows": 10182,
    "start": "1986-07-09",
@@ -44,7 +44,7 @@
     "2026-12-04",
     "2026-12-07"
    ],
-   "max_rel_diff_old_history": 1.3203824396068597e-06,
+   "max_rel_diff_old_history": 1.1854345869366512e-06,
    "dividend_rescale_factor": 0.9726753911951753,
    "sha256": "df9faaa223af97d0cb70f251af2f68adf9b914bf765ce8ecf038f5eb46a6ce1a"
   },
@@ -81,7 +81,7 @@
   "provisional": false
  },
  "reproduction": {
-  "trackA_max_abs_prob_diff_vs_locked": 1.2219024658755018e-07,
+  "trackA_max_abs_prob_diff_vs_locked": 1.3447875979455404e-07,
   "trackB_max_abs_prob_diff_vs_locked": 0.0,
   "same_training_rows": true
  },
@@ -440,7 +440,7 @@
   }
  },
  "review_window_checks": {
-  "trackC_max_forecast_diff_vs_locked": 2.6069036366442935e-10,
+  "trackC_max_forecast_diff_vs_locked": 4.682728797279247e-10,
   "rules_equal_locked_on_common_dates": true,
   "trackC_equal_locked_on_common_dates": true,
   "headline_equal_locked_on_common_dates": true
@@ -460,7 +460,7 @@
    "tau": 0.0005,
    "seeds_eval": 5
   },
-  "forecast_diff_vs_locked": 2.6069036366442935e-10,
+  "forecast_diff_vs_locked": 4.682728797279247e-10,
   "review_equity_identical": true,
   "trades": 1,
   "costs_usd": 1498.251873064467,
@@ -469,7 +469,7 @@
    "decision_date": "2026-12-07",
    "fill_date": null,
    "agent_id": "COST-C-LSTM",
-   "forecast_mu_%": 0.09950104868039489,
+   "forecast_mu_%": 0.0995010370388627,
    "forecast_sd_%": 0.2139146439731121,
    "seed_agree_up": 0.6,
    "strategy_signal": "LONG",
@@ -488,5 +488,5 @@
   }
  },
  "refit_source": "bundle",
- "runtime_s": 11
+ "runtime_s": 9
 }

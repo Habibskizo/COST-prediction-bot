@@ -87,3 +87,5 @@
 [2026-12-10T00:09:00Z] === scheduled run start ===
 [2026-12-10T00:09:13Z] forward data end 2026-12-09 (provisional bar); 53 blocks; 2 to add: 2026-12-08 FILL, 2026-12-09 DECISION
 [2026-12-10T00:09:13Z] written: chain valid (55 blocks); tip c9e4c1f8ed39b166; backup ledger_backups/auto/blockchain_ledger_20261210T000913Z.json
+[2026-12-10T10:36:27Z] === scheduled run start ===
+[2026-12-10T10:36:35Z] forward data end 2026-12-09 (final bar); 55 blocks; 0 to add: 

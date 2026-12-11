@@ -107,3 +107,6 @@
 [2026-12-11T18:10:56Z] === scheduled run start ===
 [2026-12-11T18:10:58Z] cost_forward stopped: /home/runner/work/COST-prediction-bot/COST-prediction-bot/cost_project/data/forward/2026-12-10/SPX_1D.csv exists with different content (bar revised?) - stop; archive it first
 [2026-12-11T18:10:58Z] forward data end 2026-12-10 (final bar); 57 blocks; 0 to add: 
+[2026-12-11T21:55:04Z] === scheduled run start ===
+[2026-12-11T21:55:06Z] cost_forward stopped: /home/runner/work/COST-prediction-bot/COST-prediction-bot/cost_project/data/forward/2026-12-10/SPX_1D.csv exists with different content (bar revised?) - stop; archive it first
+[2026-12-11T21:55:06Z] forward data end 2026-12-10 (final bar); 57 blocks; 0 to add: 

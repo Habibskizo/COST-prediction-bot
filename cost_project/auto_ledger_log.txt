@@ -98,3 +98,6 @@
 [2026-12-11T02:40:39Z] === scheduled run start ===
 [2026-12-11T02:40:48Z] forward data end 2026-12-10 (final bar); 55 blocks; 2 to add: 2026-12-09 FILL, 2026-12-10 DECISION
 [2026-12-11T02:40:48Z] written: chain valid (57 blocks); tip 6a6d4eea7b519226; backup ledger_backups/auto/blockchain_ledger_20261211T024048Z.json
+[2026-12-11T11:41:06Z] === scheduled run start ===
+[2026-12-11T11:41:09Z] cost_forward stopped: /home/runner/work/COST-prediction-bot/COST-prediction-bot/cost_project/data/forward/2026-12-10/SPX_1D.csv exists with different content (bar revised?) - stop; archive it first
+[2026-12-11T11:41:09Z] forward data end 2026-12-10 (final bar); 57 blocks; 0 to add: 

@@ -128,3 +128,7 @@
 [2026-12-13T01:13:02Z] === scheduled run start ===
 [2026-12-13T01:13:04Z] cost_forward stopped: /home/runner/work/COST-prediction-bot/COST-prediction-bot/cost_project/data/forward/2026-12-11/SPX_1D.csv exists with different content (bar revised?) - stop; archive it first
 [2026-12-13T01:13:04Z] forward data end 2026-12-11 (final bar); 59 blocks; 0 to add: 
+[2026-12-15T16:08:25Z] === scheduled run start ===
+[2026-12-15T16:08:34Z] WARNING 2026-12-14: the next session has already opened but its bar is not in the data yet; DECISION not written (it would not be a pre-open commitment) - it will be logged as a late DECISION+FILL once the fill bar is available
+[2026-12-15T16:08:34Z] forward data end 2026-12-14 (final bar); 59 blocks; 1 to add: 2026-12-11 FILL
+[2026-12-15T16:08:34Z] written: chain valid (60 blocks); tip f0f546ddd3147ee1; backup ledger_backups/auto/blockchain_ledger_20261215T160834Z.json

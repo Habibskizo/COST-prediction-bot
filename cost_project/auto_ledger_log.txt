@@ -150,3 +150,7 @@
 [2026-12-16T09:56:12Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
 [2026-12-16T09:56:12Z] WARNING 2026-12-14: the next session has already opened but its bar is not in the data yet; DECISION not written (it would not be a pre-open commitment) - it will be logged as a late DECISION+FILL once the fill bar is available
 [2026-12-16T09:56:12Z] forward data end 2026-12-14 (final bar); 60 blocks; 0 to add: 
+[2026-12-16T10:19:24Z] === scheduled run start ===
+[2026-12-16T10:19:26Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
+[2026-12-16T10:19:26Z] WARNING 2026-12-14: the next session has already opened but its bar is not in the data yet; DECISION not written (it would not be a pre-open commitment) - it will be logged as a late DECISION+FILL once the fill bar is available
+[2026-12-16T10:19:26Z] forward data end 2026-12-14 (final bar); 60 blocks; 0 to add: 

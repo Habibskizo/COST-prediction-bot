@@ -175,3 +175,6 @@
 [2026-12-17T15:51:15Z] === scheduled run start ===
 [2026-12-17T15:51:17Z] cost_forward stopped: /home/runner/work/COST-prediction-bot/COST-prediction-bot/cost_project/data/forward/2026-12-16/SPX_1D.csv exists with different content (bar revised?) - stop; archive it first
 [2026-12-17T15:51:17Z] forward data end 2026-12-16 (final bar); 64 blocks; 0 to add: 
+[2026-12-18T01:38:11Z] === scheduled run start ===
+[2026-12-18T01:38:12Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
+[2026-12-18T01:38:12Z] forward data end 2026-12-16 (final bar); 64 blocks; 0 to add: 

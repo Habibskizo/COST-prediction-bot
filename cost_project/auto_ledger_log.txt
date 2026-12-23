@@ -219,3 +219,6 @@
 [2026-12-23T02:41:42Z] === scheduled run start ===
 [2026-12-23T02:41:43Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
 [2026-12-23T02:41:43Z] forward data end 2026-12-21 (final bar); 70 blocks; 0 to add: 
+[2026-12-23T03:41:56Z] === scheduled run start ===
+[2026-12-23T03:41:57Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
+[2026-12-23T03:41:57Z] forward data end 2026-12-21 (final bar); 70 blocks; 0 to add: 

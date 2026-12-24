@@ -231,3 +231,6 @@
 [2026-12-23T16:40:06Z] === scheduled run start ===
 [2026-12-23T16:40:08Z] cost_forward stopped: COST: integrity problems {'nan_rows': 1} - stop
 [2026-12-23T16:40:08Z] forward data end 2026-12-21 (final bar); 70 blocks; 0 to add: 
+[2026-12-24T02:51:31Z] === scheduled run start ===
+[2026-12-24T02:51:40Z] forward data end 2026-12-23 (provisional bar); 70 blocks; 3 to add: 2026-12-21 FILL, 2026-12-22 DECISION+FILL, 2026-12-23 DECISION
+[2026-12-24T02:51:40Z] written: chain valid (73 blocks); tip 5c06ca829e6d7dde; backup ledger_backups/auto/blockchain_ledger_20261224T025140Z.json

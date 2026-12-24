@@ -2852,5 +2852,119 @@
     },
     "prev_hash": "21fcb45ea64fb68980e2b9db2b159ac806a25d2f5d3c038280ee60539883a7c0",
     "hash": "70d37edbb3922686050413d77855883c4ecf39cf7ce520ccc65f6cf00e36b47b"
+  },
+  {
+    "index": 70,
+    "data": {
+      "datetime": "2026-12-21",
+      "agent_id": "COST-C-LSTM",
+      "asset": "COST",
+      "phase": "forward_live_paper_2026-12-01_onward",
+      "strategy": "Track C: LSTM next-day return forecaster (32 units, lookback 20, 5-seed ensemble) + 4 agents (forecast / strategy / risk / execution), refit once on outcomes before 2026-10-01",
+      "block_type": "FILL",
+      "decision_block_hash": "70d37edbb3922686050413d77855883c4ecf39cf7ce520ccc65f6cf00e36b47b",
+      "fill_date": "2026-12-22",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1073.431059,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1150141.09,
+      "portfolio_after": 1169269.81,
+      "model_version": "cost-trackC lstm-u32-lb20-tau0.0005-5seeds, refit 2026-10-01 (frozen bundle) | info only: trackA mlp-lb20-dr0.5-l20.01-lr0.0003, trackB HGB-d2",
+      "data_sha256": "055079bc849f1b981ee93a94a81fe0c570318b042bf346cc517eba789dcf2d70",
+      "note": "hypothetical paper decision: forward continuation of the USD 1M Track C paper portfolio after the review window, logged automatically; not live trading, no broker order",
+      "logged_at_utc": "2026-12-24T02:51:40Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "provisional"
+    },
+    "prev_hash": "70d37edbb3922686050413d77855883c4ecf39cf7ce520ccc65f6cf00e36b47b",
+    "hash": "94709039a57dcb6885e195d77353c9ee48b0ceeba4cd1f13ff706ba43abe5864"
+  },
+  {
+    "index": 71,
+    "data": {
+      "datetime": "2026-12-22",
+      "agent_id": "COST-C-LSTM",
+      "asset": "COST",
+      "phase": "forward_live_paper_2026-12-01_onward",
+      "strategy": "Track C: LSTM next-day return forecaster (32 units, lookback 20, 5-seed ensemble) + 4 agents (forecast / strategy / risk / execution), refit once on outcomes before 2026-10-01",
+      "block_type": "DECISION+FILL",
+      "late_entry": true,
+      "fill_date": "2026-12-23",
+      "action": "HOLD",
+      "quantity": 0.0,
+      "price": 1081.275408,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1169269.81,
+      "portfolio_after": 1168008.69,
+      "track_c": {
+        "forecast_mu_pct": 0.05515,
+        "forecast_sd_pct": 0.126302,
+        "seed_agree_up": 0.6,
+        "strategy_signal": "LONG",
+        "risk_target_weight": 1.0,
+        "risk_reason": "approved, vol-targeted size"
+      },
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.204201,
+          "HOLD": 0.54723,
+          "BUY": 0.248569
+        },
+        "trackB_p_up": 0.526785
+      },
+      "model_version": "cost-trackC lstm-u32-lb20-tau0.0005-5seeds, refit 2026-10-01 (frozen bundle) | info only: trackA mlp-lb20-dr0.5-l20.01-lr0.0003, trackB HGB-d2",
+      "data_sha256": "055079bc849f1b981ee93a94a81fe0c570318b042bf346cc517eba789dcf2d70",
+      "note": "hypothetical paper decision: forward continuation of the USD 1M Track C paper portfolio after the review window, logged automatically; not live trading, no broker order",
+      "logged_at_utc": "2026-12-24T02:51:40Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "provisional"
+    },
+    "prev_hash": "94709039a57dcb6885e195d77353c9ee48b0ceeba4cd1f13ff706ba43abe5864",
+    "hash": "b72b393ff9f56e63996b6c6b1f4a7eef916f4b9da9162e1faee4fe5fb5919d11"
+  },
+  {
+    "index": 72,
+    "data": {
+      "datetime": "2026-12-23",
+      "agent_id": "COST-C-LSTM",
+      "asset": "COST",
+      "phase": "forward_live_paper_2026-12-01_onward",
+      "strategy": "Track C: LSTM next-day return forecaster (32 units, lookback 20, 5-seed ensemble) + 4 agents (forecast / strategy / risk / execution), refit once on outcomes before 2026-10-01",
+      "block_type": "DECISION",
+      "action": "HOLD",
+      "target_weight": 1.0,
+      "execution": "next session open (pending)",
+      "decision_close": 1075.970417,
+      "units_held": 1085.539777,
+      "cash": 0.0,
+      "portfolio_before": 1168008.69,
+      "track_c": {
+        "forecast_mu_pct": 0.036157,
+        "forecast_sd_pct": 0.10372,
+        "seed_agree_up": 0.4,
+        "strategy_signal": "LONG",
+        "risk_target_weight": 1.0,
+        "risk_reason": "approved, vol-targeted size"
+      },
+      "model_views_info_only": {
+        "trackA_probs": {
+          "SELL": 0.165245,
+          "HOLD": 0.714983,
+          "BUY": 0.119772
+        },
+        "trackB_p_up": 0.522209
+      },
+      "model_version": "cost-trackC lstm-u32-lb20-tau0.0005-5seeds, refit 2026-10-01 (frozen bundle) | info only: trackA mlp-lb20-dr0.5-l20.01-lr0.0003, trackB HGB-d2",
+      "data_sha256": "055079bc849f1b981ee93a94a81fe0c570318b042bf346cc517eba789dcf2d70",
+      "note": "hypothetical paper decision: forward continuation of the USD 1M Track C paper portfolio after the review window, logged automatically; not live trading, no broker order",
+      "logged_at_utc": "2026-12-24T02:51:40Z",
+      "logged_by": "auto_ledger.py",
+      "bar_status": "provisional"
+    },
+    "prev_hash": "b72b393ff9f56e63996b6c6b1f4a7eef916f4b9da9162e1faee4fe5fb5919d11",
+    "hash": "5c06ca829e6d7dde04b67b5ea3f3f2d5bc9f436d936266c64c4fd08e4a6d845b"
   }
 ]

@@ -3,7 +3,7 @@
  "auto_adjust": true,
  "start": "1986-01-01",
  "end_exclusive": "2026-12-25",
- "fetched_at": "2026-12-25T02:42:23",
+ "fetched_at": "2026-12-25T03:25:05",
  "COST": {
   "rows": 10195,
   "start": "1986-07-09",
@@ -46,8 +46,8 @@
    "2026-12-23",
    "2026-12-24"
   ],
-  "max_rel_diff_old_history": 1.1934058645746148e-06,
-  "dividend_rescale_factor": 0.9726753911951753,
+  "max_rel_diff_old_history": 1.298772883684407e-06,
+  "dividend_rescale_factor": 0.9726753889882216,
   "sha256": "a94981bc122555d25a620271a6086b50f82974b96aae3d714f44342d6e2f24bb"
  },
  "^GSPC": {

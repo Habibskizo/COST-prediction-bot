@@ -14,7 +14,7 @@
   "auto_adjust": true,
   "start": "1986-01-01",
   "end_exclusive": "2026-12-29",
-  "fetched_at": "2026-12-29T13:29:16",
+  "fetched_at": "2026-12-29T17:17:57",
   "COST": {
    "rows": 10196,
    "start": "1986-07-09",
@@ -58,7 +58,7 @@
     "2026-12-24",
     "2026-12-28"
    ],
-   "max_rel_diff_old_history": 1.2255297779928398e-06,
+   "max_rel_diff_old_history": 1.2336014035829734e-06,
    "dividend_rescale_factor": 0.9726753911951753,
    "sha256": "9dcd08da58bd90d7ebab17147c42e2468616279d47e84b756671288889f1380b"
   },
@@ -109,7 +109,7 @@
   "provisional": false
  },
  "reproduction": {
-  "trackA_max_abs_prob_diff_vs_locked": 1.3447875979455404e-07,
+  "trackA_max_abs_prob_diff_vs_locked": 1.2219024658755018e-07,
   "trackB_max_abs_prob_diff_vs_locked": 0.0,
   "same_training_rows": true
  },
@@ -468,7 +468,7 @@
   }
  },
  "review_window_checks": {
-  "trackC_max_forecast_diff_vs_locked": 4.682728797279247e-10,
+  "trackC_max_forecast_diff_vs_locked": 2.6069036366442935e-10,
   "rules_equal_locked_on_common_dates": true,
   "trackC_equal_locked_on_common_dates": true,
   "headline_equal_locked_on_common_dates": true
@@ -488,7 +488,7 @@
    "tau": 0.0005,
    "seeds_eval": 5
   },
-  "forecast_diff_vs_locked": 4.682728797279247e-10,
+  "forecast_diff_vs_locked": 2.6069036366442935e-10,
   "review_equity_identical": true,
   "trades": 1,
   "costs_usd": 1498.251873064467,
@@ -516,5 +516,5 @@
   }
  },
  "refit_source": "bundle",
- "runtime_s": 10
+ "runtime_s": 11
 }

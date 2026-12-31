@@ -14,7 +14,7 @@
   "auto_adjust": true,
   "start": "1986-01-01",
   "end_exclusive": "2026-12-31",
-  "fetched_at": "2026-12-31T03:55:29",
+  "fetched_at": "2026-12-31T09:26:02",
   "COST": {
    "rows": 10198,
    "start": "1986-07-09",
@@ -60,7 +60,7 @@
     "2026-12-29",
     "2026-12-30"
    ],
-   "max_rel_diff_old_history": 1.2693548734343807e-06,
+   "max_rel_diff_old_history": 1.3757600278996307e-06,
    "dividend_rescale_factor": 0.9726753889882216,
    "sha256": "9f55dd2452ae3261908fdd921e22a00562fffe2837a323ddce3c9099ff38d43a"
   },
@@ -105,15 +105,15 @@
    ],
    "max_rel_diff_old_history": 0.0,
    "dividend_rescale_factor": null,
-   "sha256": "cf1fc54edc736beb4e9a9e8165387af11887664ba63dc2e5cd2db1e36d570361"
+   "sha256": "ff82678f8b7c5476e03f1228618010979cdfcf09e7723f37e85cf90a8c4a9944"
   },
-  "provisional_volume_warning": true,
+  "provisional_volume_warning": false,
   "fetched_same_day_as_last_session": false,
   "half_day_session": false,
-  "provisional": true
+  "provisional": false
  },
  "reproduction": {
-  "trackA_max_abs_prob_diff_vs_locked": 1.2219024658755018e-07,
+  "trackA_max_abs_prob_diff_vs_locked": 1.3447875979455404e-07,
   "trackB_max_abs_prob_diff_vs_locked": 0.0,
   "same_training_rows": true
  },
@@ -472,7 +472,7 @@
   }
  },
  "review_window_checks": {
-  "trackC_max_forecast_diff_vs_locked": 2.6069036366442935e-10,
+  "trackC_max_forecast_diff_vs_locked": 4.682728797279247e-10,
   "rules_equal_locked_on_common_dates": true,
   "trackC_equal_locked_on_common_dates": true,
   "headline_equal_locked_on_common_dates": true
@@ -492,7 +492,7 @@
    "tau": 0.0005,
    "seeds_eval": 5
   },
-  "forecast_diff_vs_locked": 2.6069036366442935e-10,
+  "forecast_diff_vs_locked": 4.682728797279247e-10,
   "review_equity_identical": true,
   "trades": 1,
   "costs_usd": 1498.251873064467,
@@ -501,8 +501,8 @@
    "decision_date": "2026-12-30",
    "fill_date": null,
    "agent_id": "COST-C-LSTM",
-   "forecast_mu_%": 0.013102262164466083,
-   "forecast_sd_%": 0.09925655322149396,
+   "forecast_mu_%": 0.013102199591230601,
+   "forecast_sd_%": 0.09925647173076868,
    "seed_agree_up": 0.4,
    "strategy_signal": "LONG",
    "risk_target_weight": 1.0,
@@ -520,5 +520,5 @@
   }
  },
  "refit_source": "bundle",
- "runtime_s": 11
+ "runtime_s": 8
 }

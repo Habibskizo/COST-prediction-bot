@@ -309,3 +309,5 @@
 [2027-01-01T03:00:34Z] written: chain valid (83 blocks); tip cceef8df7b260f64; backup ledger_backups/auto/blockchain_ledger_20270101T030034Z.json
 [2027-01-01T04:04:28Z] === scheduled run start ===
 [2027-01-01T04:04:40Z] forward data end 2026-12-31 (provisional bar); 83 blocks; 0 to add: 
+[2027-01-01T09:46:51Z] === scheduled run start ===
+[2027-01-01T09:46:59Z] forward data end 2026-12-31 (final bar); 83 blocks; 0 to add: 

@@ -3,7 +3,7 @@
  "auto_adjust": true,
  "start": "1986-01-01",
  "end_exclusive": "2027-01-01",
- "fetched_at": "2027-01-01T04:04:29",
+ "fetched_at": "2027-01-01T09:46:52",
  "COST": {
   "rows": 10199,
   "start": "1986-07-09",
@@ -50,7 +50,7 @@
    "2026-12-30",
    "2026-12-31"
   ],
-  "max_rel_diff_old_history": 1.231332454332268e-06,
+  "max_rel_diff_old_history": 1.2127698050257152e-06,
   "dividend_rescale_factor": 0.9726753889882216,
   "sha256": "e071fa21d77baddbab3aae793be0792a9cdecb517693ae8b4afabfdfe648dccb"
  },
@@ -96,10 +96,10 @@
   ],
   "max_rel_diff_old_history": 0.0,
   "dividend_rescale_factor": null,
-  "sha256": "f1271221a026610626f604d90bfe53eabd318f92f156ff08f626f782196cbe81"
+  "sha256": "aa9408c91bc0c6dffeb1b250d0fb980e173ec8c7259ff8c76c165e909a874243"
  },
- "provisional_volume_warning": true,
+ "provisional_volume_warning": false,
  "fetched_same_day_as_last_session": false,
  "half_day_session": false,
- "provisional": true
+ "provisional": false
 }
